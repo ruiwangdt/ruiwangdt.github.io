@@ -3,8 +3,8 @@
   en: We developed WDNO to model entire trajectories in the wavelet domain. On four of five simulation tasks, we achieved the lowest mean squared error among the methods tested.
   zh: 我们在小波域中对物理系统的完整演化轨迹进行扩散建模。在五项仿真任务中，我们的方法有四项取得了最低的均方误差。
 "2":
-  en: I designed an uplink training algorithm that lets each access point combine its antenna signals into one value per sample. This reduces the data sent to the central processor.
-  zh: 我设计了上行空口训练算法，让各接入点学会把多根天线同时接收的信号合并成一个标量，从而减少发往中央处理器的数据量。
+  en: I designed a distributed uplink beamforming algorithm. During data transmission, each access point forwards one weighted sum of its antenna signals per sample, reducing fronthaul traffic.
+  zh: 我设计了分布式上行波束赋形算法。在数据传输阶段，各接入点将多根天线接收的信号加权合并，每次采样只向中央处理器发送一个复数，从而减少前传开销。
 "3":
-  en: I modeled a relay network as a quasi-neural network. Using reverse pilots, I trained the relays to suppress interference without explicit channel estimates.
-  zh: 我将中继网络建模为拟神经网络，利用反向导频传递梯度信息，让各中继节点无需显式估计信道就能协同抑制干扰。
+  en: I modeled a MIMO relay network as a quasi-neural network and derived a local update rule for the beamforming weights. This lets the relays jointly suppress interference without explicit channel estimates.
+  zh: 我将 MIMO 中继网络建模为拟神经网络，推导了各中继节点在本地更新波束赋形权重的公式。这样，各节点无需显式估计信道就能协同抑制干扰。

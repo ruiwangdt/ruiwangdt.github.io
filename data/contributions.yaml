@@ -1,2 +1,2 @@
-"2": I derived the update rules for uplink beamforming, designed the training algorithm and evaluated it in simulations.
-"3": I derived the beamforming updates for the relays, designed the frame structure for forward and reverse training, and evaluated the algorithm in simulations.
+"2": I derived the update rules for the uplink beamforming weights, designed the distributed optimization algorithm and evaluated it in simulations.
+"3": I derived the update rules for the relays’ beamforming weights, designed the frame structure for pilot transmission and error feedback, and evaluated the algorithm in simulations.

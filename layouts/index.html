@@ -52,18 +52,18 @@
     </div>
   </article>
   <article class="split topic">
-    <h3>无线网络中的空口学习</h3>
+    <h3>无线网络中的分布式波束赋形</h3>
     <div>
-      <p>我提出了一种训练<a href="{{ (site.GetPage "/project/RelayNet").RelPermalink }}">无线中继节点</a>的方法，使其无需显式估计信道就能学习波束赋形权重。信源先发送导频，目的节点再沿反向链路反馈误差信息。利用信道互易性，各中继节点就能在本地计算梯度、更新权重。</p>
-      <p>在与华为无线合作的项目中，我带领三名研究生设计并验证了中继训练算法。我还设计了兼容 5G NR 的帧结构，为正反向导频分配时隙，使中继节点能在信道变化时重新训练。</p>
-      <p>我将空口训练拓展到<a href="{{ (site.GetPage "/project/AI4Comm").RelPermalink }}">无蜂窝大规模 MIMO 网络</a>的上行链路。各接入点先合并多根天线接收的信号，再将结果发往中央处理器，以减少前传开销。</p>
+      <p>我提出了一种让<a href="{{ (site.GetPage "/project/RelayNet").RelPermalink }}">无线中继节点</a>协同抑制干扰的方法。信源发送导频，目的节点将接收信号与已知导频比较，再沿反向链路反馈误差信息。利用信道互易性，各中继节点无需显式估计信道，就能在本地计算梯度并更新波束赋形权重。</p>
+      <p>在与华为无线合作的项目中，我带领三名研究生设计并验证了分布式中继波束赋形算法。我还设计了兼容 5G NR 的帧结构，为导频发送和误差反馈分别分配时隙，使各中继节点能随信道变化调整权重。</p>
+      <p>我将这一方法拓展到<a href="{{ (site.GetPage "/project/AI4Comm").RelPermalink }}">无蜂窝大规模 MIMO 网络</a>的上行链路。各接入点利用用户发送的导频和中央处理器的反馈更新接收合并权重。在数据传输阶段，接入点只需转发合并后的信号，从而减少前传开销。</p>
       <p>在<a href="{{ (site.GetPage "/publication/dai-2024-distributed").RelPermalink }}">下行预编码</a>中，我们采用流形优化，让每个接入点的发射功率都满足各自的约束。</p>
     </div>
   </article>
   <article class="split topic">
     <h3>无线感知与定位</h3>
     <div>
-      <p>同一信号经不同路径到达接收机时，往往具有不同的时延和多普勒频移。在 <a href="{{ (site.GetPage "/publication/yang-2021-joint").RelPermalink }}">JEVAR</a> 中，我们通过逐径分解，联合估计目标的速度、到达角和距离。对每条路径，我们利用一对共轭的 Zadoff–Chu 序列分别估计时偏和频偏。</p>
+      <p>在 <a href="{{ (site.GetPage "/publication/yang-2021-joint").RelPermalink }}">JEVAR</a> 中，我们用一对共轭的 Zadoff–Chu 序列初步估计信号的传播时延和多普勒频移。为区分直达信号和反射信号，我们轮流更新各条路径的参数，每次都将时延、多普勒频移和到达角一起优化。根据直达路径的时延和多普勒频移，可以分别估计目标的距离和径向速度。</p>
     </div>
   </article>
   {{ else }}
@@ -75,18 +75,18 @@
     </div>
   </article>
   <article class="split topic">
-    <h3>Over-the-air learning for wireless networks</h3>
+    <h3>Distributed beamforming in wireless networks</h3>
     <div>
-      <p>I developed a way for <a href="{{ (site.GetPage "/project/RelayNet").RelPermalink }}">wireless relays</a> to learn their beamforming weights without explicit channel estimates. The source sends pilot signals forward. When the channel is reciprocal, the return signals carry the information each relay needs to compute its own gradient.</p>
-      <p>In a project with Huawei Wireless, I led three graduate students in designing and testing the relay training algorithm. I designed a 5G NR-compatible frame that schedules forward and reverse pilots so the relays can retrain as channels change.</p>
-      <p>I extended over-the-air training to the uplink of <a href="{{ (site.GetPage "/project/AI4Comm").RelPermalink }}">cell-free massive MIMO</a> networks. Each access point combines its antenna signals before sending data to a central processor, reducing fronthaul traffic.</p>
+      <p>I developed a method for <a href="{{ (site.GetPage "/project/RelayNet").RelPermalink }}">wireless relays</a> to jointly suppress interference. Each destination compares the received signal with the known pilot sequence and sends feedback based on the error. Channel reciprocity lets each relay compute its own gradient and update its beamforming weights without explicit channel estimates.</p>
+      <p>In a project with Huawei Wireless, I led three graduate students in designing and testing a distributed relay beamforming algorithm. I also designed a 5G NR-compatible frame with separate time slots for pilots and error feedback so the relays can adjust their weights as channels change.</p>
+      <p>I extended this approach to the uplink of <a href="{{ (site.GetPage "/project/AI4Comm").RelPermalink }}">cell-free massive MIMO</a> networks. Each access point uses pilots from the users and feedback from the central processor to update its receive combining weights. During data transmission, it forwards only the combined signal, reducing fronthaul traffic.</p>
       <p>On the <a href="{{ (site.GetPage "/publication/dai-2024-distributed").RelPermalink }}">downlink</a>, we used manifold optimization to keep each access point within its own transmit power budget.</p>
     </div>
   </article>
   <article class="split topic">
     <h3>Wireless sensing and localization</h3>
     <div>
-      <p>Reflections can bring several copies of the same signal to a receiver, each with a different delay and Doppler shift. In <a href="{{ (site.GetPage "/publication/yang-2021-joint").RelPermalink }}">JEVAR</a>, we estimate velocity, angle of arrival and range by resolving one propagation path at a time. For each path, we use a conjugate pair of Zadoff–Chu sequences to estimate timing and frequency offsets separately.</p>
+      <p>In <a href="{{ (site.GetPage "/publication/yang-2021-joint").RelPermalink }}">JEVAR</a>, we used a pair of conjugate Zadoff–Chu sequences to obtain initial estimates of propagation delay and Doppler shift. To account for reflections, we revisited each path in turn, refining both estimates jointly with the angle of arrival. The direct path’s delay gives the target’s range, and its Doppler shift gives the target’s radial velocity.</p>
     </div>
   </article>
   {{ end }}

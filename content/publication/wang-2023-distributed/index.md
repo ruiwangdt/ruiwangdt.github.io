@@ -18,6 +18,11 @@ doi: "10.1109/TCOMM.2023.3288578"
 url_paper: "https://ieeexplore.ieee.org/document/10159406"
 url_pdf: "pubs/Distributed_Learning_for_Uplink.pdf"
 url_code: "https://github.com/ruiwangdt/dlcb"
+summary: >-
+  We modeled the uplink of a cell-free network as a quasi-neural network. Drawing on backpropagation, we jointly optimized
+  the users’ transmit weights and the receive combining weights at the access points and the central processor.
+  The access points can cooperate without explicit channel estimates. The algorithm can minimize mean squared error
+  or maximize the sum rate.
 abstract: >-
   Cell-free massive multiple-input multiple-output (MIMO) can resolve the inter-cell interference issue in cellular networks through
   cooperative beamforming of the distributed access points (APs). This paper focuses on an uplink cell-free
