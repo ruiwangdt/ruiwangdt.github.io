@@ -23,7 +23,7 @@
   {{ with .Params.url_pdf }}<meta name="citation_pdf_url" content="{{ . | absURL }}">{{ end }}
   {{ end }}
   <script>try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t } catch {}</script>
-  <link rel="stylesheet" href="{{ "design/site.css" | relURL }}">
+  <link rel="stylesheet" href="{{ "design/site.css" | relURL }}?v={{ substr (md5 (readFile "static/design/site.css")) 0 10 }}">
   <script src="{{ "design/site.js" | relURL }}" defer></script>
 </head>
 <body id="top">

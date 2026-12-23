@@ -1,6 +1,6 @@
-"1": I proposed modeling entire trajectories with diffusion in the wavelet domain and built a benchmark spanning five physical systems, from transport equations to weather data.
-"2": I extended over-the-air learning to cell-free massive MIMO. Access points train their receivers locally, reducing the amount of data sent over the fronthaul.
-"3": I developed a way to train distributed relays using reverse pilots. These signals carry gradients over the air, so the relays can adapt without explicit channel estimates.
-"9": I proved convergence and supervised the first author in designing and simulating the downlink precoding algorithm.
-"10": I designed and simulated the single-path estimator for jointly estimating velocity, angle of arrival and range.
-"13": I derived the conformal uncertainty quantile and its coverage guarantee for diffusion-based control.
+"1": I proposed modeling full trajectories with diffusion in the wavelet domain and built a five-task simulation benchmark. WDNO achieved the lowest mean squared error on four of the five tasks.
+"2": I developed an uplink training method that reduces fronthaul traffic. Each access point combines its antenna signals into a single value per sample for the central processor.
+"3": I modeled a relay network as a quasi-neural network. By sending gradient information back over the air, we trained the relays to suppress interference without explicit channel estimates.
+"9": I analyzed convergence and supervised the first author’s work on algorithm design and simulation. We evaluated the precoding algorithm by tracking the average sum rate over training iterations.
+"10": I designed and simulated the single-path estimator that our multipath algorithm uses to separate timing and frequency offsets.
+"13": I derived a weighted conformal quantile for errors in predicted safety scores and analyzed the coverage of the resulting interval under distribution shift.

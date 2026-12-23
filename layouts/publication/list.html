@@ -3,11 +3,9 @@
 {{ $first := 0 }}
 {{ $shared := 0 }}
 {{ range $papers }}
-  {{ if gt .Params.equal 0 }}
-    {{ if in (first .Params.equal .Params.authors) "Rui Wang" }}{{ $shared = add $shared 1 }}{{ end }}
-  {{ else if eq (index .Params.authors 0) "Rui Wang" }}
-    {{ $first = add $first 1 }}
-  {{ end }}
+  {{ $role := partial "author-role" . }}
+  {{ if eq $role "co-first" }}{{ $shared = add $shared 1 }}{{ end }}
+  {{ if eq $role "first" }}{{ $first = add $first 1 }}{{ end }}
 {{ end }}
 <div class="archive">
   <a class="back" href="{{ site.Home.RelPermalink }}#publications">← Selected publications</a>
@@ -29,9 +27,9 @@
     <h2>{{ .Key }}</h2>
     <div>
     {{ range sort .Pages "Params.paper_id" }}
-    {{ $role := "other" }}
-    {{ if in (first .Params.equal .Params.authors) "Rui Wang" }}{{ $role = "co-first" }}{{ else if eq (index .Params.authors 0) "Rui Wang" }}{{ $role = "first" }}{{ end }}
+    {{ $role := partial "author-role" . }}
     <article data-role="{{ $role }}">
+      {{ partial "author-badge" $role }}
       <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
       <p class="authors">{{ partial "authors" . }}</p>
       <p class="venue">{{ .Params.publication }} <b>({{ .Params.abbr }})</b>{{ with .Params.presentation }} · {{ . }}{{ end }}</p>

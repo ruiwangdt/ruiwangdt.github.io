@@ -26,7 +26,7 @@
     {{ range where $papers "Params.paper_id" . }}
     <article>
       <a class="illustration" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ printf "design/figure-%d.svg" .Params.paper_id | relURL }}" width="600" height="294" alt=""></a>
-      <div class="credit"><b>{{ .Params.abbr }} {{ .Date.Year }}</b><span>{{ if in (first .Params.equal .Params.authors) "Rui Wang" }}Co-first author{{ else if eq (index .Params.authors 0) "Rui Wang" }}First author{{ else }}Co-author{{ end }}</span></div>
+      <div class="credit"><b>{{ .Params.abbr }} {{ .Date.Year }}</b>{{ partial "author-badge" (partial "author-role" .) }}</div>
       <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
       <p>{{ index site.Data.contributions (string .Params.paper_id) }}</p>
       {{ partial "resources" . }}
@@ -38,23 +38,24 @@
 <section id="research" class="block">
   <h2>Research</h2>
   <article class="split topic">
-    <h3>Generative models for physical systems</h3>
+    <h3>Diffusion models for simulation and control</h3>
     <div>
-      <p>To steer smoke around obstacles and into a target outlet, a controller has to anticipate how each action will change the flow. In <a href="{{ (site.GetPage "/publication/hu-2024-wavelet").RelPermalink }}">WDNO</a>, I proposed applying diffusion to the wavelet coefficients of an entire trajectory. This let us model both the sharp edges of a smoke plume and its movement over time.</p>
-      <p>What happens when the predicted flow is wrong? In <a href="{{ (site.GetPage "/publication/hu-2025-uncertain").RelPermalink }}">SafeDiffCon</a>, we used conformal prediction to account for model uncertainty when choosing control actions. I derived the uncertainty quantile and its coverage guarantee.</p>
+      <p>To capture abrupt changes in a physical system, I proposed applying diffusion to the wavelet coefficients of its entire trajectory. We used the resulting <a href="{{ (site.GetPage "/publication/hu-2024-wavelet").RelPermalink }}">Wavelet Diffusion Neural Operator</a> (WDNO) to steer smoke around obstacles and into a target outlet in a 2D simulation. The controller could apply forces only near the boundary.</p>
+      <p>In <a href="{{ (site.GetPage "/publication/hu-2025-uncertain").RelPermalink }}">SafeDiffCon</a>, we added a safety constraint on the fraction of smoke entering a hazardous region. I derived a conformal quantile to put an uncertainty interval around the predicted safety score and analyzed the interval’s coverage under distribution shift.</p>
     </div>
   </article>
   <article class="split topic">
     <h3>Over-the-air learning for wireless networks</h3>
     <div>
-      <p>How can many access points serve the same users without sharing channel estimates? In our work on <a href="{{ (site.GetPage "/project/AI4Comm").RelPermalink }}">cell-free massive MIMO</a>, access points and users exchange pilot signals to train their transmitters and receivers. I proved that our <a href="{{ (site.GetPage "/publication/dai-2024-distributed").RelPermalink }}">downlink precoding algorithm</a> converges when each access point has its own power limit.</p>
-      <p>In a collaboration with Huawei Wireless, I led three graduate students in developing and testing a <a href="{{ (site.GetPage "/project/RelayNet").RelPermalink }}">relay training algorithm</a>. I designed a 5G NR-compatible frame for exchanging forward and reverse pilots in time-varying channels.</p>
+      <p>I developed a way for <a href="{{ (site.GetPage "/project/RelayNet").RelPermalink }}">wireless relays</a> to learn their beamforming weights without explicit channel estimates. The source sends pilot signals forward. When the channel is reciprocal, the return signals carry the information each relay needs to compute its own gradient.</p>
+      <p>In a collaboration with Huawei Wireless, I led three graduate students in algorithm design and testing. I designed a 5G NR-compatible frame for forward and reverse pilots so relays could retrain as the channels changed.</p>
+      <p>I extended this approach to <a href="{{ (site.GetPage "/project/AI4Comm").RelPermalink }}">cell-free massive MIMO</a>. On the uplink, each access point combines its antenna signals before sending data to a central processor. On the <a href="{{ (site.GetPage "/publication/dai-2024-distributed").RelPermalink }}">downlink</a>, our team used manifold optimization to keep each access point within its own transmit power budget.</p>
     </div>
   </article>
   <article class="split topic">
     <h3>Wireless sensing and localization</h3>
     <div>
-      <p>A receiver can pick up several reflections of the same signal, each with its own delay and Doppler shift. In <a href="{{ (site.GetPage "/publication/yang-2021-joint").RelPermalink }}">JEVAR</a>, we used a conjugate pair of Zadoff–Chu sequences to separate timing and frequency offsets for each propagation path. I designed and simulated the single-path estimator for velocity, angle of arrival and range.</p>
+      <p>Reflections can bring several copies of the same signal to a receiver, each with a different delay and Doppler shift. In <a href="{{ (site.GetPage "/publication/yang-2021-joint").RelPermalink }}">JEVAR</a>, we estimate velocity, angle of arrival and range by resolving one propagation path at a time. I designed and simulated the single-path estimator, which uses a conjugate pair of Zadoff–Chu sequences to separate timing and frequency offsets.</p>
     </div>
   </article>
 </section>

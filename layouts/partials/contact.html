@@ -1,5 +1,5 @@
 <div class="actions">
-  <a class="primary" href="{{ site.Params.cv | relURL }}" download="Rui_Wang_CV.pdf">{{ partial "icon" "download" }} Download CV</a>
+  <a class="primary" href="{{ site.Params.cv | relURL }}" type="application/pdf" target="_blank" rel="noopener noreferrer" aria-label="View CV (PDF, opens in a new tab)">{{ partial "icon" "paper" }} View CV</a>
   <a href="mailto:{{ site.Params.email }}">{{ partial "icon" "email" }} Email</a>
   <a href="{{ site.Params.scholar }}">{{ partial "icon" "scholar" }} Google Scholar</a>
   {{ with (site.GetPage "/publication/hu-2024-wavelet").Params.url_code }}

@@ -1,19 +1,24 @@
 - role: Postdoctoral Researcher
   institution: Tsinghua University
   dates: Dec 2024 – Dec 2026
-  detail: Department of Automation · Hosted by Prof. Qionghai Dai
-  description: Computational modeling of how the auditory cortex integrates sound over time.
+  department: Department of Automation
+  lab: Institute of Brain and Cognitive Sciences
+  link: https://www.au.tsinghua.edu.cn/en/szdw/jsdw1/Faculty/Institute_of_Brain_and_Cognitive_Sciences.htm
+  detail: Hosted by Prof. Qionghai Dai
+  description: I use computational models to study how the auditory cortex integrates sound over time.
 - role: Visiting Scholar
   institution: Tsinghua University
   dates: Aug – Nov 2024
-  detail: Institute for Interdisciplinary Information Sciences · Hosted by Prof. Longbo Huang
+  department: Institute for Interdisciplinary Information Sciences
+  detail: Hosted by Prof. Longbo Huang
   lab: Decision Intelligence Lab
   link: https://people.iiis.tsinghua.edu.cn/~dilab/index.html
-  description: Studied diffusion models and parameter-efficient fine-tuning.
+  description: I studied diffusion models and parameter-efficient fine-tuning.
 - role: Research Intern
   institution: Westlake University
+  department: School of Engineering
   dates: Dec 2023 – Jul 2024
   detail: Advised by Prof. Tailin Wu
   lab: AI for Scientific Simulation and Discovery Lab
-  link: https://ai4s.lab.westlake.edu.cn/
-  description: Developed generative models for simulating and controlling physical systems.
+  link: https://ai4s.lab.westlake.edu.cn/people/
+  description: I co-developed WDNO for simulating and controlling physical systems. I reproduced two baseline models, FNO and OFormer, and studied how prediction errors affect safety in SafeDiffCon.
