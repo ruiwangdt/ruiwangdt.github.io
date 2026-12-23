@@ -6,6 +6,6 @@ institution: Tsinghua University
 department: Department of Automation
 ---
 
-I study how to extract signals from noisy data and predict how systems evolve. My research spans **distributed optimization** in wireless networks and **generative models** for physical simulation and control.
+I study how to recover signals from noisy data and quantify uncertainty in predictions. My work spans **distributed optimization** in wireless networks and **generative models** for simulating and controlling physical systems.
 
-I’m interested in quantitative research and AI algorithm development. I plan to compare diffusion models with statistical baselines for **time series forecasting**. For financial data, I want to test how changes in volatility affect forecast accuracy and the coverage of prediction intervals.
+I plan to compare diffusion models with statistical baselines for **time series forecasting**. Using financial data, for example, I’d like to see how forecast errors and prediction interval coverage change as markets become more volatile.
