@@ -1,3 +1,4 @@
+{{- $apple := resources.Get "media/apple_icon.png" -}}
 <!doctype html>
 <html lang="en">
 <head>
@@ -10,7 +11,8 @@
   <meta property="og:title" content="{{ .Title }}">
   <meta property="og:url" content="{{ .Permalink }}">
   <meta property="og:description" content="{{ or .Description .Params.summary (and .IsPage .Title) site.Params.description }}">
-  <link rel="icon" href="{{ "design/wave.svg" | relURL }}" type="image/svg+xml">
+  <link rel="icon" href="{{ ($apple.Resize "32x32").RelPermalink }}" type="image/png" sizes="32x32">
+  <link rel="icon" href="{{ ($apple.Resize "64x64").RelPermalink }}" type="image/png" sizes="64x64">
   {{ with (.OutputFormats.Get "RSS") }}<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}">{{ end }}
   {{ if and .IsPage .Params.paper_id (ne .Params.paper_id 17) }}
   <meta name="citation_title" content="{{ .Title }}">
@@ -28,7 +30,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <div class="inner topbar">
-    <a class="brand" href="{{ site.Home.RelPermalink }}#about"><img src="{{ "design/wave.svg" | relURL }}" width="36" height="31" alt="">Rui Wang</a>
+    <a class="brand" href="{{ site.Home.RelPermalink }}#about"><img src="{{ ($apple.Resize "64x64").RelPermalink }}" width="32" height="32" alt="">Rui Wang</a>
     <nav id="navigation" aria-label="Main">
       {{ range site.Menus.main }}<a href="{{ site.Home.RelPermalink }}{{ .URL }}" {{ if and (not $.IsHome) (eq $.Section "publication") (eq .URL "#publications") }}aria-current="page"{{ end }}>{{ .Name }}</a>{{ end }}
     </nav>
