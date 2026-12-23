@@ -1,21 +1,15 @@
 {{ define "main" }}
 {{ $zh := eq .Lang "zh" }}
 {{ $papers := where .RegularPages "Params.paper_id" "ne" 17 }}
-{{ $first := 0 }}
-{{ $shared := 0 }}
-{{ range $papers }}
-  {{ $role := partial "author-role" . }}
-  {{ if eq $role "co-first" }}{{ $shared = add $shared 1 }}{{ end }}
-  {{ if eq $role "first" }}{{ $first = add $first 1 }}{{ end }}
-{{ end }}
+{{ $counts := partial "author-counts" $papers }}
 <div class="archive">
   <a class="back" href="{{ site.Home.RelPermalink }}#publications">← {{ T "selected" }}</a>
   <h1>{{ partial "local-title" . }}</h1>
   {{ if $zh }}
-  <p class="deck">共发表 {{ len $papers }} 篇论文（含研讨会论文），<span>其中<strong>第一作者 {{ $first }} 篇</strong></span>，<strong>共同第一作者 {{ $shared }} 篇</strong>。</p>
+  <p class="deck">共发表 {{ len $papers }} 篇论文（含研讨会论文），<span>其中<strong>第一作者 {{ $counts.first }} 篇</strong></span>，<strong>共同第一作者 {{ $counts.shared }} 篇</strong>。</p>
   {{ partial "publication-overview-zh" $papers }}
   {{ else }}
-  <p class="deck">{{ len $papers }} publications including workshop papers · {{ $first }} first-author papers · {{ $shared }} co-first-author {{ if eq $shared 1 }}paper{{ else }}papers{{ end }}</p>
+  <p class="deck">{{ len $papers }} publications including workshop papers · {{ $counts.first }} first-author papers · {{ $counts.shared }} co-first-author {{ if eq $counts.shared 1 }}paper{{ else }}papers{{ end }}</p>
   {{ end }}
   <form class="filters" role="search" id="filters" hidden>
     <label>{{ partial "icon" "search" }}<input type="search" placeholder="{{ T "search" }}" aria-label="{{ T "search" }}"></label>

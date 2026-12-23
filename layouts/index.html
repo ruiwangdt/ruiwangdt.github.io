@@ -1,6 +1,7 @@
 {{ define "main" }}
 {{ $zh := eq .Lang "zh" }}
 {{ $papers := (site.GetPage "/publication").RegularPages }}
+{{ $publications := where $papers "Params.paper_id" "ne" 17 }}
 {{ $archive := (site.GetPage "/publication").RelPermalink }}
 {{ with site.GetPage "/authors/admin" }}
 <section id="about" class="intro">
@@ -20,9 +21,19 @@
 <section id="publications" class="block">
   <div class="row">
     <h2>{{ T "selected" }}</h2>
-    <a class="primary more" href="{{ $archive }}">{{ T "viewAll" (len (where $papers "Params.paper_id" "ne" 17)) }} {{ partial "icon" "arrow" }}</a>
+    <a class="primary more" href="{{ $archive }}">{{ T "viewAll" (len $publications) }} {{ partial "icon" "arrow" }}</a>
   </div>
-  {{ if $zh }}{{ partial "publication-overview-zh" $papers }}{{ end }}
+  {{ if $zh }}
+  {{ $counts := partial "author-counts" $publications }}
+  <div class="publication-summary">
+    <dl class="publication-counts" aria-label="论文统计">
+      <div><dt>{{ T "firstAuthor" }}</dt><dd><strong>{{ $counts.first }}</strong> 篇</dd></div>
+      <div><dt>{{ T "coFirstAuthor" }}</dt><dd><strong>{{ $counts.shared }}</strong> 篇</dd></div>
+      <div class="main-conferences"><dt>CCF A 主会</dt><dd><strong>{{ len (where $publications "Params.ccf" "A") }}</strong> 篇</dd></div>
+    </dl>
+    {{ partial "publication-overview-zh" $publications }}
+  </div>
+  {{ end }}
   <div class="featured">
     {{ range site.Params.selected }}
     {{ range where $papers "Params.paper_id" . }}

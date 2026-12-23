@@ -1,0 +1,8 @@
+{{- $first := 0 -}}
+{{- $shared := 0 -}}
+{{- range . -}}
+  {{- $role := partial "author-role" . -}}
+  {{- if eq $role "first" }}{{ $first = add $first 1 }}{{ end -}}
+  {{- if eq $role "co-first" }}{{ $shared = add $shared 1 }}{{ end -}}
+{{- end -}}
+{{- return dict "first" $first "shared" $shared -}}
