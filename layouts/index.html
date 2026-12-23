@@ -22,12 +22,17 @@
     <h2>{{ T "selected" }}</h2>
     <a class="primary more" href="{{ $archive }}">{{ T "viewAll" (len (where $papers "Params.paper_id" "ne" 17)) }} {{ partial "icon" "arrow" }}</a>
   </div>
+  {{ if $zh }}{{ partial "publication-overview-zh" $papers }}{{ end }}
   <div class="featured">
     {{ range site.Params.selected }}
     {{ range where $papers "Params.paper_id" . }}
     <article>
       <a class="illustration" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ printf "design/figure-%d.svg" .Params.paper_id | relURL }}" width="600" height="294" alt=""></a>
-      <div class="credit"><b>{{ .Params.abbr }} {{ .Date.Year }}</b>{{ partial "author-badge" (partial "author-role" .) }}</div>
+      <div class="credit">
+        <b>{{ .Params.abbr }} {{ .Date.Year }}</b>
+        {{ if in .Params.publication_types "paper-conference" }}{{ partial "venue-badge" . }}{{ end }}
+        {{ partial "author-badge" (partial "author-role" .) }}
+      </div>
       <h3><a href="{{ .RelPermalink }}">{{ partial "local-title" . }}</a></h3>
       {{ if $zh }}<p class="original-title" lang="en">{{ .Title }}</p>{{ end }}
       {{ with index site.Data.highlights (string .Params.paper_id) }}<p>{{ index . site.Language.Lang }}</p>{{ end }}

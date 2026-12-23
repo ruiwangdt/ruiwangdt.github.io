@@ -17,6 +17,7 @@ date: "2024-01-01"
 publication_types: ["paper-conference"]
 publication: "Advances in Neural Information Processing Systems"
 abbr: "NeurIPS"
+ccf: A
 featured: false
 volume: "37"
 doi: "10.52202/079017-0134"

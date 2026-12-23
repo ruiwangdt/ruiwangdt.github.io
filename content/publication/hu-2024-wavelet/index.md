@@ -17,6 +17,7 @@ date: "2025-01-01"
 publication_types: ["paper-conference"]
 publication: "International Conference on Learning Representations"
 abbr: "ICLR"
+ccf: A
 featured: true
 url_paper: "https://openreview.net/forum?id=FQhDIGuaJ4"
 url_pdf: "https://proceedings.iclr.cc/paper_files/paper/2025/file/20eadb6338a53114a6371f102c5ded95-Paper-Conference.pdf"

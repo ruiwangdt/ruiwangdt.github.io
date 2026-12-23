@@ -1,0 +1,2 @@
+{{- $main := sort (where . "Params.ccf" "A") "Params.paper_id" -}}
+<p class="publication-overview">研究成果发表于 {{ range $i, $paper := $main }}{{ if $i }}、{{ end }}<a href="{{ $paper.RelPermalink }}">{{ $paper.Params.abbr }}</a>{{ end }} 等 <span>CCF A 类会议</span>，以及 IEEE TCOM、JSTSP、TSP 等国际期刊。</p>

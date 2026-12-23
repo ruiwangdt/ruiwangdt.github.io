@@ -75,7 +75,7 @@ peerReview:
 contactText:
   other: "欢迎来信交流研究问题或探讨合作。"
 search:
-  other: "搜索中英文标题、作者或期刊会议"
+  other: "搜索标题、作者、期刊会议或标签"
 year:
   other: "发表年份"
 years:

@@ -12,7 +12,8 @@
   <a class="back" href="{{ site.Home.RelPermalink }}#publications">← {{ T "selected" }}</a>
   <h1>{{ partial "local-title" . }}</h1>
   {{ if $zh }}
-  <p class="deck">共 {{ len $papers }} 篇论文（含研讨会论文） · 第一作者 {{ $first }} 篇 · 共同第一作者 {{ $shared }} 篇</p>
+  <p class="deck">共发表 {{ len $papers }} 篇论文（含研讨会论文），<span>其中<strong>第一作者 {{ $first }} 篇</strong></span>，<strong>共同第一作者 {{ $shared }} 篇</strong>。</p>
+  {{ partial "publication-overview-zh" $papers }}
   {{ else }}
   <p class="deck">{{ len $papers }} publications including workshop papers · {{ $first }} first-author papers · {{ $shared }} co-first-author {{ if eq $shared 1 }}paper{{ else }}papers{{ end }}</p>
   {{ end }}
@@ -38,7 +39,7 @@
       <h3><a href="{{ .RelPermalink }}">{{ partial "local-title" . }}</a></h3>
       {{ if $zh }}<p class="original-title" lang="en">{{ .Title }}</p>{{ end }}
       <p class="authors">{{ partial "authors" . }}</p>
-      <p class="venue">{{ .Params.publication }} <b>({{ .Params.abbr }})</b>{{ with .Params.presentation }} · {{ if eq . "Oral" }}{{ T "oral" }}{{ else }}{{ . }}{{ end }}{{ end }}</p>
+      <p class="venue">{{ .Params.publication }} <b>({{ .Params.abbr }})</b>{{ with .Params.presentation }} · {{ if eq . "Oral" }}{{ T "oral" }}{{ else }}{{ . }}{{ end }}{{ end }} {{ partial "venue-badge" . }}</p>
       {{ partial "resources" . }}
     </article>
     {{ end }}

@@ -2,7 +2,12 @@
 {{ $zh := eq .Lang "zh" }}
 <article class="detail">
   <a class="back" href="{{ .Parent.RelPermalink }}">← {{ T "allPapers" }}</a>
-  <p class="credit"><b>{{ .Params.abbr }}</b><span>{{ if eq .Params.paper_id 17 }}{{ partial "granted" . }}{{ else }}{{ .Date.Year }}{{ end }}{{ with .Params.presentation }} · {{ if eq . "Oral" }}{{ T "oral" }}{{ else }}{{ . }}{{ end }}{{ end }}</span>{{ partial "author-badge" (partial "author-role" .) }}</p>
+  <p class="credit">
+    <b>{{ .Params.abbr }}</b>
+    <span class="pub-date">{{ if eq .Params.paper_id 17 }}{{ partial "granted" . }}{{ else }}{{ .Date.Year }}{{ end }}{{ with .Params.presentation }} · {{ if eq . "Oral" }}{{ T "oral" }}{{ else }}{{ . }}{{ end }}{{ end }}</span>
+    {{ partial "venue-badge" . }}
+    {{ partial "author-badge" (partial "author-role" .) }}
+  </p>
   <h1>{{ partial "local-title" . }}</h1>
   {{ if $zh }}<p class="original-title" lang="en">{{ .Title }}</p>{{ end }}
   <p class="authors">{{ partial "authors" . }}</p>

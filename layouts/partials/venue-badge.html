@@ -1,0 +1,10 @@
+{{- $zh := eq .Lang "zh" -}}
+{{- if and $zh (eq .Params.ccf "A") -}}
+  <a class="venue-badge ccf" href="https://www.ccf.org.cn/Academic_Evaluation/By_category/2026-03-31/870181.shtml" title="中国计算机学会推荐国际学术会议和期刊目录（第七版，2026 年）" aria-label="CCF A 类会议，查看第七版目录（2026 年）">CCF A</a>
+{{- else if eq .Params.abbr "GLOBECOM" -}}
+  <a class="venue-badge flagship" href="https://www.comsoc.org/conferences-events/ieee-global-communications-conference-2021">{{ if $zh }}IEEE 通信学会旗舰会议{{ else }}IEEE ComSoc Flagship Conference{{ end }}</a>
+{{- else if and $zh (eq .Params.abbr "TCOM") -}}
+  <span class="venue-badge journal">通信领域权威期刊</span>
+{{- else if and $zh (in (slice "JSTSP" "TSP") .Params.abbr) -}}
+  <span class="venue-badge journal">信号处理领域权威期刊</span>
+{{- end -}}

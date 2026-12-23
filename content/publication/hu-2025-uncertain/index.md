@@ -18,6 +18,7 @@ date: "2025-01-01"
 publication_types: ["paper-conference"]
 publication: "International Conference on Machine Learning"
 abbr: "ICML"
+ccf: A
 featured: false
 volume: "267"
 pages: "24653-24677"
