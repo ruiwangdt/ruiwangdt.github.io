@@ -1,7 +1,9 @@
 - role: Ph.D. in Communication Engineering
   institution: Fudan University
   dates: Sep 2018 – Jun 2024
-  detail: Advised by Prof. Yi Jiang
+  detail: Advised by
+  professor: Yi Jiang
+  profile: https://scholar.google.com/citations?user=D0YVu3oAAAAJ&hl=en
   award: Academic Excellence Scholarship
   duration: for five consecutive years
   description: My doctoral work focused on distributed optimization and parameter estimation in wireless relay and cell-free networks.

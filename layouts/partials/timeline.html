@@ -4,7 +4,9 @@
     <div class="time">{{ .dates }}</div>
     <div><h3>{{ .role }}</h3>
     <div class="institution">{{ .institution }}{{ with .department }} <span>{{ . }}</span>{{ end }}</div>
-    <p class="affiliation">{{ if .lab }}<a href="{{ .link }}">{{ .lab }}</a> {{ end }}<span>{{ .detail }}</span></p>
+    <p class="affiliation">
+      {{ if .lab }}<a href="{{ .link }}">{{ .lab }}</a> {{ end }}<span>{{ .detail }}{{ if .professor }} Prof.&nbsp;<a href="{{ .profile }}">{{ .professor }}</a>{{ end }}</span>
+    </p>
     {{ with .description }}<p>{{ . }}</p>{{ end }}
     {{ if .award }}
       <div class="honor">{{ partial "icon" "medal" }}<div><strong>{{ .award }}</strong> <span>{{ .duration }}</span></div></div>

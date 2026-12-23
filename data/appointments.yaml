@@ -4,13 +4,17 @@
   department: Department of Automation
   lab: Institute of Brain and Cognitive Sciences
   link: https://www.au.tsinghua.edu.cn/en/szdw/jsdw1/Faculty/Institute_of_Brain_and_Cognitive_Sciences.htm
-  detail: Hosted by Prof. Qionghai Dai
+  detail: Hosted by
+  professor: Qionghai Dai
+  profile: https://media.au.tsinghua.edu.cn/info/1009/1112.htm
   description: I use computational models to study how the auditory cortex integrates sound over time.
 - role: Visiting Scholar
   institution: Tsinghua University
   dates: Aug – Nov 2024
   department: Institute for Interdisciplinary Information Sciences
-  detail: Hosted by Prof. Longbo Huang
+  detail: Hosted by
+  professor: Longbo Huang
+  profile: https://people.iiis.tsinghua.edu.cn/~huang/index.html
   lab: Decision Intelligence Lab
   link: https://people.iiis.tsinghua.edu.cn/~dilab/index.html
   description: I studied diffusion models and parameter-efficient fine-tuning.
@@ -18,7 +22,9 @@
   institution: Westlake University
   department: School of Engineering
   dates: Dec 2023 – Jul 2024
-  detail: Advised by Prof. Tailin Wu
+  detail: Advised by
+  professor: Tailin Wu
+  profile: https://tailin.org/
   lab: AI for Scientific Simulation and Discovery Lab
   link: https://ai4s.lab.westlake.edu.cn/people/
   description: I co-developed WDNO for simulating and controlling physical systems. I reproduced two baseline models, FNO and OFormer, and studied how prediction errors affect safety in SafeDiffCon.

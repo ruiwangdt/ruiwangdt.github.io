@@ -110,6 +110,7 @@ nav a[aria-current]:after{content:'';display:block;position:absolute;bottom:-1px
 .timeline p{color:var(--body);font-size:.96rem;margin-top:4px}
 .timeline .affiliation{font-size:.91rem;color:var(--muted);text-wrap:pretty}
 .timeline .affiliation a{font-weight:500;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 30%,transparent)}
+.timeline .affiliation span a{white-space:nowrap}
 .timeline .affiliation a:hover{text-decoration-color:currentColor}
 .honor{display:flex;align-items:center;gap:10px;width:fit-content;margin-top:12px;padding:9px 13px 9px 10px;border:1px solid var(--gold-line);border-radius:8px;background:var(--gold-bg);color:var(--gold-ink);line-height:1.4}
 .honor .icon{width:25px;height:25px}
@@ -154,7 +155,6 @@ dialog #status:not(:empty){margin-top:12px}
   .intro{column-gap:5%}
   .biography{font-size:1.02rem}
   .actions{gap:13px 15px;font-size:.9rem}
-  .biography .primary{padding-inline:12px}
   .role{font-size:1.1rem}
   .split{grid-template-columns:25% 1fr}
   .timeline article{grid-template-columns:1fr;gap:4px}
@@ -227,13 +227,12 @@ dialog #status:not(:empty){margin-top:12px}
   .more{width:100%}
   .actions{display:grid;grid-template-columns:auto 1fr;justify-items:start;gap:15px 24px}
   .actions a:nth-child(3){grid-column:2;grid-row:1}
-  .actions a:nth-child(2){padding-left:11px}
+  dialog .actions a:nth-child(2){padding-left:11px}
   .toggle{width:34px}
   .brand{font-size:1.32rem}
 }
 @media(max-width:355px){
   .biography .actions{column-gap:12px;font-size:.85rem}
-  .biography .primary{padding-inline:9px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{
