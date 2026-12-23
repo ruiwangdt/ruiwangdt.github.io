@@ -7,7 +7,7 @@
   detail: Hosted by
   professor: Qionghai Dai
   profile: https://media.au.tsinghua.edu.cn/info/1009/1112.htm
-  description: We use computational models to study how the auditory cortex integrates sound over time.
+  description: I use computational models to study how the auditory cortex integrates sound over time.
   zh:
     role: 博士后
     institution: 清华大学
@@ -16,7 +16,7 @@
     lab: 成像与智能技术实验室（LImIT）
     detail: 合作导师
     professor: 戴琼海
-    description: 我们通过计算建模，研究听觉皮层如何整合不同时刻的声音信息。
+    description: 我通过计算建模，研究听觉皮层如何整合不同时刻的声音信息。
 - role: Visiting Scholar
   institution: Tsinghua University
   dates: Aug – Nov 2024
@@ -26,7 +26,7 @@
   profile: https://people.iiis.tsinghua.edu.cn/~huang/index.html
   lab: Decision Intelligence Lab
   link: https://people.iiis.tsinghua.edu.cn/~dilab/index.html
-  description: We studied diffusion models and parameter-efficient fine-tuning.
+  description: I studied diffusion models and parameter-efficient fine-tuning.
   zh:
     role: 访问学者
     institution: 清华大学
@@ -35,7 +35,7 @@
     lab: 决策智能实验室
     detail: 合作导师
     professor: 黄隆波
-    description: 访问期间，我们主要研究扩散模型和参数高效微调方法。
+    description: 访问期间，我主要研究扩散模型和参数高效微调方法。
 - role: Research Intern
   institution: Westlake University
   department: School of Engineering

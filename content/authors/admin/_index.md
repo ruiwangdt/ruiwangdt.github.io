@@ -6,6 +6,6 @@ institution: Tsinghua University
 department: Department of Automation
 ---
 
-We study how wireless devices can coordinate their transmissions and reception through **over-the-air learning**. We also develop **generative models** to simulate and control physical systems.
+I study **over-the-air learning** in wireless networks, focusing on how devices can coordinate by exchanging pilot signals. I also study how **generative models** can help simulate and control physical systems.
 
-A question for future research is whether neural operators and wavelet diffusion can predict wireless channels and reconstruct radio maps from sparse pilot measurements.
+I plan to explore whether neural operators and wavelet diffusion can predict wireless channels and reconstruct high-resolution radio maps from sparse pilot measurements.
