@@ -45,7 +45,7 @@
   profile: https://tailin.org/
   lab: AI for Scientific Simulation and Discovery Lab
   link: https://ai4s.lab.westlake.edu.cn/
-  description: I co-developed WDNO for simulating and controlling physical systems. I reproduced two baseline models, FNO and OFormer, and studied how prediction errors affect safety in SafeDiffCon.
+  description: We developed WDNO to simulate and control physical systems. In SafeDiffCon, we used conformal prediction to account for uncertainty when choosing control actions.
   zh:
     role: 科研实习生
     institution: 西湖大学
@@ -54,4 +54,4 @@
     lab: 人工智能与科学仿真发现实验室
     detail: 指导老师
     professor: 吴泰霖
-    description: 我和团队共同开发了用于物理系统仿真与控制的小波扩散神经算子（WDNO），并复现了 FNO 和 OFormer 两个基线模型。在 SafeDiffCon 项目中，我研究了预测误差对控制安全性的影响。
+    description: 我们开发了用于物理系统仿真与控制的小波扩散神经算子（WDNO）。在 SafeDiffCon 中，我们利用共形预测量化不确定性，并在选择控制动作时考虑这一因素。

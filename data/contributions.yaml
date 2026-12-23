@@ -1,6 +1,5 @@
-"1": I proposed modeling full trajectories with diffusion in the wavelet domain and built a five-task simulation benchmark. WDNO achieved the lowest mean squared error on four of the five tasks.
-"2": I developed an uplink training method that reduces fronthaul traffic. Each access point combines its antenna signals into a single value per sample for the central processor.
-"3": I modeled a relay network as a quasi-neural network. By sending gradient information back over the air, we trained the relays to suppress interference without explicit channel estimates.
-"9": I analyzed convergence and supervised the first author’s work on algorithm design and simulation. We evaluated the precoding algorithm by tracking the average sum rate over training iterations.
-"10": I designed and simulated the single-path estimator that our multipath algorithm uses to separate timing and frequency offsets.
+"2": I derived the update rules for uplink beamforming, designed the training algorithm and evaluated it in simulations.
+"3": I derived the beamforming updates for the relays, designed the frame structure for forward and reverse training, and evaluated the algorithm in simulations.
+"9": I analyzed the convergence of the downlink precoding algorithm and supervised the first author’s work on algorithm design and simulation.
+"10": I designed and simulated the single-path estimator used in JEVAR to estimate timing and frequency offsets separately.
 "13": I derived a weighted conformal quantile for errors in predicted safety scores and analyzed the coverage of the resulting interval under distribution shift.

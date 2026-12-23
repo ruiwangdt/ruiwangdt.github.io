@@ -1,0 +1,10 @@
+# Short descriptions of the work, shared by the coauthors of each paper.
+"1":
+  en: We developed WDNO to model entire trajectories in the wavelet domain. On four of five simulation tasks, we achieved the lowest mean squared error among the methods tested.
+  zh: 我们在小波域中对物理系统的完整演化轨迹进行扩散建模。在五项仿真任务中，我们的方法有四项取得了最低的均方误差。
+"2":
+  en: We trained each access point to combine its antenna signals into one value per sample. This reduces the data sent to the central processor during uplink transmission.
+  zh: 我们通过空口训练，让各接入点学会把多根天线同时接收的信号合并成一个标量，减少上行传输时发往中央处理器的数据量。
+"3":
+  en: We modeled a relay network as a quasi-neural network. By sending gradient information back over the air, we trained the relays to suppress interference without explicit channel estimates.
+  zh: 我们将中继网络建模为拟神经网络，通过空口反向传递梯度信息，让各中继节点无需显式估计信道就能协同抑制干扰。
