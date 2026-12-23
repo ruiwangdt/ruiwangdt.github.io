@@ -1,0 +1,11 @@
+<div class="timeline">
+  {{ range . }}
+  <article>
+    <div class="time">{{ .dates }}</div>
+    <div><h3>{{ .role }}</h3>
+    <div class="institution">{{ .institution }}</div>
+    <p>{{ $link := .link }}{{ with .lab }}<a href="{{ $link }}">{{ . }}</a> · {{ end }}{{ .detail }}</p>
+    {{ with .description }}<p>{{ . }}</p>{{ end }}</div>
+  </article>
+  {{ end }}
+</div>

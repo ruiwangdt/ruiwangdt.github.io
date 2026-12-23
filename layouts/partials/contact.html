@@ -1,0 +1,8 @@
+<div class="actions">
+  <a class="primary" href="{{ site.Params.cv | relURL }}" download="Rui_Wang_CV.pdf">{{ partial "icon" "download" }} Download CV</a>
+  <a href="mailto:{{ site.Params.email }}">{{ partial "icon" "email" }} Email</a>
+  <a href="{{ site.Params.scholar }}">{{ partial "icon" "scholar" }} Google Scholar</a>
+  {{ with (site.GetPage "/publication/hu-2024-wavelet").Params.url_code }}
+  <a href="{{ . }}">{{ partial "icon" "github" }} GitHub</a>
+  {{ end }}
+</div>

@@ -1,0 +1,15 @@
+{{ define "main" }}
+<article class="detail">
+  <a class="back" href="{{ .Parent.RelPermalink }}">← All publications</a>
+  <p class="credit"><b>{{ .Params.abbr }}</b><span>{{ if eq .Params.paper_id 17 }}Granted {{ .Date.Format "January 2, 2006" }}{{ else }}{{ .Date.Year }}{{ end }}{{ with .Params.presentation }} · {{ . }}{{ end }}</span></p>
+  <h1>{{ .Title }}</h1>
+  <p class="authors">{{ partial "authors" . }}</p>
+  <p class="venue">{{ .Params.publication }}{{ with .Params.volume }}, vol. {{ . }}{{ end }}{{ with .Params.issue }}, no. {{ . }}{{ end }}{{ with .Params.pages }}, pp. {{ replace . "-" "–" }}{{ end }}</p>
+  {{ if .Params.equal }}<p class="small">* Equal contribution</p>{{ end }}
+  {{ partial "resources" . }}
+  {{ with index site.Data.contributions (string .Params.paper_id) }}<h2>My contribution</h2><p>{{ . }}</p>{{ end }}
+  {{ if .Params.abstract }}<h2>Abstract</h2><p>{{ .Params.abstract }}</p>
+  {{ else if .Summary }}<h2>Summary</h2><p>{{ .Summary }}</p>{{ end }}
+  {{ with .Params.doi }}<p class="doi"><a href="https://doi.org/{{ . }}">DOI {{ . }} {{ partial "icon" "out" }}</a></p>{{ end }}
+</article>
+{{ end }}

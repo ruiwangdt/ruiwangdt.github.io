@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}Rui Wang 王锐 | Wireless Communications &amp; AI for Science{{ else }}{{ .Title }} | Rui Wang{{ end }}</title>
+  <meta name="description" content="{{ or .Description .Params.summary (and .IsPage .Title) site.Params.description }}">
+  <meta name="author" content="Rui Wang">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta property="og:title" content="{{ .Title }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:description" content="{{ or .Description .Params.summary (and .IsPage .Title) site.Params.description }}">
+  <link rel="icon" href="{{ "design/wave.svg" | relURL }}" type="image/svg+xml">
+  {{ with (.OutputFormats.Get "RSS") }}<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}">{{ end }}
+  {{ if and .IsPage .Params.paper_id (ne .Params.paper_id 17) }}
+  <meta name="citation_title" content="{{ .Title }}">
+  {{ range .Params.authors }}<meta name="citation_author" content="{{ . }}">{{ end }}
+  <meta name="citation_publication_date" content="{{ .Date.Year }}">
+  {{ if in .Params.publication_types "article-journal" }}<meta name="citation_journal_title" content="{{ .Params.publication }}">{{ else }}<meta name="citation_conference_title" content="{{ .Params.publication }}">{{ end }}
+  {{ with .Params.doi }}<meta name="citation_doi" content="{{ . }}">{{ end }}
+  {{ with .Params.url_pdf }}<meta name="citation_pdf_url" content="{{ . | absURL }}">{{ end }}
+  {{ end }}
+  <script>try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t } catch {}</script>
+  <link rel="stylesheet" href="{{ "design/site.css" | relURL }}">
+  <script src="{{ "design/site.js" | relURL }}" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="inner topbar">
+    <a class="brand" href="{{ site.Home.RelPermalink }}#about"><img src="{{ "design/wave.svg" | relURL }}" width="36" height="31" alt="">Rui Wang</a>
+    <nav id="navigation" aria-label="Main">
+      {{ range site.Menus.main }}<a href="{{ site.Home.RelPermalink }}{{ .URL }}" {{ if and (not $.IsHome) (eq $.Section "publication") (eq .URL "#publications") }}aria-current="page"{{ end }}>{{ .Name }}</a>{{ end }}
+    </nav>
+    <button class="toggle" type="button" id="theme" aria-label="Dark mode" aria-pressed="false" hidden><span class="moon">{{ partial "icon" "moon" }}</span><span class="sun">{{ partial "icon" "sun" }}</span></button>
+    <button class="toggle" type="button" id="menu" aria-label="Navigation menu" aria-expanded="false" aria-controls="navigation" hidden>{{ partial "icon" "menu" }}</button>
+  </div>
+</header>
+<main id="main" class="inner">{{ block "main" . }}{{ end }}</main>
+<footer class="inner site-end">
+  <span>© {{ now.Year }} Rui Wang &nbsp;·&nbsp; <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></span>
+  <a href="#top">Back to top ↑</a>
+</footer>
+<dialog id="citation" aria-labelledby="cite-heading">
+  <div class="row"><h2 id="cite-heading">BibTeX</h2><button type="button" class="toggle" id="close" aria-label="Close citation">{{ partial "icon" "close" }}</button></div>
+  <pre tabindex="0"></pre>
+  <div class="actions"><button class="primary" type="button" id="copy">Copy BibTeX</button><a id="download-bib" download>Download .bib</a></div>
+  <p id="status" aria-live="polite"></p>
+</dialog>
+</body>
+</html>

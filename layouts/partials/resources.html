@@ -1,0 +1,7 @@
+<div class="resources">
+  {{ with .Params.url_paper }}<a href="{{ . }}">{{ partial "icon" "out" }}{{ if eq $.Params.paper_id 17 }}Patent{{ else }}Paper{{ end }}</a>{{ end }}
+  {{ with .Params.url_pdf }}<a href="{{ . | relURL }}">{{ partial "icon" "paper" }}PDF</a>{{ end }}
+  {{ with .Params.url_code }}<a href="{{ . }}">{{ partial "icon" "code" }}Code</a>{{ end }}
+  {{ with .Resources.GetMatch "cite.bib" }}<a data-cite href="{{ .RelPermalink }}" download>{{ partial "icon" "quote" }}BibTeX</a>
+  <template>{{ .Content }}</template>{{ end }}
+</div>

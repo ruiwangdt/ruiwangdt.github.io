@@ -1,0 +1,99 @@
+{{ define "main" }}
+{{ $papers := (site.GetPage "/publication").RegularPages }}
+{{ $archive := (site.GetPage "/publication").RelPermalink }}
+{{ with site.GetPage "/authors/admin" }}
+<section id="about" class="intro">
+  <div class="identity">
+    <h1>{{ .Title }} <span lang="zh-Hans">{{ .Params.native_name }}</span></h1>
+    <p class="role">{{ .Params.role }} <span>·</span> {{ .Params.institution }}</p>
+  </div>
+  <div class="photo">
+    {{ with .Resources.GetMatch "avatar*" }}
+    {{ $p := .Fill "672x778 Center jpg q89" }}
+    <img src="{{ $p.RelPermalink }}" width="{{ $p.Width }}" height="{{ $p.Height }}" alt="Rui Wang" fetchpriority="high">
+    {{ end }}
+  </div>
+  <div class="biography">{{ .Content }}{{ partial "contact" . }}</div>
+</section>
+{{ end }}
+<section id="publications" class="block">
+  <div class="row">
+    <h2>Selected publications</h2>
+    <a class="primary more" href="{{ $archive }}">View all {{ len (where $papers "Params.paper_id" "ne" 17) }} publications {{ partial "icon" "arrow" }}</a>
+  </div>
+  <div class="featured">
+    {{ range .Params.selected }}
+    {{ range where $papers "Params.paper_id" . }}
+    <article>
+      <a class="illustration" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ printf "design/figure-%d.svg" .Params.paper_id | relURL }}" width="600" height="294" alt=""></a>
+      <div class="credit"><b>{{ .Params.abbr }} {{ .Date.Year }}</b><span>{{ if in (first .Params.equal .Params.authors) "Rui Wang" }}Co-first author{{ else if eq (index .Params.authors 0) "Rui Wang" }}First author{{ else }}Co-author{{ end }}</span></div>
+      <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+      <p>{{ index site.Data.contributions (string .Params.paper_id) }}</p>
+      {{ partial "resources" . }}
+    </article>
+    {{ end }}
+    {{ end }}
+  </div>
+</section>
+<section id="research" class="block">
+  <h2>Research</h2>
+  <article class="split topic">
+    <h3>Generative models for physical systems</h3>
+    <div>
+      <p>To steer smoke around obstacles and into a target outlet, a controller has to anticipate how each action will change the flow. In <a href="{{ (site.GetPage "/publication/hu-2024-wavelet").RelPermalink }}">WDNO</a>, I proposed applying diffusion to the wavelet coefficients of an entire trajectory. This let us model both the sharp edges of a smoke plume and its movement over time.</p>
+      <p>What happens when the predicted flow is wrong? In <a href="{{ (site.GetPage "/publication/hu-2025-uncertain").RelPermalink }}">SafeDiffCon</a>, we used conformal prediction to account for model uncertainty when choosing control actions. I derived the uncertainty quantile and its coverage guarantee.</p>
+    </div>
+  </article>
+  <article class="split topic">
+    <h3>Over-the-air learning for wireless networks</h3>
+    <div>
+      <p>How can many access points serve the same users without sharing channel estimates? In our work on <a href="{{ (site.GetPage "/project/AI4Comm").RelPermalink }}">cell-free massive MIMO</a>, access points and users exchange pilot signals to train their transmitters and receivers. I proved that our <a href="{{ (site.GetPage "/publication/dai-2024-distributed").RelPermalink }}">downlink precoding algorithm</a> converges when each access point has its own power limit.</p>
+      <p>In a collaboration with Huawei Wireless, I led three graduate students in developing and testing a <a href="{{ (site.GetPage "/project/RelayNet").RelPermalink }}">relay training algorithm</a>. I designed a 5G NR-compatible frame for exchanging forward and reverse pilots in time-varying channels.</p>
+    </div>
+  </article>
+  <article class="split topic">
+    <h3>Wireless sensing and localization</h3>
+    <div>
+      <p>A receiver can pick up several reflections of the same signal, each with its own delay and Doppler shift. In <a href="{{ (site.GetPage "/publication/yang-2021-joint").RelPermalink }}">JEVAR</a>, we used a conjugate pair of Zadoff–Chu sequences to separate timing and frequency offsets for each propagation path. I designed and simulated the single-path estimator for velocity, angle of arrival and range.</p>
+    </div>
+  </article>
+</section>
+{{ range where $papers "Params.paper_id" 17 }}
+<section id="patent" class="block split">
+  <h2>U.S. patent</h2>
+  <div class="notes"><article>
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    <p>{{ partial "authors" . }}<br><a href="{{ .Params.url_paper }}">{{ .Params.abbr }} {{ partial "icon" "out" }}</a> · Granted {{ .Date.Format "January 2, 2006" }}</p>
+  </article></div>
+</section>
+{{ end }}
+<section class="block split" id="experience">
+  <h2>Experience</h2>
+  {{ partial "timeline" site.Data.appointments }}
+</section>
+<section class="block split" id="education">
+  <h2>Education</h2>
+  {{ partial "timeline" site.Data.education }}
+</section>
+<section id="service" class="block split">
+  <h2>Teaching &amp; service</h2>
+  <div class="notes">
+    <article><h3>Teaching</h3>
+      <p>I was a teaching assistant for Mathematical Foundations of Artificial Intelligence (graduate, 2021 and 2023) and Linear Algebra (undergraduate, 2019).</p>
+    </article>
+    <article><h3>Mentoring</h3><p>I co-supervised two doctoral students and two master’s students.</p></article>
+    <article><h3>Peer review</h3>
+      <ul><li>IEEE Transactions on Wireless Communications</li>
+      <li>IEEE Transactions on Communications</li>
+      <li>IEEE Internet of Things Journal</li>
+      <li>IEEE Transactions on Machine Learning in Communications and Networking</li></ul>
+    </article>
+  </div>
+</section>
+<section id="contact" class="block split">
+  <h2>Contact</h2>
+  <div class="contact"><p>For research questions and collaborations, reach me at</p>
+    <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }} {{ partial "icon" "out" }}</a>
+  </div>
+</section>
+{{ end }}

@@ -1,0 +1,6 @@
+"1": I proposed modeling entire trajectories with diffusion in the wavelet domain and built a benchmark spanning five physical systems, from transport equations to weather data.
+"2": I extended over-the-air learning to cell-free massive MIMO. Access points train their receivers locally, reducing the amount of data sent over the fronthaul.
+"3": I developed a way to train distributed relays using reverse pilots. These signals carry gradients over the air, so the relays can adapt without explicit channel estimates.
+"9": I proved convergence and supervised the first author in designing and simulating the downlink precoding algorithm.
+"10": I designed and simulated the single-path estimator for jointly estimating velocity, angle of arrival and range.
+"13": I derived the conformal uncertainty quantile and its coverage guarantee for diffusion-based control.

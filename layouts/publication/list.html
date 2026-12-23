@@ -1,0 +1,54 @@
+{{ define "main" }}
+{{ $papers := where .RegularPages "Params.paper_id" "ne" 17 }}
+{{ $first := 0 }}
+{{ $shared := 0 }}
+{{ range $papers }}
+  {{ if gt .Params.equal 0 }}
+    {{ if in (first .Params.equal .Params.authors) "Rui Wang" }}{{ $shared = add $shared 1 }}{{ end }}
+  {{ else if eq (index .Params.authors 0) "Rui Wang" }}
+    {{ $first = add $first 1 }}
+  {{ end }}
+{{ end }}
+<div class="archive">
+  <a class="back" href="{{ site.Home.RelPermalink }}#publications">← Selected publications</a>
+  <h1>Publications</h1>
+  <p class="deck">{{ len $papers }} publications including workshop papers · {{ $first }} first-author papers · {{ $shared }} co-first-author {{ if eq $shared 1 }}paper{{ else }}papers{{ end }}</p>
+  <form class="filters" role="search" id="filters" hidden>
+    <label>{{ partial "icon" "search" }}<input type="search" placeholder="Search title, author or venue" aria-label="Search title, author or venue"></label>
+    <select id="year" aria-label="Publication year"><option value="">All years</option>
+      {{ range $papers.GroupByDate "2006" }}<option>{{ .Key }}</option>{{ end }}
+    </select>
+    <select id="role" aria-label="Author role">
+      <option value="">All author roles</option><option value="lead">First or co-first</option><option value="first">First author</option><option value="co-first">Co-first author</option><option value="other">Other co-author</option>
+    </select>
+    <button type="reset">Reset</button>
+  </form>
+  <div class="row small"><span id="results" role="status">Showing {{ len $papers }} papers</span><span>* Equal contribution</span></div>
+  {{ range $papers.GroupByDate "2006" }}
+  <section class="year" data-year="{{ .Key }}">
+    <h2>{{ .Key }}</h2>
+    <div>
+    {{ range sort .Pages "Params.paper_id" }}
+    {{ $role := "other" }}
+    {{ if in (first .Params.equal .Params.authors) "Rui Wang" }}{{ $role = "co-first" }}{{ else if eq (index .Params.authors 0) "Rui Wang" }}{{ $role = "first" }}{{ end }}
+    <article data-role="{{ $role }}">
+      <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+      <p class="authors">{{ partial "authors" . }}</p>
+      <p class="venue">{{ .Params.publication }} <b>({{ .Params.abbr }})</b>{{ with .Params.presentation }} · {{ . }}{{ end }}</p>
+      {{ partial "resources" . }}
+    </article>
+    {{ end }}
+    </div>
+  </section>
+  {{ end }}
+  <p id="empty" hidden>No papers match these filters. Try a different keyword or reset the filters.</p>
+  {{ range where .RegularPages "Params.paper_id" 17 }}
+  <section class="year" id="patent"><h2>Patent</h2><div><article>
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    <p class="authors">{{ partial "authors" . }}</p>
+    <p class="venue">{{ .Params.abbr }} · Granted {{ .Date.Format "January 2, 2006" }}</p>
+    {{ partial "resources" . }}
+  </article></div></section>
+  {{ end }}
+</div>
+{{ end }}

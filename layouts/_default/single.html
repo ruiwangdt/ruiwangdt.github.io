@@ -1,0 +1,13 @@
+{{ define "main" }}
+<article class="detail">
+  <a class="back" href="{{ site.Home.RelPermalink }}#research">← Research</a>
+  <h1>{{ .Title }}</h1>{{ .Content }}
+  {{ $alt := .Params.image_alt }}
+  {{ with .Resources.GetMatch "featured.*" }}<img src="{{ .RelPermalink }}" alt="{{ $alt }}">{{ end }}
+  {{ with .Params.papers }}
+  <h2>Related papers</h2>
+  {{ $papers := (site.GetPage "/publication").RegularPages }}
+  {{ range . }}{{ range where $papers "Params.paper_id" . }}<p><a href="{{ .RelPermalink }}">{{ .Title }}</a> · {{ .Params.abbr }} {{ .Date.Year }}</p>{{ end }}{{ end }}
+  {{ end }}
+</article>
+{{ end }}
