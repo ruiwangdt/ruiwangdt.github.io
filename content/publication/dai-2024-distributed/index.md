@@ -18,6 +18,10 @@ pages: "1157-1168"
 doi: "10.1109/TCOMM.2024.3443735"
 url_paper: "https://ieeexplore.ieee.org/document/10636243"
 url_pdf: "pubs/Distributed_Downlink_Precoding.pdf"
+summary: >-
+  We trained downlink precoders and receive combiners by exchanging pilot signals between access points and users.
+  With manifold optimization, we enforced a separate power constraint at each access point without sharing channel
+  estimates over the fronthaul. In simulations, we tracked how the average sum rate changed over successive training iterations.
 abstract: >-
   This paper proposes a novel downlink precoding method for a cell-free massive multiple-input multiple-output (CF-mMIMO)
   network, requiring no channel state information sharing between the access points via fronthaul links. By

@@ -13,4 +13,6 @@ featured: false
 pages: "1205-1209"
 doi: "10.1109/IEEECONF53345.2021.9723157"
 url_paper: "https://ieeexplore.ieee.org/document/9723157"
+summary: >-
+  We used backpropagation to study how nodes can coordinate their updates when multiple users share a MIMO relay network.
 ---

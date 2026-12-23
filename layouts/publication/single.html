@@ -12,6 +12,7 @@
   {{ with partial "contribution" . }}<h2>{{ T "contribution" }}</h2><p>{{ . }}</p>{{ end }}
   {{ if $zh }}
     {{ with index site.Data.publications_zh (string .Params.paper_id) }}<h2>{{ T "summary" }}</h2><p>{{ .summary }}</p>{{ end }}
+  {{ else if .Params.summary }}<h2>{{ T "summary" }}</h2><p>{{ .Params.summary }}</p>
   {{ else if .Params.abstract }}<h2>Abstract</h2><p>{{ .Params.abstract }}</p>
   {{ else if .Summary }}<h2>{{ T "summary" }}</h2><p>{{ .Summary }}</p>{{ end }}
   {{ with .Params.doi }}<p class="doi"><a href="https://doi.org/{{ . }}">DOI {{ . }} {{ partial "icon" "out" }}</a></p>{{ end }}

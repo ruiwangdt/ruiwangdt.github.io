@@ -15,6 +15,10 @@ publication: "United States Patent and Trademark Office"
 abbr: "US11456818B2"
 featured: false
 url_paper: "https://patents.google.com/patent/US11456818B2/en"
+summary: >-
+  To improve receiver sensitivity in Bluetooth Low Energy systems, we introduced bit interleaving at the transmitter
+  and modeled the modulator and convolutional encoder as finite-state machines at the receiver.
+  We used the BCJR algorithm to exchange information iteratively between the demodulator and decoder.
 abstract: >-
   The invention belongs to the field of low-power consumption Bluetooth technology in wireless communication, in
   particular to a method for improving the sensitivity of the receiver in a low-power consumption

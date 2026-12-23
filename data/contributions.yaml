@@ -1,5 +1,2 @@
 "2": I derived the update rules for uplink beamforming, designed the training algorithm and evaluated it in simulations.
 "3": I derived the beamforming updates for the relays, designed the frame structure for forward and reverse training, and evaluated the algorithm in simulations.
-"9": I analyzed the convergence of the downlink precoding algorithm and supervised the first author’s work on algorithm design and simulation.
-"10": I designed and simulated the single-path estimator used in JEVAR to estimate timing and frequency offsets separately.
-"13": I derived a weighted conformal quantile for errors in predicted safety scores and analyzed the coverage of the resulting interval under distribution shift.

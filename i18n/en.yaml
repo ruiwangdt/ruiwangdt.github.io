@@ -65,15 +65,15 @@ serviceTitle:
 teaching:
   other: "Teaching"
 teachingText:
-  other: "I was a teaching assistant for Mathematical Foundations of Artificial Intelligence (graduate, 2021 and 2023) and Linear Algebra (undergraduate, 2019)."
+  other: "Teaching assistant for Mathematical Foundations of Artificial Intelligence (graduate, 2021 and 2023) and Linear Algebra (undergraduate, 2019)."
 mentoring:
   other: "Mentoring"
 mentoringText:
-  other: "I co-supervised two doctoral students and two master’s students."
+  other: "Co-supervised two doctoral students and two master’s students."
 peerReview:
   other: "Peer review"
 contactText:
-  other: "For research questions and collaborations, reach me at"
+  other: "For research questions and collaborations, please email"
 search:
   other: "Search title, author or venue"
 year:

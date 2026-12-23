@@ -25,8 +25,8 @@ url_paper: "https://proceedings.mlr.press/v267/hu25t.html"
 url_pdf: "https://raw.githubusercontent.com/mlresearch/v267/main/assets/hu25t/hu25t.pdf"
 url_code: "https://github.com/AI4Science-WestlakeU/safediffcon"
 summary: >-
-  SafeDiffCon uses conformal prediction to estimate uncertainty when a diffusion model plans how to control
-  a physical system. The method uses that estimate during training and inference to balance control
-  objectives with safety constraints. We evaluated it on Burgers’ equation, incompressible flow and a nuclear
-  fusion control problem.
+  In SafeDiffCon, we used a weighted conformal quantile to construct a prediction interval for the safety score.
+  We analyzed how often this interval covers the true score under distribution shift.
+  During post-training and inference, we used the uncertainty estimate to balance control objectives
+  with safety constraints. We evaluated the method on Burgers’ equation, incompressible flow and nuclear fusion control.
 ---

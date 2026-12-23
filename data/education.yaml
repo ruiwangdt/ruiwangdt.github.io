@@ -6,7 +6,7 @@
   profile: https://scholar.google.com/citations?user=D0YVu3oAAAAJ&hl=en
   award: Academic Excellence Scholarship
   duration: for five consecutive years
-  description: My doctoral work focused on distributed optimization and parameter estimation in wireless relay and cell-free networks.
+  description: We studied distributed optimization and parameter estimation in wireless relay and cell-free networks.
   gratitude: I will always be grateful for Professor Jiang’s guidance during my doctoral studies and for the care and dedication he showed his students.
   zh:
     role: 通信工程博士
@@ -16,7 +16,7 @@
     professor: 蒋轶
     award: 优秀学业奖学金
     duration: 连续五年获奖
-    description: 我研究无线中继网络和无蜂窝网络中的分布式优化与参数估计。
+    description: 我们研究无线中继网络和无蜂窝网络中的分布式优化与参数估计。
     gratitude: 我始终感念蒋老师在我读博期间的悉心指导，也一直铭记他对学生的那份认真与负责。
 - role: B.Eng. in Communication Engineering
   institution: Northeastern University

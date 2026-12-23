@@ -7,4 +7,4 @@ image_alt: A source and destination communicating through multiple relays in the
 
 We modeled a network of wireless relays as a quasi-neural network. The source sends known pilot signals through the relays. The destinations compare the received signals with the pilots and send error information back through the network. When the channel is reciprocal, each relay can use the returning signals to update its beamforming weights without explicitly estimating the channel.
 
-On a project with Huawei Wireless, I led three graduate students in designing and testing the algorithm. I designed a 5G NR-compatible frame that schedules forward and reverse pilots so the relays can retrain as the channels change.
+In collaboration with Huawei Wireless, we designed and tested the relay training algorithm. We scheduled forward and reverse pilots in a 5G NR-compatible frame so the relays can retrain as the channels change.
