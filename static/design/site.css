@@ -89,18 +89,10 @@ nav a[aria-current]:after{content:'';display:block;position:absolute;bottom:-1px
 .credit .pub-date{border-left:1px solid var(--line);padding-left:12px}
 .publication-overview{font-size:.96rem;text-wrap:balance}
 .publication-overview a{font-weight:600}
-.publication-summary{margin-top:22px;padding:18px 16px 16px;border-radius:10px;background:linear-gradient(110deg,var(--wash) 44%,var(--venue-bg));text-align:center}
-.publication-counts{display:grid;grid-template-columns:repeat(3,1fr);margin:0;line-height:1.25;color:var(--ink)}
-.publication-counts div{display:flex;align-items:center;justify-content:center;gap:12px}
-.publication-counts div+div{border-left:1px solid color-mix(in srgb,var(--muted) 28%,transparent)}
-.publication-counts dt{font-size:1.06rem;font-weight:650}
-.publication-counts dd{margin:0;font-size:.94rem;color:var(--accent);font-weight:600;white-space:nowrap}
-.publication-counts strong{font-size:2.1rem;line-height:1;color:inherit;font-weight:700;vertical-align:-.06em}
-.main-conferences dd{color:var(--venue-ink)}
-.publication-summary .publication-overview{margin-top:12px;font-size:1rem}
-.publication-summary .publication-overview a{color:var(--venue-ink);font-weight:700;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}
-.publication-summary .publication-overview a:hover{text-decoration-color:currentColor}
-.publication-summary .publication-overview span{font-weight:600;color:var(--venue-ink)}
+.publication-venues{display:flex;flex-wrap:wrap;gap:11px clamp(22px,3.4vw,46px);margin:19px 0 0;padding:0;list-style:none;color:var(--muted);font-size:.94rem}
+.publication-venues li{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px}
+.publication-venues a:not(.venue-badge){font-weight:650;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 30%,transparent)}
+.publication-venues a:not(.venue-badge):hover{text-decoration-color:currentColor}
 .archive .publication-overview{margin-top:5px}
 .deck strong,.deck span,.publication-overview span{white-space:nowrap}
 html:lang(zh) .deck{text-wrap:balance}
@@ -108,7 +100,7 @@ html:lang(zh) .deck{text-wrap:balance}
 .venue-badge.journal{background:var(--wash);color:var(--muted);font-weight:500}
 .venue .venue-badge{margin-inline-start:.3rem;vertical-align:middle}
 .author-badge{display:inline-block;padding:4px 9px;border-radius:5px;background:var(--lead-bg);color:var(--lead-ink);font-size:.84rem;line-height:1.35;font-weight:700;white-space:nowrap}
-html:lang(en) .author-badge.co-first{background:var(--shared-bg);color:var(--shared-ink)}
+:where(html:lang(en)) .author-badge.co-first{background:var(--shared-bg);color:var(--shared-ink)}
 .year .author-badge{margin-bottom:9px}
 .featured h3{font:normal 1.46rem/1.24 var(--serif);letter-spacing:-.024em;text-wrap:pretty}
 .featured p{margin:12px 0 18px;text-wrap:pretty;font-size:.963rem;line-height:1.62}
@@ -186,12 +178,12 @@ html:lang(zh) :is(h1,h2,h3,.brand){letter-spacing:.01em;line-height:1.36;font-we
 html:lang(zh) .brand{letter-spacing:.06em}
 html:lang(zh) .intro h1 span{font:normal .47em/1.15 Georgia,serif;letter-spacing:-.02em;vertical-align:.09em;margin-left:.1em}
 html:lang(zh) .biography{line-height:1.9;letter-spacing:0}
-html:lang(zh) .featured .credit{column-gap:9px;margin-bottom:12px}
-html:lang(zh) .featured .credit b{font-size:.91rem;font-weight:700;letter-spacing:.02em}
-html:lang(zh) .featured :is(.author-badge,.ccf){font-weight:700;font-size:.91rem;padding:5px 10px;line-height:1.4;color:white;background:var(--brand)}
-html:lang(zh) .featured .ccf{background:#265ca4}
-html:lang(zh)[data-theme=dark] .featured .author-badge{color:var(--bg);background:var(--accent)}
-html:lang(zh)[data-theme=dark] .featured .ccf{color:var(--bg);background:#a6cbff}
+.featured .credit{column-gap:9px;margin-bottom:12px}
+.featured .credit b{font-size:.91rem;font-weight:700;letter-spacing:.02em}
+.featured .credit :is(.author-badge,.ccf){font-weight:700;font-size:.91rem;padding:5px 10px;line-height:1.4;color:white;background:var(--brand)}
+.featured .credit .ccf{background:#265ca4}
+[data-theme=dark] .featured .credit .author-badge{color:var(--bg);background:var(--accent)}
+[data-theme=dark] .featured .credit .ccf{color:var(--bg);background:#a6cbff}
 html:lang(zh) .featured h3{font-size:1.32rem}
 html:lang(zh) .featured p{line-height:1.8}
 html:lang(zh) .original-title{margin:5px 0 0;color:var(--muted);font-size:.94rem;line-height:1.45;text-wrap:pretty}
@@ -217,10 +209,15 @@ html:lang(zh) .topic p,html:lang(zh) .detail p{line-height:1.87}
   .timeline article{grid-template-columns:1fr;gap:4px}
   .featured .resources{gap:6px 12px}
 }
-@media(min-width:851px) and (max-width:1010px){
-  html:lang(zh) .featured .credit{column-gap:5px}
-  html:lang(zh) .featured .credit b{font-size:.83rem}
-  html:lang(zh) .featured .credit :is(.author-badge,.ccf){padding-inline:5px;font-size:.85rem}
+@media(min-width:851px) and (max-width:1060px),(max-width:355px){
+  .featured .credit{column-gap:5px}
+  .featured .credit b{font-size:.82rem;letter-spacing:0}
+  .featured .credit :is(.author-badge,.ccf){padding-inline:5px;font-size:.8rem}
+}
+@media(max-width:380px),(min-width:851px) and (max-width:1000px){
+  .publication-venues .flagship span{display:none}
+  .publication-venues{column-gap:18px;font-size:.88rem}
+  .publication-venues li{column-gap:7px}
 }
 @media(max-width:850px){
   .topbar{gap:10px;min-height:65px;flex-wrap:wrap}
@@ -252,12 +249,7 @@ html:lang(zh) .topic p,html:lang(zh) .detail p{line-height:1.87}
   .biography .actions{grid-column:1 / -1;gap:24px}
 }
 @media(max-width:680px){
-  .publication-summary{margin-top:16px;padding:16px 8px 13px}
-  .publication-counts div{flex-direction:column;gap:6px}
-  .publication-counts dt{font-size:clamp(.81rem,3.7vw,.94rem)}
-  .publication-counts dd{font-size:.82rem}
-  .publication-counts strong{font-size:1.75rem}
-  .publication-summary .publication-overview{font-size:.92rem;padding-inline:4px;line-height:1.65}
+  .publication-venues{flex-direction:column;gap:10px;font-size:.9rem}
   html:lang(zh) .intro h1{font-size:clamp(2.25rem,8.8vw,3.3rem)}
   html:lang(zh) .intro h1 span{white-space:nowrap}
   html:lang(zh) .affiliation a+span{display:block}

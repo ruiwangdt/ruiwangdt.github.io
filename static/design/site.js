@@ -96,17 +96,30 @@ if (filters) {
   const role = byId('role');
   const normalize = str => str.toLowerCase().replace(/王锐/g, 'rui wang').replace(/[-‑–.,:]/g, ' ');
   const papers = [...document.querySelectorAll('[data-role]')].map(el => ({
-    el, role: el.dataset.role, year: el.closest('.year').dataset.year,
+    el, role: el.dataset.role, venue: el.dataset.venue, year: el.closest('.year').dataset.year,
     text: normalize([...el.querySelectorAll('h3,p')].map(p => p.textContent).join(' '))
   }));
+  // A venue link selects the exact abbreviation (TSP and JSTSP are distinct).
+  const url = new URL(location.href);
+  let linkedVenue = url.searchParams.get('venue');
+  if (linkedVenue && papers.some(p => p.venue === linkedVenue)) {
+    query.value = linkedVenue;
+    if (language) language.search = new URLSearchParams({venue: linkedVenue});
+  }
   function filter() {
+    if (linkedVenue && query.value !== linkedVenue) {
+      linkedVenue = null;
+      if (language) language.search = '';
+      url.searchParams.delete('venue');
+      if (location.protocol !== 'file:') history.replaceState(history.state, '', url);
+    }
     let count = 0;
     const words = normalize(query.value.trim()).split(/\s+/);
     for (const paper of papers) {
       const matchesRole = !role.value || role.value === paper.role ||
         (role.value === 'lead' && paper.role !== 'other');
-      const show = words.every(word => paper.text.includes(word)) &&
-        matchesRole && (!year.value || year.value === paper.year);
+      const matchesQuery = linkedVenue ? paper.venue === linkedVenue : words.every(word => paper.text.includes(word));
+      const show = matchesQuery && matchesRole && (!year.value || year.value === paper.year);
       paper.el.hidden = !show;
       if (show) count++;
     }
@@ -120,6 +133,7 @@ if (filters) {
       'Showing ' + count + (count === 1 ? ' paper' : ' papers');
   }
   filters.hidden = false;
+  filter();
   filters.oninput = filters.onchange = filter;
   filters.onsubmit = e => e.preventDefault();
   filters.onreset = () => requestAnimationFrame(() => { filter(); query.focus(); });

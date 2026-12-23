@@ -28,7 +28,7 @@
     <div>
     {{ range sort .Pages "Params.paper_id" }}
     {{ $role := partial "author-role" . }}
-    <article data-role="{{ $role }}">
+    <article data-role="{{ $role }}" data-venue="{{ .Params.abbr }}">
       {{ partial "author-badge" $role }}
       <h3><a href="{{ .RelPermalink }}">{{ partial "local-title" . }}</a></h3>
       {{ if $zh }}<p class="original-title" lang="en">{{ .Title }}</p>{{ end }}

@@ -23,17 +23,24 @@
     <h2>{{ T "selected" }}</h2>
     <a class="primary more" href="{{ $archive }}">{{ T "viewAll" (len $publications) }} {{ partial "icon" "arrow" }}</a>
   </div>
-  {{ if $zh }}
-  {{ $counts := partial "author-counts" $publications }}
-  <div class="publication-summary">
-    <dl class="publication-counts" aria-label="论文统计">
-      <div><dt>{{ T "firstAuthor" }}</dt><dd><strong>{{ $counts.first }}</strong> 篇</dd></div>
-      <div><dt>{{ T "coFirstAuthor" }}</dt><dd><strong>{{ $counts.shared }}</strong> 篇</dd></div>
-      <div class="main-conferences"><dt>CCF A 主会</dt><dd><strong>{{ len (where $publications "Params.ccf" "A") }}</strong> 篇</dd></div>
-    </dl>
-    {{ partial "publication-overview-zh" $publications }}
-  </div>
-  {{ end }}
+  <ul class="publication-venues" aria-label="{{ if $zh }}部分发表会议和期刊{{ else }}Selected conferences and journals{{ end }}">
+    {{ with sort (where $publications "Params.ccf" "A") "Params.paper_id" }}
+    <li>
+      <span>{{ range $i, $paper := . }}{{ if $i }} · {{ end }}<a href="{{ $paper.RelPermalink }}">{{ $paper.Params.abbr }}</a>{{ end }}</span>
+      {{ partial "venue-badge" (index . 0) }}
+    </li>
+    {{ end }}
+    {{ with where $publications "Params.abbr" "GLOBECOM" }}
+    <li>
+      <a href="{{ $archive }}?venue=GLOBECOM">GLOBECOM</a>
+      {{ partial "venue-badge" (index . 0) }}
+    </li>
+    {{ end }}
+    <li>
+      <span>{{ range $i, $journal := slice "TCOM" "JSTSP" "TSP" }}{{ if $i }} · {{ end }}<a href="{{ $archive }}?venue={{ $journal }}">{{ $journal }}</a>{{ end }}</span>
+      <span class="venue-badge journal">{{ if $zh }}IEEE 期刊{{ else }}IEEE Journals{{ end }}</span>
+    </li>
+  </ul>
   <div class="featured">
     {{ range site.Params.selected }}
     {{ range where $papers "Params.paper_id" . }}
