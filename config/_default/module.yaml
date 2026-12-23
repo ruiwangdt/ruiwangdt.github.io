@@ -6,3 +6,11 @@ mounts:
       - 'post/**'
       - 'event/**'
       - 'slides/**'
+      - 'publication/**'
+  # Both languages use the same publication records, BibTeX and paper IDs.
+  - source: content/publication
+    target: content/publication
+    lang: en
+  - source: content/publication
+    target: content/publication
+    lang: zh

@@ -1,0 +1,104 @@
+About:
+  other: "About"
+Publications:
+  other: "Publications"
+Research:
+  other: "Research"
+Experience:
+  other: "Experience"
+Education:
+  other: "Education"
+Service:
+  other: "Service"
+Contact:
+  other: "Contact"
+skip:
+  other: "Skip to content"
+navigation:
+  other: "Main"
+menu:
+  other: "Navigation menu"
+dark:
+  other: "Dark mode"
+backTop:
+  other: "Back to top"
+closeCitation:
+  other: "Close citation"
+copyBib:
+  other: "Copy BibTeX"
+downloadBib:
+  other: "Download .bib"
+copied:
+  other: "Copied to clipboard."
+copyFallback:
+  other: "Citation selected. Press ⌘C or Ctrl+C to copy."
+pageTitle:
+  other: "Rui Wang 王锐 | Wireless Communications & AI for Science"
+cvLabel:
+  other: "CV (PDF, opens in a new tab)"
+cv:
+  other: "CV"
+email:
+  other: "Email"
+scholar:
+  other: "Google Scholar"
+selected:
+  other: "Selected publications"
+allPapers:
+  other: "All publications"
+viewAll:
+  other: "View all {{ . }} publications"
+firstAuthor:
+  other: "First author"
+coFirstAuthor:
+  other: "Co-first author"
+patent:
+  other: "Patent"
+usPatent:
+  other: "U.S. patent"
+paper:
+  other: "Paper"
+code:
+  other: "Code"
+serviceTitle:
+  other: "Teaching & service"
+teaching:
+  other: "Teaching"
+teachingText:
+  other: "I was a teaching assistant for Mathematical Foundations of Artificial Intelligence (graduate, 2021 and 2023) and Linear Algebra (undergraduate, 2019)."
+mentoring:
+  other: "Mentoring"
+mentoringText:
+  other: "I co-supervised two doctoral students and two master’s students."
+peerReview:
+  other: "Peer review"
+contactText:
+  other: "For research questions and collaborations, reach me at"
+search:
+  other: "Search title, author or venue"
+year:
+  other: "Publication year"
+years:
+  other: "All years"
+role:
+  other: "Author role"
+roles:
+  other: "All author roles"
+lead:
+  other: "First or co-first"
+other:
+  other: "Other co-author"
+reset:
+  other: "Reset"
+equal:
+  other: "Equal contribution"
+empty:
+  other: "No papers match these filters. Try a different keyword or reset the filters."
+related:
+  other: "Related papers"
+contribution:
+  other: "My contribution"
+summary:
+  other: "Summary"
+oral:
+  other: "Oral"

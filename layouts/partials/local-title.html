@@ -1,0 +1,9 @@
+{{- $name := .Title -}}
+{{- if eq .Lang "zh" -}}
+  {{- if .Params.paper_id -}}
+    {{- with index site.Data.publications_zh (string .Params.paper_id) -}}{{- $name = .title -}}{{- end -}}
+  {{- else if eq .Section "publication" -}}
+    {{- $name = T "allPapers" -}}
+  {{- end -}}
+{{- end -}}
+{{- return $name -}}

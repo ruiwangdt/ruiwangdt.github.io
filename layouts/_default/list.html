@@ -1,6 +1,6 @@
 {{ define "main" }}
 <section class="detail">
-  <a class="back" href="{{ site.Home.RelPermalink }}#research">← Research</a>
+  <a class="back" href="{{ site.Home.RelPermalink }}#research">← {{ T "Research" }}</a>
   <h1>{{ .Title }}</h1>
   {{ range .RegularPages }}<h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2><p>{{ .Summary }}</p>{{ end }}
 </section>

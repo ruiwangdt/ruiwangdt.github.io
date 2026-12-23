@@ -2,12 +2,21 @@
   institution: Tsinghua University
   dates: Dec 2024 – Dec 2026
   department: Department of Automation
-  lab: Institute of Brain and Cognitive Sciences
-  link: https://www.au.tsinghua.edu.cn/en/szdw/jsdw1/Faculty/Institute_of_Brain_and_Cognitive_Sciences.htm
+  lab: Laboratory of Imaging and Intelligent Technology (LImIT)
+  link: https://media.au.tsinghua.edu.cn/index.htm
   detail: Hosted by
   professor: Qionghai Dai
   profile: https://media.au.tsinghua.edu.cn/info/1009/1112.htm
   description: I use computational models to study how the auditory cortex integrates sound over time.
+  zh:
+    role: 博士后
+    institution: 清华大学
+    department: 自动化系
+    dates: 2024年12月至2026年12月
+    lab: 成像与智能技术实验室（LImIT）
+    detail: 合作导师
+    professor: 戴琼海
+    description: 我通过计算建模，研究听觉皮层如何整合不同时刻的声音信息。
 - role: Visiting Scholar
   institution: Tsinghua University
   dates: Aug – Nov 2024
@@ -18,6 +27,15 @@
   lab: Decision Intelligence Lab
   link: https://people.iiis.tsinghua.edu.cn/~dilab/index.html
   description: I studied diffusion models and parameter-efficient fine-tuning.
+  zh:
+    role: 访问学者
+    institution: 清华大学
+    department: 交叉信息研究院
+    dates: 2024年8月至11月
+    lab: 决策智能实验室
+    detail: 合作导师
+    professor: 黄隆波
+    description: 访问期间，我主要研究扩散模型和参数高效微调方法。
 - role: Research Intern
   institution: Westlake University
   department: School of Engineering
@@ -26,5 +44,14 @@
   professor: Tailin Wu
   profile: https://tailin.org/
   lab: AI for Scientific Simulation and Discovery Lab
-  link: https://ai4s.lab.westlake.edu.cn/people/
+  link: https://ai4s.lab.westlake.edu.cn/
   description: I co-developed WDNO for simulating and controlling physical systems. I reproduced two baseline models, FNO and OFormer, and studied how prediction errors affect safety in SafeDiffCon.
+  zh:
+    role: 科研实习生
+    institution: 西湖大学
+    department: 工学院
+    dates: 2023年12月至2024年7月
+    lab: 人工智能与科学仿真发现实验室
+    detail: 指导老师
+    professor: 吴泰霖
+    description: 我和团队共同开发了用于物理系统仿真与控制的小波扩散神经算子（WDNO），并复现了 FNO 和 OFormer 两个基线模型。在 SafeDiffCon 项目中，我研究了预测误差对控制安全性的影响。

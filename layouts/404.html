@@ -1,3 +1,7 @@
 {{ define "main" }}
+{{ if eq .Lang "zh" }}
+<div class="detail"><h1>找不到此页面</h1><p>请返回<a href="{{ site.Home.RelPermalink }}">主页</a>，或浏览<a href="{{ (site.GetPage "/publication").RelPermalink }}">全部论文</a>。</p></div>
+{{ else }}
 <div class="detail"><h1>Page not found</h1><p>Return to the <a href="{{ site.Home.RelPermalink }}">homepage</a> or browse <a href="{{ (site.GetPage "/publication").RelPermalink }}">all publications</a>.</p></div>
+{{ end }}
 {{ end }}

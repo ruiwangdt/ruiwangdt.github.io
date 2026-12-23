@@ -1,16 +1,17 @@
 {{ define "main" }}
+{{ $zh := eq .Lang "zh" }}
 {{ $papers := (site.GetPage "/publication").RegularPages }}
 {{ $archive := (site.GetPage "/publication").RelPermalink }}
 {{ with site.GetPage "/authors/admin" }}
 <section id="about" class="intro">
   <div class="identity">
-    <h1>{{ .Title }} <span lang="zh-Hans">{{ .Params.native_name }}</span></h1>
-    <p class="role">{{ .Params.role }} <span>·</span> {{ .Params.institution }}</p>
+    <h1>{{ .Title }} <span lang="{{ cond $zh "en" "zh-Hans" }}">{{ .Params.native_name }}</span></h1>
+    <p class="role">{{ if $zh }}{{ .Params.institution }}{{ .Params.department }}{{ .Params.role }}{{ else }}{{ .Params.role }} <span>·</span> {{ .Params.institution }}{{ end }}</p>
   </div>
   <div class="photo">
     {{ with .Resources.GetMatch "avatar*" }}
     {{ $p := .Fill "672x778 Center jpg q89" }}
-    <img src="{{ $p.RelPermalink }}" width="{{ $p.Width }}" height="{{ $p.Height }}" alt="Rui Wang" fetchpriority="high">
+    <img src="{{ $p.RelPermalink }}" width="{{ $p.Width }}" height="{{ $p.Height }}" alt="{{ site.Title }}" fetchpriority="high">
     {{ end }}
   </div>
   <div class="biography">{{ .Content }}{{ partial "contact" . }}</div>
@@ -18,17 +19,18 @@
 {{ end }}
 <section id="publications" class="block">
   <div class="row">
-    <h2>Selected publications</h2>
-    <a class="primary more" href="{{ $archive }}">View all {{ len (where $papers "Params.paper_id" "ne" 17) }} publications {{ partial "icon" "arrow" }}</a>
+    <h2>{{ T "selected" }}</h2>
+    <a class="primary more" href="{{ $archive }}">{{ T "viewAll" (len (where $papers "Params.paper_id" "ne" 17)) }} {{ partial "icon" "arrow" }}</a>
   </div>
   <div class="featured">
-    {{ range .Params.selected }}
+    {{ range site.Params.selected }}
     {{ range where $papers "Params.paper_id" . }}
     <article>
       <a class="illustration" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ printf "design/figure-%d.svg" .Params.paper_id | relURL }}" width="600" height="294" alt=""></a>
       <div class="credit"><b>{{ .Params.abbr }} {{ .Date.Year }}</b>{{ partial "author-badge" (partial "author-role" .) }}</div>
-      <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-      <p>{{ index site.Data.contributions (string .Params.paper_id) }}</p>
+      <h3><a href="{{ .RelPermalink }}">{{ partial "local-title" . }}</a></h3>
+      {{ if $zh }}<p class="original-title" lang="en">{{ .Title }}</p>{{ end }}
+      <p>{{ partial "contribution" . }}</p>
       {{ partial "resources" . }}
     </article>
     {{ end }}
@@ -36,7 +38,30 @@
   </div>
 </section>
 <section id="research" class="block">
-  <h2>Research</h2>
+  <h2>{{ T "Research" }}</h2>
+  {{ if $zh }}
+  <article class="split topic">
+    <h3>物理系统的仿真与控制</h3>
+    <div>
+      <p>为了捕捉物理系统在时间和空间上的突变，我提出在小波域中对系统的完整演化轨迹进行扩散建模。在二维流体仿真中，我们用<a href="{{ (site.GetPage "/publication/hu-2024-wavelet").RelPermalink }}">小波扩散神经算子</a>（WDNO）规划控制方案。即使只能在边界附近施加外力，也能引导烟雾绕过障碍物，到达指定出口。</p>
+      <p>在 <a href="{{ (site.GetPage "/publication/hu-2025-uncertain").RelPermalink }}">SafeDiffCon</a> 中，我们进一步限制了进入危险区域的烟雾比例。为量化模型预测的不确定性，我推导了安全评分预测误差的共形分位数，并分析了数据分布发生变化时，预测区间对真实安全评分的覆盖率。</p>
+    </div>
+  </article>
+  <article class="split topic">
+    <h3>无线网络中的空口学习</h3>
+    <div>
+      <p>我研究如何让<a href="{{ (site.GetPage "/project/RelayNet").RelPermalink }}">无线中继节点</a>在没有显式信道估计的情况下学习波束赋形权重。信源先发送导频，目的节点再沿反向链路反馈误差信息。利用信道互易性，各中继节点就能在本地计算梯度、更新权重。</p>
+      <p>在与华为无线合作的项目中，我带领三名研究生设计算法并开展验证。我还设计了兼容 5G NR 的帧结构，安排正反向导频的发送时隙，使中继节点能在信道变化时重新训练。</p>
+      <p>我把这一方法拓展到<a href="{{ (site.GetPage "/project/AI4Comm").RelPermalink }}">无蜂窝大规模 MIMO 网络</a>。在上行链路中，接入点将多根天线接收的信号合并后再发往中央处理器，以减少前传开销。在<a href="{{ (site.GetPage "/publication/dai-2024-distributed").RelPermalink }}">下行预编码</a>中，我们采用流形优化，让每个接入点的发射功率都满足各自的约束。</p>
+    </div>
+  </article>
+  <article class="split topic">
+    <h3>无线感知与定位</h3>
+    <div>
+      <p>同一信号经不同路径到达接收机时，往往具有不同的时延和多普勒频移。在 <a href="{{ (site.GetPage "/publication/yang-2021-joint").RelPermalink }}">JEVAR</a> 中，我们通过逐径分解，联合估计目标的速度、到达角和距离。我设计并仿真验证了其中的单径估计器，利用一对共轭的 Zadoff–Chu 序列将频偏和时偏分开估计。</p>
+    </div>
+  </article>
+  {{ else }}
   <article class="split topic">
     <h3>Diffusion models for simulation and control</h3>
     <div>
@@ -58,32 +83,34 @@
       <p>Reflections can bring several copies of the same signal to a receiver, each with a different delay and Doppler shift. In <a href="{{ (site.GetPage "/publication/yang-2021-joint").RelPermalink }}">JEVAR</a>, we estimate velocity, angle of arrival and range by resolving one propagation path at a time. I designed and simulated the single-path estimator, which uses a conjugate pair of Zadoff–Chu sequences to separate timing and frequency offsets.</p>
     </div>
   </article>
+  {{ end }}
 </section>
 {{ range where $papers "Params.paper_id" 17 }}
 <section id="patent" class="block split">
-  <h2>U.S. patent</h2>
+  <h2>{{ T "usPatent" }}</h2>
   <div class="notes"><article>
-    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-    <p>{{ partial "authors" . }}<br><a href="{{ .Params.url_paper }}">{{ .Params.abbr }} {{ partial "icon" "out" }}</a> · Granted {{ .Date.Format "January 2, 2006" }}</p>
+    <h3><a href="{{ .RelPermalink }}">{{ partial "local-title" . }}</a></h3>
+    {{ if $zh }}<p class="original-title" lang="en">{{ .Title }}</p>{{ end }}
+    <p>{{ partial "authors" . }}<br><a href="{{ .Params.url_paper }}">{{ .Params.abbr }} {{ partial "icon" "out" }}</a> · {{ partial "granted" . }}</p>
   </article></div>
 </section>
 {{ end }}
 <section class="block split" id="experience">
-  <h2>Experience</h2>
+  <h2>{{ T "Experience" }}</h2>
   {{ partial "timeline" site.Data.appointments }}
 </section>
 <section class="block split" id="education">
-  <h2>Education</h2>
+  <h2>{{ T "Education" }}</h2>
   {{ partial "timeline" site.Data.education }}
 </section>
 <section id="service" class="block split">
-  <h2>Teaching &amp; service</h2>
+  <h2>{{ T "serviceTitle" }}</h2>
   <div class="notes">
-    <article><h3>Teaching</h3>
-      <p>I was a teaching assistant for Mathematical Foundations of Artificial Intelligence (graduate, 2021 and 2023) and Linear Algebra (undergraduate, 2019).</p>
+    <article><h3>{{ T "teaching" }}</h3>
+      <p>{{ T "teachingText" }}</p>
     </article>
-    <article><h3>Mentoring</h3><p>I co-supervised two doctoral students and two master’s students.</p></article>
-    <article><h3>Peer review</h3>
+    <article><h3>{{ T "mentoring" }}</h3><p>{{ T "mentoringText" }}</p></article>
+    <article><h3>{{ T "peerReview" }}</h3>
       <ul><li>IEEE Transactions on Wireless Communications</li>
       <li>IEEE Transactions on Communications</li>
       <li>IEEE Internet of Things Journal</li>
@@ -92,8 +119,8 @@
   </div>
 </section>
 <section id="contact" class="block split">
-  <h2>Contact</h2>
-  <div class="contact"><p>For research questions and collaborations, reach me at</p>
+  <h2>{{ T "Contact" }}</h2>
+  <div class="contact"><p>{{ T "contactText" }}</p>
     <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }} {{ partial "icon" "out" }}</a>
   </div>
 </section>

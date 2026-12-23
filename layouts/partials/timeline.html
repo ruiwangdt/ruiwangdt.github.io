@@ -1,17 +1,23 @@
 <div class="timeline">
+  {{ $zh := eq site.Language.Lang "zh" }}
   {{ range . }}
+  {{ $entry := . }}
+  {{ if $zh }}{{ $entry = merge . .zh }}{{ end }}
+  {{ with $entry }}
   <article>
     <div class="time">{{ .dates }}</div>
     <div><h3>{{ .role }}</h3>
     <div class="institution">{{ .institution }}{{ with .department }} <span>{{ . }}</span>{{ end }}</div>
     <p class="affiliation">
-      {{ if .lab }}<a href="{{ .link }}">{{ .lab }}</a> {{ end }}<span>{{ .detail }}{{ if .professor }} Prof.&nbsp;<a href="{{ .profile }}">{{ .professor }}</a>{{ end }}</span>
+      {{ if .lab }}<a href="{{ .link }}">{{ .lab }}</a> {{ end }}<span>{{ .detail }}{{ if .professor }} {{ if not $zh }}Prof.&nbsp;{{ end }}<a href="{{ .profile }}">{{ .professor }}</a>{{ if $zh }}教授{{ end }}{{ end }}</span>
     </p>
     {{ with .description }}<p>{{ . }}</p>{{ end }}
+    {{ with .gratitude }}<p class="gratitude">{{ . }}</p>{{ end }}
     {{ if .award }}
       <div class="honor">{{ partial "icon" "medal" }}<div><strong>{{ .award }}</strong> <span>{{ .duration }}</span></div></div>
     {{ end }}
     </div>
   </article>
+  {{ end }}
   {{ end }}
 </div>

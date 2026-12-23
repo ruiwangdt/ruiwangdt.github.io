@@ -1,16 +1,26 @@
 {{- $apple := resources.Get "media/apple_icon.png" -}}
+{{- $zh := eq .Lang "zh" -}}
+{{- $title := partial "local-title" . -}}
+{{- $description := or .Description .Params.summary (and .IsPage $title) site.Params.description -}}
+{{- if and $zh (eq .Section "publication") -}}
+  {{- $description = "王锐的论文与专利，涵盖无线通信、信号处理和物理系统的生成式建模与控制。" -}}
+  {{- with index site.Data.publications_zh (string .Params.paper_id) -}}{{- $description = .summary -}}{{- end -}}
+{{- end -}}
+{{- $alternate := (index .Translations 0) -}}
+{{- if not $alternate -}}{{- $alternate = index site.Home.Translations 0 -}}{{- end -}}
 <!doctype html>
-<html lang="en">
+<html lang="{{ site.LanguageCode }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ if .IsHome }}Rui Wang 王锐 | Wireless Communications &amp; AI for Science{{ else }}{{ .Title }} | Rui Wang{{ end }}</title>
-  <meta name="description" content="{{ or .Description .Params.summary (and .IsPage .Title) site.Params.description }}">
+  <title>{{ if .IsHome }}{{ T "pageTitle" }}{{ else }}{{ $title }} | {{ site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ $description }}">
   <meta name="author" content="Rui Wang">
   <link rel="canonical" href="{{ .Permalink }}">
-  <meta property="og:title" content="{{ .Title }}">
+  {{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Site.LanguageCode }}" href="{{ .Permalink }}">{{ end }}
+  <meta property="og:title" content="{{ $title }}">
   <meta property="og:url" content="{{ .Permalink }}">
-  <meta property="og:description" content="{{ or .Description .Params.summary (and .IsPage .Title) site.Params.description }}">
+  <meta property="og:description" content="{{ $description }}">
   <link rel="icon" href="{{ ($apple.Resize "32x32").RelPermalink }}" type="image/png" sizes="32x32">
   <link rel="icon" href="{{ ($apple.Resize "64x64").RelPermalink }}" type="image/png" sizes="64x64">
   {{ with (.OutputFormats.Get "RSS") }}<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}">{{ end }}
@@ -24,30 +34,33 @@
   {{ end }}
   <script>try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t } catch {}</script>
   <link rel="stylesheet" href="{{ "design/site.css" | relURL }}?v={{ substr (md5 (readFile "static/design/site.css")) 0 10 }}">
-  <script src="{{ "design/site.js" | relURL }}" defer></script>
+  <script src="{{ "design/site.js" | relURL }}?v={{ substr (md5 (readFile "static/design/site.js")) 0 10 }}" defer></script>
 </head>
 <body id="top">
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">{{ T "skip" }}</a>
 <header class="masthead">
   <div class="inner topbar">
-    <a class="brand" href="{{ site.Home.RelPermalink }}#about"><img src="{{ ($apple.Resize "64x64").RelPermalink }}" width="32" height="32" alt="">Rui Wang</a>
-    <nav id="navigation" aria-label="Main">
-      {{ range site.Menus.main }}<a href="{{ site.Home.RelPermalink }}{{ .URL }}" {{ if and (not $.IsHome) (eq $.Section "publication") (eq .URL "#publications") }}aria-current="page"{{ end }}>{{ .Name }}</a>{{ end }}
+    <a class="brand" href="{{ site.Home.RelPermalink }}#about"><img src="{{ ($apple.Resize "64x64").RelPermalink }}" width="32" height="32" alt="">{{ site.Title }}</a>
+    <nav id="navigation" aria-label="{{ T "navigation" }}">
+      {{ range site.Menus.main }}<a href="{{ site.Home.RelPermalink }}{{ .URL }}" {{ if and (not $.IsHome) (eq $.Section "publication") (eq .URL "#publications") }}aria-current="page"{{ end }}>{{ T .Name }}</a>{{ end }}
     </nav>
-    <button class="toggle" type="button" id="theme" aria-label="Dark mode" aria-pressed="false" hidden><span class="moon">{{ partial "icon" "moon" }}</span><span class="sun">{{ partial "icon" "sun" }}</span></button>
-    <button class="toggle" type="button" id="menu" aria-label="Navigation menu" aria-expanded="false" aria-controls="navigation" hidden>{{ partial "icon" "menu" }}</button>
+    {{ with $alternate }}
+    <a class="language-switch" href="{{ .RelPermalink }}" hreflang="{{ .Site.LanguageCode }}" lang="{{ .Site.LanguageCode }}">{{ partial "icon" "globe" }}{{ if $zh }}English{{ else }}中文版{{ end }}</a>
+    {{ end }}
+    <button class="toggle" type="button" id="theme" aria-label="{{ T "dark" }}" aria-pressed="false" hidden><span class="moon">{{ partial "icon" "moon" }}</span><span class="sun">{{ partial "icon" "sun" }}</span></button>
+    <button class="toggle" type="button" id="menu" aria-label="{{ T "menu" }}" aria-expanded="false" aria-controls="navigation" hidden>{{ partial "icon" "menu" }}</button>
   </div>
 </header>
 <main id="main" class="inner">{{ block "main" . }}{{ end }}</main>
 <footer class="inner site-end">
-  <span>© {{ now.Year }} Rui Wang &nbsp;·&nbsp; <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></span>
-  <a href="#top">Back to top ↑</a>
+  <span>© {{ now.Year }} {{ site.Title }} &nbsp;·&nbsp; <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></span>
+  <a href="#top">{{ T "backTop" }} ↑</a>
 </footer>
 <dialog id="citation" aria-labelledby="cite-heading">
-  <div class="row"><h2 id="cite-heading">BibTeX</h2><button type="button" class="toggle" id="close" aria-label="Close citation">{{ partial "icon" "close" }}</button></div>
+  <div class="row"><h2 id="cite-heading">BibTeX</h2><button type="button" class="toggle" id="close" aria-label="{{ T "closeCitation" }}">{{ partial "icon" "close" }}</button></div>
   <pre tabindex="0"></pre>
-  <div class="actions"><button class="primary" type="button" id="copy">Copy BibTeX</button><a id="download-bib" download>Download .bib</a></div>
-  <p id="status" aria-live="polite"></p>
+  <div class="actions"><button class="primary" type="button" id="copy">{{ T "copyBib" }}</button><a id="download-bib" download>{{ T "downloadBib" }}</a></div>
+  <p id="status" aria-live="polite" data-copied="{{ T "copied" }}" data-fallback="{{ T "copyFallback" }}"></p>
 </dialog>
 </body>
 </html>

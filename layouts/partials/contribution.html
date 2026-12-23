@@ -1,0 +1,6 @@
+{{- $id := string .Params.paper_id -}}
+{{- $text := index site.Data.contributions $id -}}
+{{- if eq .Lang "zh" -}}
+  {{- with index site.Data.publications_zh $id -}}{{- $text = .contribution -}}{{- end -}}
+{{- end -}}
+{{- return $text -}}

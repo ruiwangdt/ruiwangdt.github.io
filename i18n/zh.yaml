@@ -1,0 +1,104 @@
+About:
+  other: "简介"
+Publications:
+  other: "论文"
+Research:
+  other: "研究"
+Experience:
+  other: "科研经历"
+Education:
+  other: "教育背景"
+Service:
+  other: "教学与服务"
+Contact:
+  other: "联系"
+skip:
+  other: "跳至正文"
+navigation:
+  other: "主导航"
+menu:
+  other: "导航菜单"
+dark:
+  other: "深色模式"
+backTop:
+  other: "返回顶部"
+closeCitation:
+  other: "关闭引用"
+copyBib:
+  other: "复制 BibTeX"
+downloadBib:
+  other: "下载 .bib"
+copied:
+  other: "已复制到剪贴板。"
+copyFallback:
+  other: "已选中引用，请按 ⌘C 或 Ctrl+C 复制。"
+pageTitle:
+  other: "王锐 Rui Wang | 无线通信与科学智能"
+cvLabel:
+  other: "英文简历（在新标签页打开 PDF）"
+cv:
+  other: "英文简历"
+email:
+  other: "邮箱"
+scholar:
+  other: "谷歌学术"
+selected:
+  other: "代表论文"
+allPapers:
+  other: "全部论文"
+viewAll:
+  other: "查看全部 {{ . }} 篇论文"
+firstAuthor:
+  other: "第一作者"
+coFirstAuthor:
+  other: "共同第一作者"
+patent:
+  other: "专利"
+usPatent:
+  other: "美国专利"
+paper:
+  other: "论文"
+code:
+  other: "代码"
+serviceTitle:
+  other: "教学与学术服务"
+teaching:
+  other: "课程助教"
+teachingText:
+  other: "我曾担任研究生课程《人工智能的数学基础》（2021 年、2023 年）和本科生课程《线性代数》（2019 年）的助教。"
+mentoring:
+  other: "学生指导"
+mentoringText:
+  other: "我曾协助指导两名博士研究生和两名硕士研究生。"
+peerReview:
+  other: "期刊审稿"
+contactText:
+  other: "欢迎来信交流研究问题或探讨合作。"
+search:
+  other: "搜索中英文标题、作者或期刊会议"
+year:
+  other: "发表年份"
+years:
+  other: "全部年份"
+role:
+  other: "作者身份"
+roles:
+  other: "全部作者身份"
+lead:
+  other: "第一或共同第一作者"
+other:
+  other: "其他合著论文"
+reset:
+  other: "重置"
+equal:
+  other: "同等贡献"
+empty:
+  other: "没有符合条件的论文，请更换关键词或重置筛选条件。"
+related:
+  other: "相关论文"
+contribution:
+  other: "我的贡献"
+summary:
+  other: "研究概述"
+oral:
+  other: "口头报告"

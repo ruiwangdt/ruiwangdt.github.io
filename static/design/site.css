@@ -38,6 +38,10 @@ strong{color:var(--ink);font-weight:600}
 .topbar{min-height:74px;gap:26px}
 .brand{gap:10px;white-space:nowrap;color:var(--ink);font:600 1.48rem var(--serif);letter-spacing:-.045em;margin-right:auto}
 .brand:hover,.primary:hover{text-decoration:none}
+.language-switch{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;font-size:.89rem;font-weight:550;line-height:1.25;min-height:35px;padding:6px 11px;border:1px solid var(--line);border-radius:7px;white-space:nowrap;color:var(--accent)}
+.language-switch:hover{background:var(--wash);border-color:var(--accent);text-decoration:none}
+.language-switch .icon{width:17px;height:17px}
+.language-switch+#theme{margin-left:-15px}
 nav{gap:clamp(16px,2.5vw,34px);font-size:.945rem;font-weight:500}
 nav a{color:var(--body);position:relative;line-height:2.25}
 nav a:hover,nav a[aria-current]{color:var(--accent);text-decoration:none}
@@ -112,6 +116,9 @@ nav a[aria-current]:after{content:'';display:block;position:absolute;bottom:-1px
 .timeline .affiliation a{font-weight:500;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 30%,transparent)}
 .timeline .affiliation span a{white-space:nowrap}
 .timeline .affiliation a:hover{text-decoration-color:currentColor}
+.timeline .gratitude{margin:12px 0 15px;padding-left:15px;border-left:2px solid var(--line);font-size:.96rem;line-height:1.7;color:var(--body);text-wrap:balance}
+html:lang(en) .affiliation a+span{display:block}
+html:lang(en) .affiliation a+span::before{content:none}
 .honor{display:flex;align-items:center;gap:10px;width:fit-content;margin-top:12px;padding:9px 13px 9px 10px;border:1px solid var(--gold-line);border-radius:8px;background:var(--gold-bg);color:var(--gold-ink);line-height:1.4}
 .honor .icon{width:25px;height:25px}
 .honor div{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px .3em}
@@ -151,7 +158,29 @@ dialog{border:1px solid var(--line);border-radius:14px;padding:26px;color:var(--
 dialog::backdrop{background:#0b202a88}
 dialog pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:46vh;background:var(--wash);padding:14px;font-size:.83rem;border-radius:6px}
 dialog #status:not(:empty){margin-top:12px}
+html:lang(zh){--serif:Georgia,"Songti SC","STSong","Noto Serif CJK SC",serif}
+html:lang(zh) body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;line-height:1.8}
+html:lang(zh) :is(h1,h2,h3,.brand){letter-spacing:.01em;line-height:1.36;font-weight:600}
+html:lang(zh) .brand{letter-spacing:.06em}
+html:lang(zh) .intro h1 span{font:normal .47em/1.15 Georgia,serif;letter-spacing:-.02em;vertical-align:.09em;margin-left:.1em}
+html:lang(zh) .biography{line-height:1.9;letter-spacing:0}
+html:lang(zh) .featured h3{font-size:1.32rem}
+html:lang(zh) .featured p{line-height:1.8}
+html:lang(zh) .original-title{margin:5px 0 0;color:var(--muted);font-size:.94rem;line-height:1.45;text-wrap:pretty}
+html:lang(zh) .detail .original-title{font-size:1.08rem;margin-top:10px}
+html:lang(zh) .detail h1{font-size:clamp(1.85rem,3vw,2.65rem)}
+html:lang(zh) .honor div{column-gap:.8em}
+html:lang(zh) .topic h3{font-size:1.38rem}
+html:lang(zh) .time{white-space:nowrap}
+html:lang(zh) .affiliation span{display:inline-block}
+html:lang(zh) .topic p,html:lang(zh) .detail p{line-height:1.87}
+@media(min-width:1041px){
+  html:lang(zh) .timeline article{grid-template-columns:max(188px,13em) 1fr;gap:12px}
+}
 @media(max-width:1040px){
+  .topbar{gap:15px}
+  nav{font-size:.9rem;gap:15px}
+  .language-switch+#theme{margin-left:-9px}
   .intro{column-gap:5%}
   .biography{font-size:1.02rem}
   .actions{gap:13px 15px;font-size:.9rem}
@@ -162,6 +191,7 @@ dialog #status:not(:empty){margin-top:12px}
 }
 @media(max-width:850px){
   .topbar{gap:10px;min-height:65px;flex-wrap:wrap}
+  .language-switch+#theme{margin-left:0}
   #menu{display:flex}
   .masthead:has(#menu:not([hidden])) nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 6% 18px}
   .masthead:has(#menu:not([hidden])) nav.open{display:grid;gap:7px}
@@ -171,6 +201,7 @@ dialog #status:not(:empty){margin-top:12px}
   .featured{grid-template-columns:1fr;gap:34px}
   .featured article{display:grid;grid-template-columns:32% 1fr;column-gap:24px;align-content:start}
   .illustration{grid-row:1 / 5;align-self:start}
+  html:lang(zh) .illustration{grid-row:1 / 6}
   .featured .credit{margin-top:0}
   .featured p{margin:9px 0}
   .featured .resources{gap:8px 18px}
@@ -188,6 +219,9 @@ dialog #status:not(:empty){margin-top:12px}
   .biography .actions{grid-column:1 / -1;gap:24px}
 }
 @media(max-width:680px){
+  html:lang(zh) .intro h1{font-size:clamp(2.25rem,8.8vw,3.3rem)}
+  html:lang(zh) .intro h1 span{white-space:nowrap}
+  html:lang(zh) .affiliation a+span{display:block}
   .institution span,.affiliation a+span{display:block}
   .institution span::before,.affiliation a+span::before{content:none}
   html{scroll-padding-top:66px}
@@ -231,7 +265,17 @@ dialog #status:not(:empty){margin-top:12px}
   .toggle{width:34px}
   .brand{font-size:1.32rem}
 }
+@media(max-width:400px){
+  .topbar{gap:6px}
+  .brand{gap:6px}
+  .language-switch{padding:6px 9px}
+  .language-switch .icon{display:none}
+}
 @media(max-width:355px){
+  .topbar{gap:4px}
+  .brand{font-size:1.14rem}
+  .brand img{width:28px;height:28px}
+  .language-switch{padding-inline:7px}
   .biography .actions{column-gap:12px;font-size:.85rem}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

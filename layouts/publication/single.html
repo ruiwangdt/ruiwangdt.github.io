@@ -1,15 +1,19 @@
 {{ define "main" }}
+{{ $zh := eq .Lang "zh" }}
 <article class="detail">
-  <a class="back" href="{{ .Parent.RelPermalink }}">← All publications</a>
-  <p class="credit"><b>{{ .Params.abbr }}</b><span>{{ if eq .Params.paper_id 17 }}Granted {{ .Date.Format "January 2, 2006" }}{{ else }}{{ .Date.Year }}{{ end }}{{ with .Params.presentation }} · {{ . }}{{ end }}</span>{{ partial "author-badge" (partial "author-role" .) }}</p>
-  <h1>{{ .Title }}</h1>
+  <a class="back" href="{{ .Parent.RelPermalink }}">← {{ T "allPapers" }}</a>
+  <p class="credit"><b>{{ .Params.abbr }}</b><span>{{ if eq .Params.paper_id 17 }}{{ partial "granted" . }}{{ else }}{{ .Date.Year }}{{ end }}{{ with .Params.presentation }} · {{ if eq . "Oral" }}{{ T "oral" }}{{ else }}{{ . }}{{ end }}{{ end }}</span>{{ partial "author-badge" (partial "author-role" .) }}</p>
+  <h1>{{ partial "local-title" . }}</h1>
+  {{ if $zh }}<p class="original-title" lang="en">{{ .Title }}</p>{{ end }}
   <p class="authors">{{ partial "authors" . }}</p>
   <p class="venue">{{ .Params.publication }}{{ with .Params.volume }}, vol. {{ . }}{{ end }}{{ with .Params.issue }}, no. {{ . }}{{ end }}{{ with .Params.pages }}, pp. {{ replace . "-" "–" }}{{ end }}</p>
-  {{ if .Params.equal }}<p class="small">* Equal contribution</p>{{ end }}
+  {{ if .Params.equal }}<p class="small">* {{ T "equal" }}</p>{{ end }}
   {{ partial "resources" . }}
-  {{ with index site.Data.contributions (string .Params.paper_id) }}<h2>My contribution</h2><p>{{ . }}</p>{{ end }}
-  {{ if .Params.abstract }}<h2>Abstract</h2><p>{{ .Params.abstract }}</p>
-  {{ else if .Summary }}<h2>Summary</h2><p>{{ .Summary }}</p>{{ end }}
+  {{ with partial "contribution" . }}<h2>{{ T "contribution" }}</h2><p>{{ . }}</p>{{ end }}
+  {{ if $zh }}
+    {{ with index site.Data.publications_zh (string .Params.paper_id) }}<h2>{{ T "summary" }}</h2><p>{{ .summary }}</p>{{ end }}
+  {{ else if .Params.abstract }}<h2>Abstract</h2><p>{{ .Params.abstract }}</p>
+  {{ else if .Summary }}<h2>{{ T "summary" }}</h2><p>{{ .Summary }}</p>{{ end }}
   {{ with .Params.doi }}<p class="doi"><a href="https://doi.org/{{ . }}">DOI {{ . }} {{ partial "icon" "out" }}</a></p>{{ end }}
 </article>
 {{ end }}

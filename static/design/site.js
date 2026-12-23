@@ -5,6 +5,15 @@ const menu = byId('menu');
 const navigation = byId('navigation');
 const citation = byId('citation');
 const filters = byId('filters');
+const language = document.querySelector('.language-switch');
+const chinese = root.lang.startsWith('zh');
+if (language) {
+  const syncFragment = () => {
+    language.hash = byId(location.hash.slice(1)) ? location.hash : '';
+  };
+  syncFragment();
+  addEventListener('hashchange', syncFragment);
+}
 
 function setTheme(mode) {
   root.dataset.theme = mode;
@@ -69,14 +78,14 @@ if (citation.showModal) {
     const source = citation.querySelector('pre');
     try {
       await navigator.clipboard.writeText(source.textContent);
-      byId('status').textContent = 'Copied to clipboard.';
+      byId('status').textContent = byId('status').dataset.copied;
     } catch {
       const range = document.createRange();
       range.selectNodeContents(source);
       const selection = window.getSelection();
       selection.removeAllRanges();
       selection.addRange(range);
-      byId('status').textContent = 'Citation selected. Press ⌘C or Ctrl+C to copy.';
+      byId('status').textContent = byId('status').dataset.fallback;
     }
   };
 }
@@ -85,7 +94,7 @@ if (filters) {
   const query = filters.querySelector('input');
   const year = byId('year');
   const role = byId('role');
-  const normalize = str => str.toLowerCase().replace(/[-‑–.,:]/g, ' ');
+  const normalize = str => str.toLowerCase().replace(/王锐/g, 'rui wang').replace(/[-‑–.,:]/g, ' ');
   const papers = [...document.querySelectorAll('[data-role]')].map(el => ({
     el, role: el.dataset.role, year: el.closest('.year').dataset.year,
     text: normalize([...el.querySelectorAll('h3,p')].map(p => p.textContent).join(' '))
@@ -107,7 +116,8 @@ if (filters) {
     const active = query.value.trim() || role.value || year.value;
     byId('patent').hidden = Boolean(active);
     byId('empty').hidden = count > 0;
-    byId('results').textContent = 'Showing ' + count + (count === 1 ? ' paper' : ' papers');
+    byId('results').textContent = chinese ? '显示 ' + count + ' 篇论文' :
+      'Showing ' + count + (count === 1 ? ' paper' : ' papers');
   }
   filters.hidden = false;
   filters.oninput = filters.onchange = filter;
