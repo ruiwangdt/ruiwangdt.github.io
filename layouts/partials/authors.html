@@ -1,5 +1,5 @@
 {{- $n := .Params.equal | default 0 -}}
 {{- range $i,$name := .Params.authors -}}
 {{- if $i }}, {{ end -}}
-{{- if eq $name "Rui Wang" -}}<strong>{{ $name }}</strong>{{- else -}}{{ $name }}{{- end -}}{{- if lt $i $n -}}<sup>*</sup>{{- end -}}
+{{- if eq $name "Rui Wang" -}}<strong>{{ $name }}</strong>{{- else -}}{{ $name }}{{- end -}}{{- if lt $i $n -}}<sup title="{{ T "equal" }}">*</sup>{{- end -}}
 {{- end -}}

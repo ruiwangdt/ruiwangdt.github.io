@@ -89,15 +89,11 @@ nav a[aria-current]:after{content:'';display:block;position:absolute;bottom:-1px
 .credit .pub-date{border-left:1px solid var(--line);padding-left:12px}
 .publication-overview{font-size:.96rem;text-wrap:balance}
 .publication-overview a{font-weight:600}
-.publication-venues{display:flex;flex-wrap:wrap;gap:11px clamp(22px,3.4vw,46px);margin:19px 0 0;padding:0;list-style:none;color:var(--muted);font-size:.94rem}
-.publication-venues li{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px}
-.publication-venues a:not(.venue-badge){font-weight:650;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 30%,transparent)}
-.publication-venues a:not(.venue-badge):hover{text-decoration-color:currentColor}
 .archive .publication-overview{margin-top:5px}
 .deck strong,.deck span,.publication-overview span{white-space:nowrap}
 html:lang(zh) .deck{text-wrap:balance}
-.venue-badge{display:inline-block;padding:4px 8px;border-radius:5px;color:var(--venue-ink);background:var(--venue-bg);font-size:.8rem;font-weight:600;line-height:1.4;white-space:nowrap}
-.venue-badge.journal{background:var(--wash);color:var(--muted);font-weight:500}
+.venue-badge{display:inline-block;padding:4px 8px;border-radius:5px;color:var(--muted);background:var(--wash);font-size:.8rem;font-weight:500;line-height:1.4;white-space:nowrap}
+.venue-badge.flagship{background:var(--venue-bg);color:var(--venue-ink);font-weight:600}
 .venue .venue-badge{margin-inline-start:.3rem;vertical-align:middle}
 .author-badge{display:inline-block;padding:4px 9px;border-radius:5px;background:var(--lead-bg);color:var(--lead-ink);font-size:.84rem;line-height:1.35;font-weight:700;white-space:nowrap}
 :where(html:lang(en)) .author-badge.co-first{background:var(--shared-bg);color:var(--shared-ink)}
@@ -166,7 +162,10 @@ html:lang(en) .affiliation a+span::before{content:none}
 .year p{margin:7px 0;font-size:.96rem}
 .year .resources{margin-top:11px}
 .venue{color:var(--muted);font-size:.97rem}
-sup{line-height:0;color:var(--accent)}
+.equal-note{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border:1px solid var(--gold-line);border-radius:6px;background:var(--gold-bg);color:var(--gold-ink);font-size:.96rem;line-height:1.35;font-weight:700;white-space:nowrap}
+.equal-note span{font-size:1.3em;line-height:1;transform:translateY(.14em)}
+.detail .equal-note{margin-top:9px}
+.authors sup{color:var(--gold-ink);font-size:1em;line-height:0;font-weight:750;vertical-align:.16em;margin-left:1px}
 #empty{padding:50px 0}
 dialog{border:1px solid var(--line);border-radius:14px;padding:26px;color:var(--body);width:min(700px,92vw);background:var(--bg)}
 dialog::backdrop{background:#0b202a88}
@@ -180,10 +179,8 @@ html:lang(zh) .intro h1 span{font:normal .47em/1.15 Georgia,serif;letter-spacing
 html:lang(zh) .biography{line-height:1.9;letter-spacing:0}
 .featured .credit{column-gap:9px;margin-bottom:12px}
 .featured .credit b{font-size:.91rem;font-weight:700;letter-spacing:.02em}
-.featured .credit :is(.author-badge,.ccf){font-weight:700;font-size:.91rem;padding:5px 10px;line-height:1.4;color:white;background:var(--brand)}
-.featured .credit .ccf{background:#265ca4}
+.featured .credit .author-badge{font-size:.91rem;padding:5px 10px;line-height:1.4;color:white;background:var(--brand)}
 [data-theme=dark] .featured .credit .author-badge{color:var(--bg);background:var(--accent)}
-[data-theme=dark] .featured .credit .ccf{color:var(--bg);background:#a6cbff}
 html:lang(zh) .featured h3{font-size:1.32rem}
 html:lang(zh) .featured p{line-height:1.8}
 html:lang(zh) .original-title{margin:5px 0 0;color:var(--muted);font-size:.94rem;line-height:1.45;text-wrap:pretty}
@@ -208,16 +205,6 @@ html:lang(zh) .topic p,html:lang(zh) .detail p{line-height:1.87}
   .split{grid-template-columns:25% 1fr}
   .timeline article{grid-template-columns:1fr;gap:4px}
   .featured .resources{gap:6px 12px}
-}
-@media(min-width:851px) and (max-width:1060px),(max-width:355px){
-  .featured .credit{column-gap:5px}
-  .featured .credit b{font-size:.82rem;letter-spacing:0}
-  .featured .credit :is(.author-badge,.ccf){padding-inline:5px;font-size:.8rem}
-}
-@media(max-width:380px),(min-width:851px) and (max-width:1000px){
-  .publication-venues .flagship span{display:none}
-  .publication-venues{column-gap:18px;font-size:.88rem}
-  .publication-venues li{column-gap:7px}
 }
 @media(max-width:850px){
   .topbar{gap:10px;min-height:65px;flex-wrap:wrap}
@@ -249,7 +236,8 @@ html:lang(zh) .topic p,html:lang(zh) .detail p{line-height:1.87}
   .biography .actions{grid-column:1 / -1;gap:24px}
 }
 @media(max-width:680px){
-  .publication-venues{flex-direction:column;gap:10px;font-size:.9rem}
+  .archive .row.small{gap:8px;align-items:center}
+  .equal-note{font-size:.88rem;padding:4px 7px}
   html:lang(zh) .intro h1{font-size:clamp(2.25rem,8.8vw,3.3rem)}
   html:lang(zh) .intro h1 span{white-space:nowrap}
   html:lang(zh) .affiliation a+span{display:block}

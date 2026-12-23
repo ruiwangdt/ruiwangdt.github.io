@@ -21,7 +21,7 @@
     </select>
     <button type="reset">{{ T "reset" }}</button>
   </form>
-  <div class="row small"><span id="results" role="status">{{ if $zh }}显示 {{ len $papers }} 篇论文{{ else }}Showing {{ len $papers }} papers{{ end }}</span><span>* {{ T "equal" }}</span></div>
+  <div class="row small"><span id="results" role="status">{{ if $zh }}显示 {{ len $papers }} 篇论文{{ else }}Showing {{ len $papers }} papers{{ end }}</span>{{ partial "equal-note" . }}</div>
   {{ range $papers.GroupByDate "2006" }}
   <section class="year" data-year="{{ .Key }}">
     <h2>{{ .Key }}</h2>
@@ -33,7 +33,7 @@
       <h3><a href="{{ .RelPermalink }}">{{ partial "local-title" . }}</a></h3>
       {{ if $zh }}<p class="original-title" lang="en">{{ .Title }}</p>{{ end }}
       <p class="authors">{{ partial "authors" . }}</p>
-      <p class="venue">{{ .Params.publication }} <b>({{ .Params.abbr }})</b>{{ with .Params.presentation }} · {{ if eq . "Oral" }}{{ T "oral" }}{{ else }}{{ . }}{{ end }}{{ end }} {{ partial "venue-badge" . }}</p>
+      <p class="venue">{{ .Params.publication }} <b>({{ .Params.abbr }})</b> {{ partial "venue-badge" . }}</p>
       {{ partial "resources" . }}
     </article>
     {{ end }}

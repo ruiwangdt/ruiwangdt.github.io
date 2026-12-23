@@ -4,15 +4,15 @@
   <a class="back" href="{{ .Parent.RelPermalink }}">← {{ T "allPapers" }}</a>
   <p class="credit">
     <b>{{ .Params.abbr }}</b>
-    <span class="pub-date">{{ if eq .Params.paper_id 17 }}{{ partial "granted" . }}{{ else }}{{ .Date.Year }}{{ end }}{{ with .Params.presentation }} · {{ if eq . "Oral" }}{{ T "oral" }}{{ else }}{{ . }}{{ end }}{{ end }}</span>
+    <span class="pub-date">{{ if eq .Params.paper_id 17 }}{{ partial "granted" . }}{{ else }}{{ .Date.Year }}{{ end }}</span>
     {{ partial "venue-badge" . }}
     {{ partial "author-badge" (partial "author-role" .) }}
   </p>
   <h1>{{ partial "local-title" . }}</h1>
   {{ if $zh }}<p class="original-title" lang="en">{{ .Title }}</p>{{ end }}
   <p class="authors">{{ partial "authors" . }}</p>
+  {{ if .Params.equal }}{{ partial "equal-note" . }}{{ end }}
   <p class="venue">{{ .Params.publication }}{{ with .Params.volume }}, vol. {{ . }}{{ end }}{{ with .Params.issue }}, no. {{ . }}{{ end }}{{ with .Params.pages }}, pp. {{ replace . "-" "–" }}{{ end }}</p>
-  {{ if .Params.equal }}<p class="small">* {{ T "equal" }}</p>{{ end }}
   {{ partial "resources" . }}
   {{ with partial "contribution" . }}<h2>{{ T "contribution" }}</h2><p>{{ . }}</p>{{ end }}
   {{ if $zh }}

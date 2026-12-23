@@ -1,11 +1,13 @@
 {{- $zh := eq .Lang "zh" -}}
 {{- if eq .Params.ccf "A" -}}
-  {{- $description := cond $zh "CCF A 类会议，查看中国计算机学会推荐目录（第七版，2026 年）" "CCF A conference, China Computer Federation list (7th edition, 2026)" -}}
-  <a class="venue-badge ccf" href="https://www.ccf.org.cn/Academic_Evaluation/By_category/2026-03-31/870181.shtml" title="{{ $description }}" aria-label="{{ $description }}">CCF A</a>
+  <span class="venue-badge ccf">CCF A</span>
 {{- else if eq .Params.abbr "GLOBECOM" -}}
-  <a class="venue-badge flagship" href="https://www.comsoc.org/conferences-events/ieee-global-communications-conference-2021">{{ if $zh }}IEEE 通信学会旗舰会议{{ else }}IEEE ComSoc Flagship<span> Conference</span>{{ end }}</a>
+  <a class="venue-badge flagship" href="https://www.comsoc.org/conferences-events/ieee-global-communications-conference-2021">{{ if $zh }}IEEE 通信学会旗舰会议{{ else }}IEEE ComSoc Flagship Conference{{ end }}</a>
 {{- else if and $zh (eq .Params.abbr "TCOM") -}}
   <span class="venue-badge journal">通信领域权威期刊</span>
 {{- else if and $zh (in (slice "JSTSP" "TSP") .Params.abbr) -}}
   <span class="venue-badge journal">信号处理领域权威期刊</span>
+{{- end -}}
+{{- with .Params.presentation }}
+  {{ if eq . "Oral" }}<span class="venue-badge oral">{{ T "oral" }}</span>{{ else }}<span class="venue-badge">{{ . }}</span>{{ end }}
 {{- end -}}

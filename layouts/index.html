@@ -23,24 +23,6 @@
     <h2>{{ T "selected" }}</h2>
     <a class="primary more" href="{{ $archive }}">{{ T "viewAll" (len $publications) }} {{ partial "icon" "arrow" }}</a>
   </div>
-  <ul class="publication-venues" aria-label="{{ if $zh }}部分发表会议和期刊{{ else }}Selected conferences and journals{{ end }}">
-    {{ with sort (where $publications "Params.ccf" "A") "Params.paper_id" }}
-    <li>
-      <span>{{ range $i, $paper := . }}{{ if $i }} · {{ end }}<a href="{{ $paper.RelPermalink }}">{{ $paper.Params.abbr }}</a>{{ end }}</span>
-      {{ partial "venue-badge" (index . 0) }}
-    </li>
-    {{ end }}
-    {{ with where $publications "Params.abbr" "GLOBECOM" }}
-    <li>
-      <a href="{{ $archive }}?venue=GLOBECOM">GLOBECOM</a>
-      {{ partial "venue-badge" (index . 0) }}
-    </li>
-    {{ end }}
-    <li>
-      <span>{{ range $i, $journal := slice "TCOM" "JSTSP" "TSP" }}{{ if $i }} · {{ end }}<a href="{{ $archive }}?venue={{ $journal }}">{{ $journal }}</a>{{ end }}</span>
-      <span class="venue-badge journal">{{ if $zh }}IEEE 期刊{{ else }}IEEE Journals{{ end }}</span>
-    </li>
-  </ul>
   <div class="featured">
     {{ range site.Params.selected }}
     {{ range where $papers "Params.paper_id" . }}
@@ -48,7 +30,6 @@
       <a class="illustration" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ printf "design/figure-%d.svg" .Params.paper_id | relURL }}" width="600" height="294" alt=""></a>
       <div class="credit">
         <b>{{ .Params.abbr }} {{ .Date.Year }}</b>
-        {{ if in .Params.publication_types "paper-conference" }}{{ partial "venue-badge" . }}{{ end }}
         {{ partial "author-badge" (partial "author-role" .) }}
       </div>
       <h3><a href="{{ .RelPermalink }}">{{ partial "local-title" . }}</a></h3>
