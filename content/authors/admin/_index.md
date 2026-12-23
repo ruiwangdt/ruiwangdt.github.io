@@ -6,6 +6,6 @@ institution: Tsinghua University
 department: Department of Automation
 ---
 
-I study **over-the-air learning** in wireless networks, focusing on how devices can coordinate by exchanging pilot signals. I also study how **generative models** can help simulate and control physical systems.
+I study how to extract signals from noisy data and predict how systems evolve. My research spans **distributed optimization** in wireless networks and **generative models** for physical simulation and control.
 
-I plan to explore whether neural operators and wavelet diffusion can predict wireless channels and reconstruct high-resolution radio maps from sparse pilot measurements.
+I’m interested in quantitative research and AI algorithm development. I plan to compare diffusion models with statistical baselines for **time series forecasting**. For financial data, I want to test how changes in volatility affect forecast accuracy and the coverage of prediction intervals.

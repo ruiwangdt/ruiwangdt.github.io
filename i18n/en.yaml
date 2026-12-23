@@ -33,7 +33,7 @@ copied:
 copyFallback:
   other: "Citation selected. Press ⌘C or Ctrl+C to copy."
 pageTitle:
-  other: "Rui Wang 王锐 | Wireless Communications & AI for Science"
+  other: "Rui Wang 王锐 | Machine Learning, Signal Processing & Optimization"
 cvLabel:
   other: "CV (PDF, opens in a new tab)"
 cv:
