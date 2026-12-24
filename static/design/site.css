@@ -92,7 +92,7 @@ nav>a[aria-current]:after,#more:has([aria-current]) summary:before{content:'';po
 .illustration{overflow:hidden;background:var(--wash);border-radius:10px;display:block;width:100%}
 .illustration img{width:100%;height:auto;display:block;transition:transform .3s}
 a.illustration:hover img{transform:scale(1.03)}
-[data-theme=dark] .illustration img{filter:brightness(.88)}
+[data-theme=dark] .illustration img:not([data-detail]){filter:brightness(.88)}
 .credit{flex-wrap:wrap;gap:8px 12px;margin:17px 0 9px;color:var(--muted);font-size:.85rem;line-height:1.2}
 .credit b{font-size:.82rem;letter-spacing:.045em;color:var(--accent);font-weight:650}
 .credit .pub-date{border-left:1px solid var(--line);padding-left:12px}
@@ -130,7 +130,9 @@ html:lang(zh) .deck{text-wrap:balance}
 #diagram figure{margin:0}
 #diagram img{display:block;width:100%;height:auto;max-height:57dvh;object-fit:contain;border-radius:9px}
 #diagram figcaption{padding:13px 3px 4px;font-size:.97rem;text-wrap:pretty}
-.diagram-references{display:flex;flex-wrap:wrap;gap:0 20px;padding:0 3px}
+.diagram-references{display:flex;align-items:center;flex-wrap:wrap;gap:4px 20px;padding:0 3px}
+.diagram-view{margin-right:auto;font-size:.9rem;font-weight:550;border:1px solid var(--line);border-radius:6px;padding:5px 10px}
+.diagram-view:hover{background:var(--wash)}
 .diagram-references a{padding:6px 0;font-size:.92rem;font-weight:550}
 .diagram-references .icon{width:1em;height:1em;vertical-align:-.13em}
 .topic h3{font:normal 1.52rem/1.23 var(--serif);letter-spacing:-.022em}

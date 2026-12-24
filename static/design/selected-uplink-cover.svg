@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="294" viewBox="0 0 600 294" fill="none">
+  <title>Cell-free uplink · two users, three access points, one central processor</title>
+  <defs>
+    <linearGradient id="ground" x2="1" y2=".7">
+      <stop stop-color="#0e2634"/><stop offset=".55" stop-color="#0c3540"/><stop offset="1" stop-color="#09232e"/>
+    </linearGradient>
+    <radialGradient id="pool">
+      <stop stop-color="#22dcb6" stop-opacity=".34"/><stop offset="1" stop-color="#2ab6af" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal" x2=".85" y2="1">
+      <stop stop-color="#a6e6db"/><stop offset=".31" stop-color="#488e91"/><stop offset=".75" stop-color="#123c50"/><stop offset="1" stop-color="#214d59"/>
+    </linearGradient>
+    <linearGradient id="side">
+      <stop stop-color="#24515c"/><stop offset=".48" stop-color="#4e8f90"/><stop offset=".5" stop-color="#163e4b"/><stop offset=".9" stop-color="#0e2e3e"/><stop offset="1" stop-color="#367272"/>
+    </linearGradient>
+    <linearGradient id="screen" x2=".36" y2="1">
+      <stop stop-color="#75e6d8"/><stop offset=".55" stop-color="#238f99"/><stop offset="1" stop-color="#0c3e57"/>
+    </linearGradient>
+    <linearGradient id="antenna" x2=".9" y2=".45">
+      <stop stop-color="#fffdeb"/><stop offset="1" stop-color="#8fdbce"/>
+    </linearGradient>
+    <linearGradient id="wire">
+      <stop stop-color="#ffe7a6"/><stop offset=".63" stop-color="#f6b865"/><stop offset="1" stop-color="#ffddab"/>
+    </linearGradient>
+    <pattern id="net" width="64" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 16 32 0 64 16 32 32Z" stroke="#85cecc" stroke-opacity=".09" stroke-width=".8"/>
+      <circle cy="16" r="1.35" fill="#89e9d8" opacity=".3"/>
+    </pattern>
+    <marker id="head" markerUnits="userSpaceOnUse" orient="auto" markerWidth="11" markerHeight="11" refX="9" refY="5">
+      <path d="M0 0 10 5 0 10 2 5Z" fill="#97f5e3"/>
+    </marker>
+    <marker id="output" markerUnits="userSpaceOnUse" orient="auto" markerWidth="13" markerHeight="14" refX="12" refY="7">
+      <path d="M0 1 13 7 0 13 2 7Z" fill="#b0fff3"/>
+    </marker>
+    <g id="base">
+      <ellipse rx="71" ry="37" fill="url(#pool)"/>
+      <ellipse rx="51" ry="25" stroke="#60ede1" stroke-opacity=".37"/>
+      <ellipse rx="41" ry="20" stroke="#60ede1" stroke-opacity=".67"/>
+      <path d="M-33 0v6a33 15 0 0 0 66 0V0Z" fill="url(#side)" stroke="#214951"/>
+      <ellipse rx="33" ry="15" fill="url(#metal)" stroke="#87cfbf" stroke-width="1.25"/>
+      <ellipse rx="26" ry="11" fill="#174153" stroke="#64e0d4" stroke-width="1.3"/>
+      <ellipse rx="17" ry="6" fill="#4aced3" opacity=".5"/>
+    </g>
+    <g id="user" stroke-linejoin="round">
+      <use xlink:href="#base" y="31"/>
+      <path d="M-17-33Q-17-37-13-40L9-49Q15-51 19-46V13Q19 18 14 21L-9 33Q-14 35-17 30Z" fill="url(#metal)" stroke="#baf6e4" stroke-width="1.5"/>
+      <g transform="matrix(1 -.45 0 1 -12 -36)">
+        <rect width="31" height="68" rx="4" fill="#102f41" stroke="#9fe7d9" stroke-width="1.3"/>
+        <rect x="3" y="4" width="25" height="59" rx="2" fill="url(#screen)"/>
+        <path d="M4 5H26L4 41Z" fill="#ddfff4" opacity=".19"/>
+        <path d="M11 6h9" stroke="#163442" stroke-width="3" stroke-linecap="round"/>
+        <path d="M11 60h9" stroke="#dbfff6" stroke-width="1.7" stroke-linecap="round"/>
+      </g>
+      <g stroke="#97f3df" stroke-width="2.5" stroke-linecap="round">
+        <path d="M30-28q9 9 0 18"/><path d="M37-34q15 15 0 30" opacity=".67"/><path d="M44-40q21 21 0 42" opacity=".33"/>
+      </g>
+    </g>
+    <g id="ap" stroke-linejoin="round">
+      <use xlink:href="#base" transform="translate(0 26) scale(.84)"/>
+      <path d="M-5-22h10v49l-5 3-5-3z" fill="url(#side)" stroke="#448c91" stroke-width="1.3"/>
+      <path d="M-4 6V26M-15-7v18L0 18l15-7V-8" stroke="#aeeada" stroke-width="2"/>
+      <path d="M-20-30 0-40 20-30V3L0 13-20 3Z" fill="url(#metal)" stroke="#96d9d0" stroke-width="1.6"/>
+      <path d="M-20-30 0-40 20-30 0-20Z" fill="#c5f6e9"/>
+      <path d="M0-20 20-30V3L0 13Z" fill="#337c82"/>
+      <g stroke="url(#antenna)" stroke-width="5.2" stroke-linecap="round">
+        <path d="M-16-24V0M-10-21V3M-4-18V6M5-17V6M12-21V3M18-24V0"/>
+      </g>
+      <path d="M-18-13 0-4 19-13" stroke="#286269" stroke-width="1.1" opacity=".8"/>
+    </g>
+    <g id="pins" stroke="#a7e5d3" stroke-width="3.5" stroke-linecap="round">
+      <path d="M-48-27v-14m12 14v-14m12 14v-14m12 14v-14m12 14v-14m12 14v-14m12 14v-14m12 14v-14m12 14v-14"/>
+    </g>
+    <g id="cpu" stroke-linejoin="round">
+      <rect x="-64" y="-63" width="128" height="135" rx="20" fill="#102830" opacity=".55"/>
+      <use xlink:href="#pins" y="-34"/><use xlink:href="#pins" transform="rotate(180) translate(0 -34)"/>
+      <use xlink:href="#pins" transform="rotate(90) translate(0 -34)"/>
+      <use xlink:href="#pins" transform="rotate(-90) translate(0 -34)"/>
+      <rect x="-62" y="-59" width="124" height="125" rx="17" fill="url(#side)" stroke="#8bc5b9" stroke-width="1.5"/>
+      <rect x="-62" y="-63" width="124" height="124" rx="16" fill="url(#metal)" stroke="#b0f1db" stroke-width="1.8"/>
+      <rect x="-54" y="-55" width="108" height="108" rx="11" fill="#102e3e" stroke="#072635" stroke-width="1.7"/>
+      <rect x="-47" y="-48" width="94" height="94" rx="8" fill="url(#ground)" stroke="#71d5c0" stroke-width="1.7"/>
+      <circle cx="-36" cy="-36" r="3" fill="#ffdb93"/>
+      <path d="M-23 27H23" stroke="#4fbbb2" stroke-width="2"/>
+      <text text-anchor="middle" y="9" fill="#e4fff6" font-family="Arial, sans-serif" font-size="30" font-weight="bold" letter-spacing="1">CPU</text>
+    </g>
+  </defs>
+  <path fill="url(#ground)" d="M0 0h600v294H0z"/>
+  <path fill="url(#net)" d="M0 0h600v294H0z"/>
+  <ellipse cx="260" cy="133" rx="252" ry="227" fill="url(#pool)" opacity=".55"/>
+  <ellipse cx="475" cy="144" rx="149" ry="155" fill="url(#pool)"/>
+  <!-- Every user reaches all three access points. -->
+  <g stroke="#94e8de" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="6 7" marker-end="url(#head)">
+    <path d="M121 60Q176 34 237 42"/><path d="M119 76 236 130"/><path d="M111 91 236 222"/>
+    <path d="M111 188 236 60"/><path d="M119 204 236 148"/><path d="M121 220Q176 246 236 238"/>
+  </g>
+  <use xlink:href="#user" x="64" y="86"/><use xlink:href="#user" x="64" y="226"/>
+  <use xlink:href="#ap" x="272" y="49"/><use xlink:href="#ap" x="272" y="147"/><use xlink:href="#ap" x="272" y="245"/>
+  <!-- A single scalar per AP is carried over each solid fronthaul line. -->
+  <g stroke="url(#wire)" stroke-width="3.4">
+    <path d="M302 45H335Q347 45 355 56L393 101Q400 111 414 111H425M302 147H425M302 249H335Q347 249 355 238L393 193Q400 183 414 183H425"/>
+  </g>
+  <g fill="#ffe6a3" stroke="#9c7040" stroke-width="2">
+    <circle cx="336" cy="45" r="6.8"/><circle cx="336" cy="147" r="6.8"/><circle cx="336" cy="249" r="6.8"/>
+  </g>
+  <use xlink:href="#cpu" x="477" y="147"/>
+  <g stroke="#a6f0dc" stroke-width="3.5" marker-end="url(#output)">
+    <path d="M551 129H589"/><path d="M551 165H589"/>
+  </g>
+</svg>

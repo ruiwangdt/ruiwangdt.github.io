@@ -3,10 +3,12 @@
 {{ if or (not $figure) (in site.Params.original_illustrations $id) }}
   <a class="illustration" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ printf "design/figure-%d.svg" $id | relURL }}" width="600" height="294" alt=""></a>
 {{ else }}
-  {{ $asset := printf "design/selected-%s.svg" $figure.key }}
+  {{ $asset := printf "design/selected-%s-cover.svg" $figure.key }}
+  {{ $detail := printf "design/selected-%s.svg" $figure.key }}
   {{ $copy := index $figure site.Language.Lang }}
   <a class="illustration" href="{{ .RelPermalink }}">
     <img src="{{ $asset | relURL }}?v={{ substr (md5 (readFile (printf "static/%s" $asset))) 0 10 }}" width="600" height="294"
+         data-detail="{{ $detail | relURL }}?v={{ substr (md5 (readFile (printf "static/%s" $detail))) 0 10 }}"
          alt="{{ $copy.alt }}" data-diagram="{{ $figure.key }}" data-title="{{ $copy.title }}"
          data-caption="{{ $copy.caption }}" data-zoom="{{ T "viewFigure" }}">
   </a>

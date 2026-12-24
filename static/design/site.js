@@ -83,6 +83,7 @@ const diagram = byId('diagram');
 if (diagram?.showModal) {
   const caption = byId('diagram-caption');
   const title = byId('diagram-title');
+  const view = diagram.querySelector('.diagram-view');
   const references = diagram.querySelectorAll('[data-for]');
   const large = new Image();
   large.alt = '';
@@ -101,6 +102,14 @@ if (diagram?.showModal) {
       large.width = image.getAttribute('width');
       large.height = image.getAttribute('height');
       large.src = image.src;
+      let detailed = false;
+      view.hidden = !image.dataset.detail;
+      view.textContent = view.dataset.detail;
+      view.onclick = () => {
+        detailed = !detailed;
+        large.src = detailed ? image.dataset.detail : image.src;
+        view.textContent = detailed ? view.dataset.cover : view.dataset.detail;
+      };
       large.alt = image.alt;
       caption.before(large);
       title.textContent = image.dataset.title;
@@ -110,7 +119,7 @@ if (diagram?.showModal) {
       diagram.scrollTop = 0;
     };
   }
-  diagram.querySelector('button').onclick = () => diagram.close();
+  diagram.querySelector('.diagram-bar button').onclick = () => diagram.close();
   diagram.addEventListener('click', e => {
     if (e.target === diagram) diagram.close();
   });
