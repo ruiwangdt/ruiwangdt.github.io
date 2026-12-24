@@ -50,15 +50,15 @@
     {{ partial "topic-heading" "auditory" }}
     <div>
       {{ if $zh }}
-      <h4>小鼠清醒与麻醉状态下的皮层神经元群体响应</h4>
-      <p>这项研究用包含 3,900 个神经元的网络模型，模拟小鼠从清醒到麻醉过程中皮层神经元群体响应的变化。在随机生成的网络中，仅降低长程连接强度就能复现全部 12 项目标趋势。其中 8 项也在实际神经记录中得到验证。</p>
-      <h4>非线性听觉编码</h4>
-      <p>这项研究通过线性与非线性神经网络的对照实验，考察小鼠听觉皮层对切分并随机重排的声音刺激的响应。实验共使用 128,000 个声音刺激，音频总时长超过 1,000 小时。在所比较的模型中，只有非线性模型复现了声音片段极短时活跃神经元数量下降的现象。</p>
+      <h4>从清醒到麻醉的皮层响应变化</h4>
+      <p>这项研究用神经网络模拟小鼠从清醒转入麻醉时皮层神经元群体响应的变化。在随机生成的网络中，仅减弱长程连接就能复现模型所要解释的各项变化趋势。消融实验用于分析这些趋势在模型中的成因。部分趋势也出现在小鼠的神经活动记录中。</p>
+      <h4>听觉编码中的非线性</h4>
+      <p>将声音切成极短的片段并随机重排后，小鼠听觉皮层中活跃的神经单元数量下降。为检验非线性在听觉编码中的作用，实验用相同的声音刺激对比线性和非线性神经网络。只有非线性模型复现了这种变化。</p>
       {{ else }}
-      <h4>Cortical population responses in awake and anesthetized mice</h4>
-      <p>A network model of 3,900 neurons captures how neural population responses in the mouse cortex change during the transition from wakefulness to anesthesia. Reducing the strength of long-range connections alone reproduced all 12 target trends across randomly generated networks. Eight of these trends were also observed in experimental recordings.</p>
-      <h4>Nonlinear auditory encoding</h4>
-      <p>A controlled comparison of linear and nonlinear neural networks examined how the mouse auditory cortex responds to sounds cut into short segments and shuffled. Across 128,000 stimuli totaling more than 1,000 hours of audio, only the nonlinear model reproduced the drop in the number of active units observed in mice when the segments were very short.</p>
+      <h4>Cortical responses during the transition to anesthesia</h4>
+      <p>A network model simulated changes in cortical population responses as mice transitioned from wakefulness to anesthesia. Across randomly generated networks, weakening long-range connections alone reproduced all the trends the model was designed to capture. Ablation studies examined which features of the model contributed to each trend. Neural recordings from mice showed some of the same trends.</p>
+      <h4>Nonlinearity in auditory encoding</h4>
+      <p>When sounds were cut into very short segments and shuffled, fewer units were active in the mouse auditory cortex. To test the role of nonlinearity in auditory encoding, a controlled experiment compared linear and nonlinear neural networks using the same sounds. Only the nonlinear model reproduced the decrease in active units.</p>
       {{ end }}
     </div>
   </article>
@@ -66,11 +66,11 @@
     {{ partial "topic-heading" "flow" }}
     <div>
       {{ if $zh }}
-      <p>为了捕捉物理系统在时间和空间上的突变，我们提出在完整轨迹的小波系数上进行扩散建模。在二维流体仿真中，我们用<a href="{{ (site.GetPage "/publication/hu-2024-wavelet").RelPermalink }}">小波扩散神经算子</a>（WDNO）规划控制序列，仅在计算域外围施加外力，引导烟雾绕过障碍物、进入目标出口。</p>
-      <p>在 <a href="{{ (site.GetPage "/publication/hu-2025-uncertain").RelPermalink }}">SafeDiffCon</a> 的二维流体仿真中，我们希望让尽可能多的烟雾到达目标出口，同时限制进入危险区域的烟雾比例。我们在校准集上计算这一比例的绝对预测误差，再用加权共形预测确定误差分位数，作为生成控制序列时的安全余量。</p>
+      <p>我们提出了<a href="{{ (site.GetPage "/publication/hu-2024-wavelet").RelPermalink }}">小波扩散神经算子</a>（WDNO），在完整轨迹的小波系数上进行扩散建模，以捕捉物理系统在时间和空间上的突变。我们在多项任务上将 WDNO 与基线方法进行比较，其中包括利用 ERA5 数据预测气温。在二维流体仿真中，我们用 WDNO 规划控制序列，仅在计算域外围施力，引导烟雾绕过障碍物、进入目标出口。</p>
+      <p>在 <a href="{{ (site.GetPage "/publication/hu-2025-uncertain").RelPermalink }}">SafeDiffCon</a> 中，我们根据校准集上的预测误差，用加权共形预测为安全评分构建预测区间，并在论文给定的假设下推导了区间覆盖率的下界。在二维流体仿真中，安全评分是进入危险区域的烟雾比例。我们在生成控制序列时，对预测区间上界超过安全阈值的方案施加惩罚，同时尽可能让更多烟雾到达目标出口。</p>
       {{ else }}
-      <p>To capture abrupt changes in space and time, we proposed applying diffusion to the wavelet coefficients of an entire trajectory. In a 2D fluid simulation, we used the <a href="{{ (site.GetPage "/publication/hu-2024-wavelet").RelPermalink }}">Wavelet Diffusion Neural Operator</a> (WDNO) to plan a sequence of forces applied only in the outer region of the computational domain. These forces steered smoke around obstacles and toward the target outlet.</p>
-      <p>In our 2D fluid simulations with <a href="{{ (site.GetPage "/publication/hu-2025-uncertain").RelPermalink }}">SafeDiffCon</a>, we aimed to steer as much smoke as possible toward the target outlet while limiting the fraction entering a hazardous region. We measured the absolute prediction errors for that fraction on a calibration set. We then used a weighted conformal quantile of those errors as a safety margin when generating control sequences.</p>
+      <p>We developed the <a href="{{ (site.GetPage "/publication/hu-2024-wavelet").RelPermalink }}">Wavelet Diffusion Neural Operator</a> (WDNO) to capture abrupt changes in space and time by applying diffusion to the wavelet coefficients of entire trajectories. We compared WDNO with baseline methods on tasks including temperature forecasting with ERA5 data. In a 2D fluid simulation, we used WDNO to steer smoke around obstacles toward a target outlet by applying forces only at the periphery of the domain.</p>
+      <p>In <a href="{{ (site.GetPage "/publication/hu-2025-uncertain").RelPermalink }}">SafeDiffCon</a>, we used weighted conformal prediction to turn errors on a calibration set into a prediction interval for a safety score. Under the assumptions in the paper, we derived a lower bound on the interval’s coverage probability. In a 2D fluid simulation, the score was the fraction of smoke entering a hazardous region. We aimed to steer as much smoke as possible toward the target outlet and penalized control sequences when the upper end of the interval exceeded the safety threshold.</p>
       {{ end }}
     </div>
   </article>
@@ -78,15 +78,15 @@
     {{ partial "topic-heading" "relays" }}
     <div>
       {{ if $zh }}
-      <p>我提出了一种让<a href="{{ (site.GetPage "/project/RelayNet").RelPermalink }}">无线中继节点</a>协同抑制干扰的方法。目的节点将接收信号与信源发送的已知导频比较，再沿反向链路发回经波束赋形的误差信号。利用信道互易性，各中继节点无需显式估计信道，就能在本地计算梯度并更新波束赋形权重。</p>
-      <p>在与华为无线合作的项目中，我担任技术负责人，带领三名研究生完成分布式中继波束赋形算法的设计与工程验证。我还设计了兼容 5G NR 的帧结构，为导频发送和误差反馈分别安排时隙，使各中继节点能随信道变化调整权重。</p>
-      <p>我将这种分布式优化方法拓展到<a href="{{ (site.GetPage "/project/AI4Comm").RelPermalink }}">无蜂窝大规模 MIMO 网络</a>的上行链路。各接入点利用用户发送的导频和中央处理器的反馈更新接收合并权重。在数据传输阶段，接入点只需转发合并后的信号，从而减少前传开销。</p>
-      <p>在<a href="{{ (site.GetPage "/publication/dai-2024-distributed").RelPermalink }}">下行预编码</a>中，我们利用下行导频更新用户端的接收合并器。为满足各接入点的发射功率约束，我们将预编码问题转化为复球面上的优化问题，利用用户端通过上行链路反馈的梯度信息进行黎曼优化。</p>
+      <p>我将 <a href="{{ (site.GetPage "/project/RelayNet").RelPermalink }}">MIMO 中继网络</a>建模为拟神经网络，利用复矩阵微积分推导了均方误差对中继波束赋形矩阵的梯度。利用信道互易性，各中继节点可以根据接收到的导频和目的端反馈的误差信号，在本地更新权重，无需显式估计信道，也无需与其他中继交换数据。</p>
+      <p>华为无线基于这项研究发起了合作项目。我担任技术负责人，带领三名研究生完成了分布式中继波束赋形算法的设计与工程验证。</p>
+      <p>我将这一框架拓展到<a href="{{ (site.GetPage "/project/AI4Comm").RelPermalink }}">无蜂窝大规模 MIMO 网络</a>的上行链路。各接入点利用用户发送的导频和中央处理器通过前传链路提供的反馈，更新接收合并权重。在单输出方案中，每个接入点将多根天线的信号加权合并，数据传输时每次采样只转发一个复数，从而减少前传开销。</p>
+      <p>为满足各接入点的发射功率约束，我们将<a href="{{ (site.GetPage "/publication/dai-2024-distributed").RelPermalink }}">下行预编码</a>问题转化为复球面上的优化问题。用户端根据下行导频更新接收合并器，再通过上行链路反馈梯度信息。各接入点据此利用黎曼梯度下降法在本地更新预编码器。</p>
       {{ else }}
-      <p>I developed a method for <a href="{{ (site.GetPage "/project/RelayNet").RelPermalink }}">wireless relays</a> to jointly suppress interference. Each destination compares its received signal with the known pilot sequence and sends a beamformed error signal back to the relays. Channel reciprocity lets each relay compute its gradient locally and update its beamforming weights without explicit channel estimates.</p>
-      <p>As technical lead on a project with Huawei Wireless, I led three graduate students through the design and engineering validation of a distributed relay beamforming algorithm. I also designed a 5G NR-compatible frame with separate time slots for pilots and error feedback so the relays can adjust their weights as channels change.</p>
-      <p>I extended this distributed optimization approach to the uplink of <a href="{{ (site.GetPage "/project/AI4Comm").RelPermalink }}">cell-free massive MIMO</a> networks. Each access point uses pilots from the users and feedback from the central processor to update its receive combining weights. During data transmission, it forwards only the combined signal, reducing fronthaul traffic.</p>
-      <p>For <a href="{{ (site.GetPage "/publication/dai-2024-distributed").RelPermalink }}">downlink precoding</a>, we used downlink pilots to update the users’ receive combiners and uplink gradient feedback to update each access point’s precoder. To enforce each access point’s transmit power constraint, we formulated the problem on a complex sphere and applied Riemannian optimization.</p>
+      <p>I modeled a MIMO network of <a href="{{ (site.GetPage "/project/RelayNet").RelPermalink }}">wireless relays</a> as a quasi-neural network and derived the gradient of the mean squared error with respect to each relay’s complex beamforming matrix. With reciprocal channels, each relay can update its weights locally using received pilots and error feedback from the destination. This requires neither explicit channel estimates nor data exchange between relays.</p>
+      <p>Huawei Wireless initiated a joint project based on this work. As technical lead, I guided three graduate students through the design and engineering validation of the distributed relay beamforming algorithm.</p>
+      <p>I extended this framework to the uplink of <a href="{{ (site.GetPage "/project/AI4Comm").RelPermalink }}">cell-free massive MIMO</a> networks. Each access point updates its combining weights using pilots from users and feedback from the central processor over the fronthaul. In the single-output design, each access point combines its antenna signals into one complex value per sample, reducing fronthaul traffic during data transmission.</p>
+      <p>For <a href="{{ (site.GetPage "/publication/dai-2024-distributed").RelPermalink }}">downlink precoding</a>, we formulated the optimization problem on a complex sphere to enforce each access point’s transmit power constraint. Users update their receive combiners using downlink pilots and send gradient information over the uplink. Each access point then updates its own precoder using Riemannian gradient descent.</p>
       {{ end }}
     </div>
   </article>
@@ -94,9 +94,9 @@
     {{ partial "topic-heading" "paths" }}
     <div>
       {{ if $zh }}
-      <p>在 <a href="{{ (site.GetPage "/publication/yang-2021-joint").RelPermalink }}">JEVAR</a> 中，我们用交替投影法将多径最大似然估计分解为一系列单径问题。对每条路径，我们利用一对共轭的 Zadoff–Chu 序列获得时延、多普勒频移和到达角的初值，再用牛顿法联合细化这三项估计。根据直达路径的时延和多普勒频移，可以分别估计目标的距离和径向速度。在论文所考察的仿真条件下，估计误差可接近克拉美–罗下界。</p>
+      <p>在 <a href="{{ (site.GetPage "/publication/yang-2021-joint").RelPermalink }}">JEVAR</a> 中，我们利用交替投影法将多径最大似然估计分解为一系列单径问题。对每条路径，我们用一对互为共轭的 Zadoff–Chu 序列解耦时延与多普勒频移的初始估计，再用牛顿法联合细化时延、频移和到达角的估计。直达路径的时延和多普勒频移分别对应目标的距离和径向速度。在论文的四径仿真中，直达路径的径向速度、到达角和距离估计误差可接近各自的克拉美–罗下界。</p>
       {{ else }}
-      <p>In <a href="{{ (site.GetPage "/publication/yang-2021-joint").RelPermalink }}">JEVAR</a>, we used alternating projections to break the multipath maximum likelihood problem into a series of single-path problems. For each path, we used a conjugate pair of Zadoff–Chu sequences to obtain initial estimates of delay, Doppler shift and angle of arrival. We then refined all three jointly using Newton’s method. From the direct path’s delay and Doppler shift, we estimated the target’s range and radial velocity. In simulations, the estimation errors approached the Cramér–Rao bounds under the conditions studied.</p>
+      <p>In <a href="{{ (site.GetPage "/publication/yang-2021-joint").RelPermalink }}">JEVAR</a>, we used alternating projections to break the multipath maximum likelihood problem into a series of single-path problems. For each path, we used a conjugate pair of Zadoff–Chu sequences to decouple the initial estimates of delay and Doppler shift. We then used Newton’s method to refine both estimates jointly with the angle of arrival. The direct path’s delay and Doppler shift give the target’s range and radial velocity, respectively. In a four-path simulation, the estimation errors for radial velocity, angle of arrival and range approached their respective Cramér–Rao bounds.</p>
       {{ end }}
     </div>
   </article>

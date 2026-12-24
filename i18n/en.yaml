@@ -5,15 +5,15 @@ Publications:
 Research:
   other: "Research"
 auditoryTitle:
-  other: "Computational modeling of neural populations"
+  other: "Computational modeling of neural populations in the mouse cortex"
 auditoryAlt:
-  other: "A shows the same network with weaker long-range connections. B shows the same shuffled sound entering two models."
+  other: "A shows a network before and after its long-range connections are weakened. B shows shuffled sound segments fed to linear and nonlinear models."
 auditoryFigure:
-  other: "Two neural modeling studies"
+  other: "Modeling population responses in the mouse cortex"
 auditoryCaption:
-  other: "A. In the anesthesia model, only the long-range connections weaken, shown by thinner lines between groups. B. The linear (L) and nonlinear (NL) auditory models receive the same shuffled sequence of sound segments."
+  other: "A. Thinner lines between groups indicate weaker long-range connections in the model. B. The linear (L) and nonlinear (NL) networks receive the same sequence of shuffled sound segments."
 flowTitle:
-  other: "Diffusion models for simulation and control"
+  other: "Diffusion models for simulation and safe control"
 flowAlt:
   other: "Two smoke control examples with the same walls and central outlet. Only SafeDiffCon marks a hazardous region."
 flowFigure:
@@ -21,7 +21,7 @@ flowFigure:
 flowCaption:
   other: "The pale blue border is the control region. Arrows sketch routes from different starting positions (yellow squares) to the top center outlet. SafeDiffCon limits the fraction of smoke entering the red hatched region."
 relaysTitle:
-  other: "Distributed beamforming in wireless networks"
+  other: "Distributed optimization in wireless networks"
 relaysAlt:
   other: "The forward signal travels from source to relay to destination. Feedback returns through the relay to the source."
 relaysFigure:
@@ -29,7 +29,7 @@ relaysFigure:
 relaysCaption:
   other: "In steps 1–2, pilots travel from source S through relay R to destination D. In step 3, D returns a beamformed error signal to R. In step 4, R processes that feedback and transmits a new signal to S. The weights u, V and w belong to S, R and D, respectively. Each hop uses one frequency in both directions."
 pathsTitle:
-  other: "Wireless sensing and localization"
+  other: "Joint estimation of velocity, angle of arrival and range"
 pathsAlt:
   other: "One direct and two reflected paths connect a moving transmitter to a uniform linear array."
 pathsFigure:

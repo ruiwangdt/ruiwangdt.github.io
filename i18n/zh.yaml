@@ -6,18 +6,19 @@ Research:
   other: "研究"
 auditoryTitle:
   other: |-
+    小鼠皮层
     神经元群体的
     计算建模
 auditoryAlt:
-  other: "A 图对比同一网络中长程连接减弱前后的状态。B 图将同一组重排后的声音片段输入两种模型。"
+  other: "图 A 对比模型中长程连接减弱前后的网络。图 B 展示重排后的声音片段如何输入线性和非线性模型。"
 auditoryFigure:
-  other: "两项神经元群体建模研究"
+  other: "小鼠皮层神经元群体响应建模"
 auditoryCaption:
-  other: "A 图展示麻醉建模。仅降低长程连接的权重，图中以变细的连线表示。B 图展示听觉编码实验。声音切分后只改变片段顺序，再把同一组重排后的声音输入线性模型（L）和非线性模型（NL）。"
+  other: "图 A 中，神经元群体之间的连线变细，表示模型中的长程连接减弱。图 B 中，线性网络（L）和非线性网络（NL）接收相同的声音刺激，片段顺序已随机打乱。"
 flowTitle:
   other: |-
-    物理系统的
-    仿真与控制
+    基于扩散模型的
+    仿真与安全控制
 flowAlt:
   other: "两个烟雾控制示例的障碍物和目标出口位置相同，只有 SafeDiffCon 标出了危险区。"
 flowFigure:
@@ -27,7 +28,7 @@ flowCaption:
 relaysTitle:
   other: |-
     无线网络中的
-    分布式波束赋形
+    分布式优化
 relaysAlt:
   other: "前向信号从信源经中继到达目的端，反向反馈经中继处理后返回信源。"
 relaysFigure:
@@ -35,7 +36,9 @@ relaysFigure:
 relaysCaption:
   other: "第 1、2 步，导频从信源 S 经中继 R 到达目的端 D。第 3 步，D 将经过波束赋形的误差信号发回 R。第 4 步，R 在本地处理反馈，再向 S 发送新的反向信号。u、V、w 分别表示三端的波束赋形权重。每一跳的正反向传输使用相同频率。"
 pathsTitle:
-  other: "无线感知与定位"
+  other: |-
+    速度、到达角与
+    距离的联合估计
 pathsAlt:
   other: "移动发射端的信号沿一条直达路径和两条反射路径到达同一均匀线阵。"
 pathsFigure:
