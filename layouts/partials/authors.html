@@ -1,5 +1,11 @@
 {{- $n := .Params.equal | default 0 -}}
-{{- range $i,$name := .Params.authors -}}
-{{- if $i }}, {{ end -}}
-{{- if eq $name "Rui Wang" -}}<strong>{{ $name }}</strong>{{- else -}}{{ $name }}{{- end -}}{{- if lt $i $n -}}<sup title="{{ T "equal" }}">*</sup>{{- end -}}
+{{- $names := .Params.authors -}}
+{{- $separator := ", " -}}
+{{- if and (eq .Lang "zh") .Params.inventors_zh -}}
+  {{- $names = .Params.inventors_zh -}}
+  {{- $separator = "、" -}}
+{{- end -}}
+{{- range $i,$name := $names -}}
+{{- if $i }}{{ $separator }}{{ end -}}
+{{- if eq $name "Rui Wang" "王锐" -}}<strong>{{ $name }}</strong>{{- else -}}{{ $name }}{{- end -}}{{- if lt $i $n -}}<sup title="{{ T "equal" }}">*</sup>{{- end -}}
 {{- end -}}

@@ -1,2 +1,2 @@
-"2": I derived the update rules for the uplink beamforming weights, designed the distributed optimization algorithm and evaluated it in simulations.
-"3": I derived the update rules for the relays’ beamforming weights, designed the frame structure for pilot transmission and error feedback, and evaluated the algorithm in simulations.
+"2": I used complex matrix calculus to derive local weight updates for users, access points and the central processor. I designed and simulated a distributed algorithm for this nonconvex problem under per-user transmit power constraints.
+"3": I derived the gradient of the mean squared error with respect to each relay’s complex beamforming matrix and used it to obtain a local update rule. I designed the frame for pilot transmission and error feedback and evaluated the algorithm in simulations.

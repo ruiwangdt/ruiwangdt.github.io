@@ -1,5 +1,5 @@
 {{- $role := "other" -}}
-{{- if ne .Params.paper_id 17 -}}
+{{- if not (in .Params.publication_types "patent") -}}
   {{- if in (first .Params.equal .Params.authors) "Rui Wang" -}}
     {{- $role = "co-first" -}}
   {{- else if eq (index .Params.authors 0) "Rui Wang" -}}

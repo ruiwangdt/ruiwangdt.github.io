@@ -1,10 +1,11 @@
 {{ define "main" }}
 {{ $zh := eq .Lang "zh" }}
+{{ $patent := in .Params.publication_types "patent" }}
 <article class="detail">
-  <a class="back" href="{{ .Parent.RelPermalink }}">← {{ T "allPapers" }}</a>
+  <a class="back" href="{{ .Parent.RelPermalink }}{{ if $patent }}#patent{{ end }}">← {{ if $patent }}{{ T "Patents" }}{{ else }}{{ T "allPapers" }}{{ end }}</a>
   <p class="credit">
     <b>{{ .Params.abbr }}</b>
-    <span class="pub-date">{{ if eq .Params.paper_id 17 }}{{ partial "granted" . }}{{ else }}{{ .Date.Year }}{{ end }}</span>
+    <span class="pub-date">{{ if $patent }}{{ partial "granted" . }}{{ else }}{{ .Date.Year }}{{ end }}</span>
     {{ partial "venue-badge" . }}
     {{ partial "author-badge" (partial "author-role" .) }}
   </p>
@@ -12,7 +13,7 @@
   {{ if $zh }}<p class="original-title" lang="en">{{ .Title }}</p>{{ end }}
   <p class="authors">{{ partial "authors" . }}</p>
   {{ if .Params.equal }}{{ partial "equal-note" . }}{{ end }}
-  <p class="venue">{{ .Params.publication }}{{ with .Params.volume }}, vol. {{ . }}{{ end }}{{ with .Params.issue }}, no. {{ . }}{{ end }}{{ with .Params.pages }}, pp. {{ replace . "-" "–" }}{{ end }}</p>
+  <p class="venue">{{ if and $zh .Params.publication_zh }}{{ .Params.publication_zh }}{{ else }}{{ .Params.publication }}{{ end }}{{ with .Params.volume }}, vol. {{ . }}{{ end }}{{ with .Params.issue }}, no. {{ . }}{{ end }}{{ with .Params.pages }}, pp. {{ replace . "-" "–" }}{{ end }}</p>
   {{ partial "resources" . }}
   {{ with partial "contribution" . }}<h2>{{ T "contribution" }}</h2><p>{{ . }}</p>{{ end }}
   {{ if $zh }}

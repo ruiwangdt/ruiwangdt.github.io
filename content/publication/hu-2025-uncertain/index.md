@@ -27,7 +27,8 @@ url_pdf: "https://raw.githubusercontent.com/mlresearch/v267/main/assets/hu25t/hu
 url_code: "https://github.com/AI4Science-WestlakeU/safediffcon"
 summary: >-
   In SafeDiffCon, we constructed prediction intervals for the safety score using a weighted conformal quantile
-  of absolute prediction errors. We analyzed their coverage under distribution shift and used the quantile
-  as a safety margin during post-training and inference. We evaluated SafeDiffCon on control tasks involving
+  of absolute prediction errors. Under the independence and absolute continuity assumptions of Theorem 4.1,
+  we showed that the intervals cover the true score with at least the nominal probability under distribution shift.
+  We used the quantile as a safety margin during post-training and inference. We evaluated SafeDiffCon on control tasks involving
   the 1D Burgers’ equation, 2D incompressible flow and simulated tokamak plasma dynamics.
 ---

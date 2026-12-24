@@ -4,6 +4,12 @@ Publications:
   other: "Publications"
 Research:
   other: "Research"
+Methods:
+  other: "Methods"
+methodsTitle:
+  other: "Methods & Tools"
+Patents:
+  other: "Patents"
 Experience:
   other: "Experience"
 Education:
@@ -50,14 +56,16 @@ coFirstAuthor:
   other: "Co-first author"
 patent:
   other: "Patent"
-usPatent:
-  other: "U.S. patent"
 paper:
   other: "Paper"
 code:
   other: "Code"
 serviceTitle:
-  other: "Teaching & service"
+  other: "Teaching, Talks & Service"
+talks:
+  other: "Conference talks"
+talksText:
+  other: "ITA 2020, Asilomar 2020 and 2021, and IEEE GLOBECOM 2021."
 teaching:
   other: "Teaching"
 teachingText:

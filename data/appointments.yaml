@@ -2,21 +2,25 @@
   institution: Tsinghua University
   dates: Dec 2024 – Dec 2026
   department: Department of Automation
+  institute: Institute of Brain and Cognitive Sciences
+  institute_url: https://www.au.tsinghua.edu.cn/en/szdw/jsdw1/Faculty/Institute_of_Brain_and_Cognitive_Sciences.htm
   lab: Laboratory of Imaging and Intelligent Technology (LImIT)
   link: https://media.au.tsinghua.edu.cn/index.htm
   detail: Hosted by
   professor: Qionghai Dai
   profile: https://media.au.tsinghua.edu.cn/info/1009/1112.htm
-  description: I use computational models to study how the auditory cortex integrates sound over time.
+  description: I model neural populations in the mouse cortex to study how anesthesia changes their responses and how the auditory cortex integrates sound over time.
   zh:
     role: 博士后
     institution: 清华大学
     department: 自动化系
+    institute: 脑与认知科学研究所
+    institute_url: https://www.au.tsinghua.edu.cn/szdw/jsdw1/ayjscz/nyrzkxyjs.htm
     dates: 2024年12月至2026年12月
     lab: 成像与智能技术实验室（LImIT）
     detail: 合作导师
     professor: 戴琼海
-    description: 我通过计算建模，研究听觉皮层如何整合不同时刻的声音信息。
+    description: 我通过构建小鼠皮层神经元群体模型，研究麻醉如何改变神经元群体的响应，以及听觉皮层如何整合不同时刻的声音信息。
 - role: Visiting Scholar
   institution: Tsinghua University
   dates: Aug – Nov 2024

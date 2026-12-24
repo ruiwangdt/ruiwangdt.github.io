@@ -18,10 +18,12 @@ doi: "10.1109/TSP.2021.3122907"
 url_paper: "https://ieeexplore.ieee.org/document/9591345"
 url_pdf: "pubs/Joint_Estimation_of_Velocity.pdf"
 summary: >-
-  We used alternating projections to break the multipath maximum likelihood problem into a series of single-path problems.
+  We used alternating projections to reduce multipath estimation to a sequence of single-path maximum likelihood problems.
   For each path, we used a conjugate pair of Zadoff–Chu sequences transmitted by the target to obtain initial estimates
   of delay, Doppler shift and angle of arrival. We then refined all three estimates jointly using Newton’s method.
   The delay and Doppler shift of the direct path give the target’s range and radial velocity, respectively.
+  In the four-path simulation, estimation errors for the direct path approached the Cramér–Rao bounds
+  at signal-to-noise ratios of 0 dB and above.
 abstract: >-
   This paper studies the joint estimation of velocity, AOA, and range (JEVAR) of a target
   in a multipath environment, which has gain renewed interest with the advent of 5G Internet

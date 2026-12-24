@@ -1,0 +1,2 @@
+{{- $patents := where . "Params.publication_types" "intersect" (slice "patent") -}}
+{{- return (complement $patents .) -}}

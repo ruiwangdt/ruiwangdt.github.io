@@ -1,0 +1,24 @@
+- en:
+    name: Optimization
+    items: Nonconvex optimization, sequential convex programming, alternating and Riemannian optimization, Newton and line search methods, complex matrix calculus
+  zh:
+    name: 优化方法
+    items: 非凸优化、序列凸规划、交替优化、黎曼优化、牛顿法与线搜索、复矩阵微积分
+- en:
+    name: Statistics & inference
+    items: Maximum likelihood estimation, Cramér–Rao bounds, conformal prediction, uncertainty quantification, Monte Carlo simulation, hypothesis testing with multiple comparison corrections
+  zh:
+    name: 统计与推断
+    items: 最大似然估计、克拉美–罗下界、共形预测、不确定性量化、蒙特卡洛仿真、假设检验与多重比较校正
+- en:
+    name: Machine learning
+    items: Diffusion models, energy-based models, guided sampling, neural operators, neural network modeling
+  zh:
+    name: 机器学习
+    items: 扩散模型、能量模型、引导采样、神经算子、神经网络建模
+- en:
+    name: Programming & data
+    items: Python, PyTorch, MATLAB, ERA5 weather data, PDEBench
+  zh:
+    name: 编程与数据
+    items: Python、PyTorch、MATLAB、ERA5 气象数据、PDEBench

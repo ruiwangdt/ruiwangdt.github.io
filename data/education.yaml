@@ -1,33 +1,43 @@
 - role: Ph.D. in Communication Engineering
   institution: Fudan University
+  department: School of Information Science and Technology
   dates: Sep 2018 – Jun 2024
   detail: Advised by
   professor: Yi Jiang
   profile: https://scholar.google.com/citations?user=D0YVu3oAAAAJ&hl=en
   award: Academic Excellence Scholarship
-  duration: for five consecutive years
+  duration: for five consecutive years (2018–2023)
   description: I studied distributed optimization in relay and cell-free massive MIMO networks, as well as signal parameter estimation in multipath environments.
   gratitude: I will always be grateful for Professor Jiang’s guidance during my doctoral studies and for the care and dedication he showed his students.
   zh:
     role: 通信工程博士
     institution: 复旦大学
+    department: 信息科学与工程学院
     dates: 2018年9月至2024年6月
     detail: 博士生导师
     professor: 蒋轶
     award: 优秀学业奖学金
-    duration: 连续五年获奖
+    duration: 连续五年获奖（2018–2023）
     description: 我研究了中继网络和无蜂窝大规模 MIMO 网络中的分布式优化，也研究了多径环境中的信号参数估计。
     gratitude: 我始终感念蒋老师在我读博期间的悉心指导，也一直铭记他对学生的那份认真与负责。
 - role: B.Eng. in Communication Engineering
   institution: Northeastern University
+  department: School of Computer Science and Engineering
   dates: Sep 2014 – Jun 2018
   detail: Shenyang, China
   award: Academic Excellence Scholarship
-  duration: for two consecutive years
+  duration: for two consecutive years (2014–2016)
+  recognition:
+    - Outstanding Student Leader (2015–2016)
+    - Recommended for graduate admission on merit with an entrance exam exemption
   zh:
     role: 通信工程学士
     institution: 东北大学
+    department: 计算机科学与工程学院
     dates: 2014年9月至2018年6月
     detail: 中国沈阳
     award: 优秀学业奖学金
-    duration: 连续两年获奖
+    duration: 连续两年获奖（2014–2016）
+    recognition:
+      - 优秀学生干部（2015–2016）
+      - 获得推荐免试攻读研究生资格

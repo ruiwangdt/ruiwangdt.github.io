@@ -20,7 +20,8 @@ url_paper: "https://ieeexplore.ieee.org/document/10636243"
 url_pdf: "pubs/Distributed_Downlink_Precoding.pdf"
 summary: >-
   We used downlink pilots to update the users’ receive combiners and uplink gradient feedback to update each access point’s precoder.
-  We used manifold optimization to enforce each access point’s transmit power constraint. The access points did not need to
+  We introduced slack variables so that each access point could optimize its augmented precoder on a complex unit sphere.
+  Riemannian gradient descent on this sphere kept each access point within its transmit power budget. The access points did not need to
   share channel estimates over the fronthaul. In the simulations shown in Fig. 5, DQNPM achieved a higher average sum rate at convergence than
   Distributed-OTA and LMMSE.
 abstract: >-

@@ -1,0 +1,14 @@
+{{- $patents := where (site.GetPage "/publication").RegularPages "Params.publication_types" "intersect" (slice "patent") -}}
+{{- range sort $patents "Params.publication" }}
+<article class="patent-record">
+  <h3><a href="{{ .RelPermalink }}">{{ partial "local-title" . }}</a></h3>
+  {{ if eq .Lang "zh" }}<p class="original-title" lang="en">{{ .Title }}</p>{{ end }}
+  <p class="authors">{{ partial "authors" . }}</p>
+  {{ if $.IsHome }}
+  <p class="venue"><a href="{{ .Params.url_paper }}">{{ .Params.abbr }} {{ partial "icon" "out" }}</a> · <span>{{ partial "granted" . }}</span></p>
+  {{ else }}
+  <p class="venue">{{ .Params.abbr }} · <span>{{ partial "granted" . }}</span></p>
+  {{ partial "resources" . }}
+  {{ end }}
+</article>
+{{- end }}

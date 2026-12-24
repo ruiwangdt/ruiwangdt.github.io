@@ -24,7 +24,7 @@
   <link rel="icon" href="{{ ($apple.Resize "32x32").RelPermalink }}" type="image/png" sizes="32x32">
   <link rel="icon" href="{{ ($apple.Resize "64x64").RelPermalink }}" type="image/png" sizes="64x64">
   {{ with (.OutputFormats.Get "RSS") }}<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}">{{ end }}
-  {{ if and .IsPage .Params.paper_id (ne .Params.paper_id 17) }}
+  {{ if and .IsPage .Params.paper_id (not (in .Params.publication_types "patent")) }}
   <meta name="citation_title" content="{{ .Title }}">
   {{ range .Params.authors }}<meta name="citation_author" content="{{ . }}">{{ end }}
   <meta name="citation_publication_date" content="{{ .Date.Year }}">
@@ -42,7 +42,11 @@
   <div class="inner topbar">
     <a class="brand" href="{{ site.Home.RelPermalink }}#about"><img src="{{ ($apple.Resize "64x64").RelPermalink }}" width="32" height="32" alt="">{{ site.Title }}</a>
     <nav id="navigation" aria-label="{{ T "navigation" }}">
-      {{ range site.Menus.main }}<a href="{{ site.Home.RelPermalink }}{{ .URL }}" {{ if and (not $.IsHome) (eq $.Section "publication") (eq .URL "#publications") }}aria-current="page"{{ end }}>{{ T .Name }}</a>{{ end }}
+      {{ $current := "" }}
+      {{ if eq .Section "publication" }}
+        {{ $current = cond (in (.Params.publication_types | default slice) "patent") "#patent" "#publications" }}
+      {{ end }}
+      {{ range site.Menus.main }}<a href="{{ site.Home.RelPermalink }}{{ .URL }}" {{ if eq .URL $current }}aria-current="page"{{ end }}>{{ T .Name }}</a>{{ end }}
     </nav>
     {{ with $alternate }}
     <a class="language-switch" href="{{ .RelPermalink }}" hreflang="{{ .Site.LanguageCode }}" lang="{{ .Site.LanguageCode }}">{{ partial "icon" "globe" }}{{ if $zh }}English{{ else }}中文版{{ end }}</a>

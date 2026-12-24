@@ -1,6 +1,6 @@
 {{ define "main" }}
 {{ $zh := eq .Lang "zh" }}
-{{ $papers := where .RegularPages "Params.paper_id" "ne" 17 }}
+{{ $papers := partial "papers-only" .RegularPages }}
 {{ $counts := partial "author-counts" $papers }}
 <div class="archive">
   <a class="back" href="{{ site.Home.RelPermalink }}#publications">← {{ T "selected" }}</a>
@@ -41,14 +41,9 @@
   </section>
   {{ end }}
   <p id="empty" hidden>{{ T "empty" }}</p>
-  {{ range where .RegularPages "Params.paper_id" 17 }}
-  <section class="year" id="patent"><h2>{{ T "patent" }}</h2><div><article>
-    <h3><a href="{{ .RelPermalink }}">{{ partial "local-title" . }}</a></h3>
-    {{ if $zh }}<p class="original-title" lang="en">{{ .Title }}</p>{{ end }}
-    <p class="authors">{{ partial "authors" . }}</p>
-    <p class="venue">{{ .Params.abbr }} · {{ partial "granted" . }}</p>
-    {{ partial "resources" . }}
-  </article></div></section>
-  {{ end }}
+  <section class="year" id="patent">
+    <h2>{{ T "Patents" }}</h2>
+    <div>{{ partial "patents" . }}</div>
+  </section>
 </div>
 {{ end }}

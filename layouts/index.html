@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{ $zh := eq .Lang "zh" }}
 {{ $papers := (site.GetPage "/publication").RegularPages }}
-{{ $publications := where $papers "Params.paper_id" "ne" 17 }}
+{{ $publications := partial "papers-only" $papers }}
 {{ $archive := (site.GetPage "/publication").RelPermalink }}
 {{ with site.GetPage "/authors/admin" }}
 <section id="about" class="intro">
@@ -43,6 +43,25 @@
 </section>
 <section id="research" class="block">
   <h2>{{ T "Research" }}</h2>
+  <article id="neuroscience" class="split topic">
+    {{ if $zh }}
+    <h3>神经元群体的计算建模</h3>
+    <div>
+      <h4>麻醉状态下的神经动力学</h4>
+      <p>这项研究用包含 3,900 个神经元的网络模型，模拟小鼠从清醒到麻醉过程中皮层神经元群体响应的变化。在随机生成的网络中，仅降低长程连接强度就能复现全部 12 项目标趋势。其中 8 项也在实际神经记录中得到验证。</p>
+      <h4>非线性听觉编码</h4>
+      <p>这项研究通过线性与非线性神经网络的对照实验，考察小鼠听觉皮层对切分并随机重排的声音刺激的响应。实验共使用 128,000 个声音刺激，音频总时长超过 1,000 小时。在所比较的模型中，只有非线性模型复现了声音片段极短时活跃神经元数量下降的现象。</p>
+    </div>
+    {{ else }}
+    <h3>Computational modeling of neural populations</h3>
+    <div>
+      <h4>Neural dynamics under anesthesia</h4>
+      <p>A network model of 3,900 neurons captures how neural population responses in the mouse cortex change during the transition from wakefulness to anesthesia. Reducing the strength of long-range connections alone reproduced all 12 target trends across randomly generated networks. Eight of these trends were also observed in experimental recordings.</p>
+      <h4>Nonlinear auditory encoding</h4>
+      <p>A controlled comparison of linear and nonlinear neural networks examined how the mouse auditory cortex responds to sounds cut into short segments and shuffled. Across 128,000 stimuli totaling more than 1,000 hours of audio, only the nonlinear model reproduced the drop in the number of active units observed in mice when the segments were very short.</p>
+    </div>
+    {{ end }}
+  </article>
   {{ if $zh }}
   <article class="split topic">
     <h3>物理系统的仿真与控制</h3>
@@ -55,15 +74,15 @@
     <h3>无线网络中的分布式波束赋形</h3>
     <div>
       <p>我提出了一种让<a href="{{ (site.GetPage "/project/RelayNet").RelPermalink }}">无线中继节点</a>协同抑制干扰的方法。目的节点将接收信号与信源发送的已知导频比较，再沿反向链路发回经波束赋形的误差信号。利用信道互易性，各中继节点无需显式估计信道，就能在本地计算梯度并更新波束赋形权重。</p>
-      <p>在与华为无线合作的项目中，我带领三名研究生设计并验证了分布式中继波束赋形算法。我还设计了兼容 5G NR 的帧结构，为导频发送和误差反馈分别分配时隙，使各中继节点能随信道变化调整权重。</p>
+      <p>在与华为无线合作的项目中，我担任技术负责人，带领三名研究生完成分布式中继波束赋形算法的设计与工程验证。我还设计了兼容 5G NR 的帧结构，为导频发送和误差反馈分别安排时隙，使各中继节点能随信道变化调整权重。</p>
       <p>我将这种分布式优化方法拓展到<a href="{{ (site.GetPage "/project/AI4Comm").RelPermalink }}">无蜂窝大规模 MIMO 网络</a>的上行链路。各接入点利用用户发送的导频和中央处理器的反馈更新接收合并权重。在数据传输阶段，接入点只需转发合并后的信号，从而减少前传开销。</p>
-      <p>在<a href="{{ (site.GetPage "/publication/dai-2024-distributed").RelPermalink }}">下行预编码</a>中，我们利用下行导频更新用户端的接收合并器。各接入点根据用户端通过上行链路反馈的梯度信息，采用流形优化更新预编码器，同时满足各自的发射功率约束。</p>
+      <p>在<a href="{{ (site.GetPage "/publication/dai-2024-distributed").RelPermalink }}">下行预编码</a>中，我们利用下行导频更新用户端的接收合并器。为满足各接入点的发射功率约束，我们将预编码问题转化为复球面上的优化问题，利用用户端通过上行链路反馈的梯度信息进行黎曼优化。</p>
     </div>
   </article>
   <article class="split topic">
     <h3>无线感知与定位</h3>
     <div>
-      <p>在 <a href="{{ (site.GetPage "/publication/yang-2021-joint").RelPermalink }}">JEVAR</a> 中，我们用交替投影法逐径处理直达信号和反射信号。对每条路径，我们利用一对共轭的 Zadoff–Chu 序列获得时延、多普勒频移和到达角的初值，再用牛顿法联合细化这三项估计。根据直达路径的时延和多普勒频移，可以分别估计目标的距离和径向速度。</p>
+      <p>在 <a href="{{ (site.GetPage "/publication/yang-2021-joint").RelPermalink }}">JEVAR</a> 中，我们用交替投影法将多径最大似然估计分解为一系列单径问题。对每条路径，我们利用一对共轭的 Zadoff–Chu 序列获得时延、多普勒频移和到达角的初值，再用牛顿法联合细化这三项估计。根据直达路径的时延和多普勒频移，可以分别估计目标的距离和径向速度。在论文所考察的仿真条件下，估计误差可接近克拉美–罗下界。</p>
     </div>
   </article>
   {{ else }}
@@ -78,29 +97,31 @@
     <h3>Distributed beamforming in wireless networks</h3>
     <div>
       <p>I developed a method for <a href="{{ (site.GetPage "/project/RelayNet").RelPermalink }}">wireless relays</a> to jointly suppress interference. Each destination compares its received signal with the known pilot sequence and sends a beamformed error signal back to the relays. Channel reciprocity lets each relay compute its gradient locally and update its beamforming weights without explicit channel estimates.</p>
-      <p>In a project with Huawei Wireless, I led three graduate students in designing and testing a distributed relay beamforming algorithm. I also designed a 5G NR-compatible frame with separate time slots for pilots and error feedback so the relays can adjust their weights as channels change.</p>
+      <p>As technical lead on a project with Huawei Wireless, I led three graduate students through the design and engineering validation of a distributed relay beamforming algorithm. I also designed a 5G NR-compatible frame with separate time slots for pilots and error feedback so the relays can adjust their weights as channels change.</p>
       <p>I extended this distributed optimization approach to the uplink of <a href="{{ (site.GetPage "/project/AI4Comm").RelPermalink }}">cell-free massive MIMO</a> networks. Each access point uses pilots from the users and feedback from the central processor to update its receive combining weights. During data transmission, it forwards only the combined signal, reducing fronthaul traffic.</p>
-      <p>For <a href="{{ (site.GetPage "/publication/dai-2024-distributed").RelPermalink }}">downlink precoding</a>, we used downlink pilots to update the users’ receive combiners and uplink gradient feedback to update each access point’s precoder. We used manifold optimization to keep each access point within its own transmit power budget.</p>
+      <p>For <a href="{{ (site.GetPage "/publication/dai-2024-distributed").RelPermalink }}">downlink precoding</a>, we used downlink pilots to update the users’ receive combiners and uplink gradient feedback to update each access point’s precoder. To enforce each access point’s transmit power constraint, we formulated the problem on a complex sphere and applied Riemannian optimization.</p>
     </div>
   </article>
   <article class="split topic">
     <h3>Wireless sensing and localization</h3>
     <div>
-      <p>In <a href="{{ (site.GetPage "/publication/yang-2021-joint").RelPermalink }}">JEVAR</a>, we used alternating projections to account for reflections, updating one propagation path at a time. For each path, we used a conjugate pair of Zadoff–Chu sequences to obtain initial estimates of delay, Doppler shift and angle of arrival. We then refined all three jointly using Newton’s method. From the direct path’s delay and Doppler shift, we estimated the target’s range and radial velocity.</p>
+      <p>In <a href="{{ (site.GetPage "/publication/yang-2021-joint").RelPermalink }}">JEVAR</a>, we used alternating projections to break the multipath maximum likelihood problem into a series of single-path problems. For each path, we used a conjugate pair of Zadoff–Chu sequences to obtain initial estimates of delay, Doppler shift and angle of arrival. We then refined all three jointly using Newton’s method. From the direct path’s delay and Doppler shift, we estimated the target’s range and radial velocity. In simulations, the estimation errors approached the Cramér–Rao bounds under the conditions studied.</p>
     </div>
   </article>
   {{ end }}
 </section>
-{{ range where $papers "Params.paper_id" 17 }}
-<section id="patent" class="block split">
-  <h2>{{ T "usPatent" }}</h2>
-  <div class="notes"><article>
-    <h3><a href="{{ .RelPermalink }}">{{ partial "local-title" . }}</a></h3>
-    {{ if $zh }}<p class="original-title" lang="en">{{ .Title }}</p>{{ end }}
-    <p>{{ partial "authors" . }}<br><a href="{{ .Params.url_paper }}">{{ .Params.abbr }} {{ partial "icon" "out" }}</a> · {{ partial "granted" . }}</p>
-  </article></div>
+<section id="methods" class="block split">
+  <h2>{{ T "methodsTitle" }}</h2>
+  <dl class="methods">
+    {{ range site.Data.methods }}{{ with index . site.Language.Lang }}
+    <div><dt>{{ .name }}</dt><dd>{{ .items }}</dd></div>
+    {{ end }}{{ end }}
+  </dl>
 </section>
-{{ end }}
+<section id="patent" class="block split">
+  <h2>{{ T "Patents" }}</h2>
+  <div class="notes">{{ partial "patents" . }}</div>
+</section>
 <section class="block split" id="experience">
   <h2>{{ T "Experience" }}</h2>
   {{ partial "timeline" site.Data.appointments }}
@@ -110,11 +131,12 @@
   {{ partial "timeline" site.Data.education }}
 </section>
 <section id="service" class="block split">
-  <h2>{{ T "serviceTitle" }}</h2>
+  <h2>{{ range split (T "serviceTitle") "\n" }}<span>{{ . }}</span>{{ end }}</h2>
   <div class="notes">
     <article><h3>{{ T "teaching" }}</h3>
       <p>{{ T "teachingText" }}</p>
     </article>
+    <article><h3>{{ T "talks" }}</h3><p>{{ T "talksText" }}</p></article>
     <article><h3>{{ T "mentoring" }}</h3><p>{{ T "mentoringText" }}</p></article>
     <article><h3>{{ T "peerReview" }}</h3>
       <ul><li>IEEE Transactions on Wireless Communications</li>

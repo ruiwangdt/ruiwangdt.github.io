@@ -19,8 +19,9 @@ url_paper: "https://ieeexplore.ieee.org/document/9672733"
 url_pdf: "pubs/Distributed_Learning_for_MIMO_Relay_Networks.pdf"
 summary: >-
   We developed a distributed relay beamforming algorithm (DLRB) for networks with multiple users and relays.
-  The nodes use pilot signals and error feedback to jointly minimize mean squared error under instantaneous
-  transmit power constraints. We also designed a frame that alternates between weight updates and data
+  We modeled the network as a quasi-neural network to solve a nonconvex optimization problem under instantaneous
+  transmit power constraints. The nodes use pilots and error feedback to reduce mean squared error without
+  explicit channel estimates or data exchange between relays. We also designed a frame that alternates between weight updates and data
   transmission so the nodes can adapt to changing channels.
 abstract: >-
   This paper studies a multi-antenna multi-user and multi-relay network, where the radio frequency (RF) power

@@ -21,6 +21,7 @@ url_code: "https://github.com/ruiwangdt/dlcb"
 summary: >-
   We modeled the uplink of a cell-free network as a quasi-neural network. Drawing on backpropagation, we jointly optimized
   the users’ transmit weights and the receive combining weights at the access points and the central processor.
+  We parameterized each user’s transmit weights by direction and amplitude to satisfy its power constraint.
   The access points can cooperate without explicit channel estimates. We evaluated the algorithm for both
   mean squared error minimization and sum rate maximization.
 abstract: >-

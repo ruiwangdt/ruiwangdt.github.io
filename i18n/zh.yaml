@@ -4,6 +4,12 @@ Publications:
   other: "论文"
 Research:
   other: "研究"
+Methods:
+  other: "方法"
+methodsTitle:
+  other: "研究方法与工具"
+Patents:
+  other: "发明专利"
 Experience:
   other: "科研经历"
 Education:
@@ -50,14 +56,19 @@ coFirstAuthor:
   other: "共同第一作者"
 patent:
   other: "专利"
-usPatent:
-  other: "美国专利"
 paper:
   other: "论文"
 code:
   other: "代码"
 serviceTitle:
-  other: "教学与学术服务"
+  other: |-
+    教学、
+    学术报告
+    与学术服务
+talks:
+  other: "会议报告"
+talksText:
+  other: "ITA 2020、Asilomar 2020 和 2021、IEEE GLOBECOM 2021。"
 teaching:
   other: "课程助教"
 teachingText:
