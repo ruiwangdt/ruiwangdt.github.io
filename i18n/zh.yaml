@@ -4,6 +4,26 @@ Publications:
   other: "论文"
 Research:
   other: "研究"
+auditoryTitle:
+  other: "神经元群体的计算建模"
+auditoryAlt:
+  other: "将声音片段随机重排后输入神经网络，模拟听觉皮层的响应。"
+flowTitle:
+  other: "物理系统的仿真与控制"
+flowAlt:
+  other: "在流体仿真区域外围施力，引导烟雾绕过障碍物，进入顶部中央的目标出口。"
+relaysTitle:
+  other: "无线网络中的分布式波束赋形"
+relaysAlt:
+  other: "导频通过多个并行中继到达目的端，目的端再向各中继反馈误差信号。"
+pathsTitle:
+  other: "无线感知与定位"
+pathsAlt:
+  other: "移动发射端的信号分别沿直达路径和反射路径到达同一接收阵列。"
+viewFigure:
+  other: "放大示意图"
+closeFigure:
+  other: "关闭示意图"
 Methods:
   other: "方法"
 methodsTitle:
@@ -18,6 +38,8 @@ Service:
   other: "教学与服务"
 Contact:
   other: "联系"
+navMore:
+  other: "更多"
 skip:
   other: "跳至正文"
 navigation:

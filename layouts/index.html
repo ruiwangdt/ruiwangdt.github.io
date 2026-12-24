@@ -44,72 +44,64 @@
 <section id="research" class="block">
   <h2>{{ T "Research" }}</h2>
   <article id="neuroscience" class="split topic">
-    {{ if $zh }}
-    <h3>神经元群体的计算建模</h3>
+    {{ partial "topic-heading" "auditory" }}
     <div>
+      {{ if $zh }}
       <h4>麻醉状态下的神经动力学</h4>
-      <p>这项研究用包含 3,900 个神经元的网络模型，模拟小鼠从清醒到麻醉过程中皮层神经元群体响应的变化。在随机生成的网络中，仅降低长程连接强度就能复现全部 12 项目标趋势。其中 8 项也在实际神经记录中得到验证。</p>
+      <p>模型用 3,900 个神经元模拟小鼠从清醒到麻醉时的皮层活动。在随机生成的网络中，仅减弱长程连接就能复现全部 12 项目标趋势。其中 8 项也在实际神经记录中得到验证。</p>
       <h4>非线性听觉编码</h4>
-      <p>这项研究通过线性与非线性神经网络的对照实验，考察小鼠听觉皮层对切分并随机重排的声音刺激的响应。实验共使用 128,000 个声音刺激，音频总时长超过 1,000 小时。在所比较的模型中，只有非线性模型复现了声音片段极短时活跃神经元数量下降的现象。</p>
-    </div>
-    {{ else }}
-    <h3>Computational modeling of neural populations</h3>
-    <div>
+      <p>对照实验使用了 128,000 个声音刺激，总时长超过 1,000 小时。将声音切成极短的片段并随机重排后，小鼠听觉皮层中活跃的神经元数量下降。在所比较的模型中，只有非线性模型复现了这一现象。</p>
+      {{ else }}
       <h4>Neural dynamics under anesthesia</h4>
-      <p>A network model of 3,900 neurons captures how neural population responses in the mouse cortex change during the transition from wakefulness to anesthesia. Reducing the strength of long-range connections alone reproduced all 12 target trends across randomly generated networks. Eight of these trends were also observed in experimental recordings.</p>
+      <p>A 3,900-neuron model simulated cortical activity as mice transitioned from wakefulness to anesthesia. Across randomly generated networks, weakening long-range connections alone reproduced all 12 target trends. Eight of these trends were also observed in neural recordings.</p>
       <h4>Nonlinear auditory encoding</h4>
-      <p>A controlled comparison of linear and nonlinear neural networks examined how the mouse auditory cortex responds to sounds cut into short segments and shuffled. Across 128,000 stimuli totaling more than 1,000 hours of audio, only the nonlinear model reproduced the drop in the number of active units observed in mice when the segments were very short.</p>
-    </div>
-    {{ end }}
-  </article>
-  {{ if $zh }}
-  <article class="split topic">
-    <h3>物理系统的仿真与控制</h3>
-    <div>
-      <p>为了捕捉物理系统在时间和空间上的突变，我们提出在完整轨迹的小波系数上进行扩散建模。在二维流体仿真中，我们用<a href="{{ (site.GetPage "/publication/hu-2024-wavelet").RelPermalink }}">小波扩散神经算子</a>（WDNO）规划控制序列，仅在计算域外围施加外力，引导烟雾绕过障碍物、进入目标出口。</p>
-      <p>在 <a href="{{ (site.GetPage "/publication/hu-2025-uncertain").RelPermalink }}">SafeDiffCon</a> 的二维流体仿真中，我们希望让尽可能多的烟雾到达目标出口，同时限制进入危险区域的烟雾比例。我们在校准集上计算这一比例的绝对预测误差，再用加权共形预测确定误差分位数，作为生成控制序列时的安全余量。</p>
+      <p>Linear and nonlinear models were tested on 128,000 sound stimuli totaling over 1,000 hours. When sounds were cut into very short segments and shuffled, only the nonlinear model reproduced the drop in active units observed in the mouse auditory cortex.</p>
+      {{ end }}
     </div>
   </article>
   <article class="split topic">
-    <h3>无线网络中的分布式波束赋形</h3>
+    {{ partial "topic-heading" "flow" }}
     <div>
-      <p>我提出了一种让<a href="{{ (site.GetPage "/project/RelayNet").RelPermalink }}">无线中继节点</a>协同抑制干扰的方法。目的节点将接收信号与信源发送的已知导频比较，再沿反向链路发回经波束赋形的误差信号。利用信道互易性，各中继节点无需显式估计信道，就能在本地计算梯度并更新波束赋形权重。</p>
-      <p>在与华为无线合作的项目中，我担任技术负责人，带领三名研究生完成分布式中继波束赋形算法的设计与工程验证。我还设计了兼容 5G NR 的帧结构，为导频发送和误差反馈分别安排时隙，使各中继节点能随信道变化调整权重。</p>
-      <p>我将这种分布式优化方法拓展到<a href="{{ (site.GetPage "/project/AI4Comm").RelPermalink }}">无蜂窝大规模 MIMO 网络</a>的上行链路。各接入点利用用户发送的导频和中央处理器的反馈更新接收合并权重。在数据传输阶段，接入点只需转发合并后的信号，从而减少前传开销。</p>
-      <p>在<a href="{{ (site.GetPage "/publication/dai-2024-distributed").RelPermalink }}">下行预编码</a>中，我们利用下行导频更新用户端的接收合并器。为满足各接入点的发射功率约束，我们将预编码问题转化为复球面上的优化问题，利用用户端通过上行链路反馈的梯度信息进行黎曼优化。</p>
+      {{ if $zh }}
+      <p>为捕捉时空突变，我们提出了<a href="{{ (site.GetPage "/publication/hu-2024-wavelet").RelPermalink }}">小波扩散神经算子</a>（WDNO），对完整轨迹的小波系数进行扩散建模。在二维流体仿真中，我们仅在计算域外围施力，引导烟雾绕过障碍物、进入目标出口。</p>
+      <p>在 <a href="{{ (site.GetPage "/publication/hu-2025-uncertain").RelPermalink }}">SafeDiffCon</a> 中，我们用加权共形预测确定安全余量，在规划控制序列时限制进入危险区域的烟雾比例。</p>
+      {{ else }}
+      <p>To capture abrupt changes in space and time, we developed the <a href="{{ (site.GetPage "/publication/hu-2024-wavelet").RelPermalink }}">Wavelet Diffusion Neural Operator</a> (WDNO), which applies diffusion to the wavelet coefficients of entire trajectories. In a 2D fluid simulation, we steered smoke around obstacles toward a target outlet using forces applied only at the periphery.</p>
+      <p>With <a href="{{ (site.GetPage "/publication/hu-2025-uncertain").RelPermalink }}">SafeDiffCon</a>, we used weighted conformal prediction to set a safety margin when planning controls to limit the fraction of smoke entering a hazardous region.</p>
+      {{ end }}
     </div>
   </article>
   <article class="split topic">
-    <h3>无线感知与定位</h3>
+    {{ partial "topic-heading" "relays" }}
     <div>
-      <p>在 <a href="{{ (site.GetPage "/publication/yang-2021-joint").RelPermalink }}">JEVAR</a> 中，我们用交替投影法将多径最大似然估计分解为一系列单径问题。对每条路径，我们利用一对共轭的 Zadoff–Chu 序列获得时延、多普勒频移和到达角的初值，再用牛顿法联合细化这三项估计。根据直达路径的时延和多普勒频移，可以分别估计目标的距离和径向速度。在论文所考察的仿真条件下，估计误差可接近克拉美–罗下界。</p>
-    </div>
-  </article>
-  {{ else }}
-  <article class="split topic">
-    <h3>Diffusion models for simulation and control</h3>
-    <div>
-      <p>To capture abrupt changes in space and time, we proposed applying diffusion to the wavelet coefficients of an entire trajectory. In a 2D fluid simulation, we used the <a href="{{ (site.GetPage "/publication/hu-2024-wavelet").RelPermalink }}">Wavelet Diffusion Neural Operator</a> (WDNO) to plan a sequence of forces applied only in the outer region of the computational domain. These forces steered smoke around obstacles and toward the target outlet.</p>
-      <p>In our 2D fluid simulations with <a href="{{ (site.GetPage "/publication/hu-2025-uncertain").RelPermalink }}">SafeDiffCon</a>, we aimed to steer as much smoke as possible toward the target outlet while limiting the fraction entering a hazardous region. We measured the absolute prediction errors for that fraction on a calibration set. We then used a weighted conformal quantile of those errors as a safety margin when generating control sequences.</p>
-    </div>
-  </article>
-  <article class="split topic">
-    <h3>Distributed beamforming in wireless networks</h3>
-    <div>
-      <p>I developed a method for <a href="{{ (site.GetPage "/project/RelayNet").RelPermalink }}">wireless relays</a> to jointly suppress interference. Each destination compares its received signal with the known pilot sequence and sends a beamformed error signal back to the relays. Channel reciprocity lets each relay compute its gradient locally and update its beamforming weights without explicit channel estimates.</p>
-      <p>As technical lead on a project with Huawei Wireless, I led three graduate students through the design and engineering validation of a distributed relay beamforming algorithm. I also designed a 5G NR-compatible frame with separate time slots for pilots and error feedback so the relays can adjust their weights as channels change.</p>
-      <p>I extended this distributed optimization approach to the uplink of <a href="{{ (site.GetPage "/project/AI4Comm").RelPermalink }}">cell-free massive MIMO</a> networks. Each access point uses pilots from the users and feedback from the central processor to update its receive combining weights. During data transmission, it forwards only the combined signal, reducing fronthaul traffic.</p>
-      <p>For <a href="{{ (site.GetPage "/publication/dai-2024-distributed").RelPermalink }}">downlink precoding</a>, we used downlink pilots to update the users’ receive combiners and uplink gradient feedback to update each access point’s precoder. To enforce each access point’s transmit power constraint, we formulated the problem on a complex sphere and applied Riemannian optimization.</p>
+      {{ if $zh }}
+      <p>我利用信道互易性，让<a href="{{ (site.GetPage "/project/RelayNet").RelPermalink }}">无线中继节点</a>根据目的端反馈的误差信号在本地更新波束赋形权重，无需显式估计信道。</p>
+      <p>在与华为无线合作的项目中，我担任技术负责人，带领三名研究生完成算法设计与工程验证，并设计了兼容 5G NR 的帧结构。</p>
+      <p>我将该方法拓展至<a href="{{ (site.GetPage "/project/AI4Comm").RelPermalink }}">无蜂窝大规模 MIMO</a> 上行链路，通过在接入点合并信号减少前传开销。</p>
+      <p>在<a href="{{ (site.GetPage "/publication/dai-2024-distributed").RelPermalink }}">下行预编码</a>中，我们在复球面上进行黎曼优化，以满足各接入点的发射功率约束。</p>
+      {{ else }}
+      <p>I used channel reciprocity to let <a href="{{ (site.GetPage "/project/RelayNet").RelPermalink }}">wireless relays</a> update their beamforming weights locally from error signals sent back by the destinations, without explicit channel estimates.</p>
+      <p>As technical lead on a project with Huawei Wireless, I guided three graduate students through algorithm design and validation. I also designed a 5G NR-compatible frame for pilots and error feedback.</p>
+      <p>I extended this approach to the uplink of <a href="{{ (site.GetPage "/project/AI4Comm").RelPermalink }}">cell-free massive MIMO</a> networks, reducing fronthaul traffic by combining signals at each access point.</p>
+      <p>For <a href="{{ (site.GetPage "/publication/dai-2024-distributed").RelPermalink }}">downlink precoding</a>, we used Riemannian optimization on a complex sphere to enforce each access point’s transmit power constraint.</p>
+      {{ end }}
     </div>
   </article>
   <article class="split topic">
-    <h3>Wireless sensing and localization</h3>
+    {{ partial "topic-heading" "paths" }}
     <div>
-      <p>In <a href="{{ (site.GetPage "/publication/yang-2021-joint").RelPermalink }}">JEVAR</a>, we used alternating projections to break the multipath maximum likelihood problem into a series of single-path problems. For each path, we used a conjugate pair of Zadoff–Chu sequences to obtain initial estimates of delay, Doppler shift and angle of arrival. We then refined all three jointly using Newton’s method. From the direct path’s delay and Doppler shift, we estimated the target’s range and radial velocity. In simulations, the estimation errors approached the Cramér–Rao bounds under the conditions studied.</p>
+      {{ if $zh }}
+      <p>在 <a href="{{ (site.GetPage "/publication/yang-2021-joint").RelPermalink }}">JEVAR</a> 中，我们用交替投影法逐径求解最大似然估计问题，从直达路径估计目标的距离、径向速度和信号到达角。在四径仿真中，当信噪比达到或超过 0 dB 时，估计误差接近克拉美–罗下界。</p>
+      {{ else }}
+      <p>In <a href="{{ (site.GetPage "/publication/yang-2021-joint").RelPermalink }}">JEVAR</a>, we used alternating projections to solve a multipath maximum likelihood problem one path at a time. From the direct path, we estimated range, radial velocity and angle of arrival. In a four-path simulation, the estimation errors approached the Cramér–Rao bounds at signal-to-noise ratios of 0 dB and above.</p>
+      {{ end }}
     </div>
   </article>
-  {{ end }}
 </section>
+<dialog id="diagram" aria-labelledby="diagram-caption">
+  <button type="button" class="toggle" aria-label="{{ T "closeFigure" }}">{{ partial "icon" "close" }}</button>
+  <figure><figcaption id="diagram-caption"></figcaption></figure>
+</dialog>
 <section id="methods" class="block split">
   <h2>{{ T "methodsTitle" }}</h2>
   <dl class="methods">

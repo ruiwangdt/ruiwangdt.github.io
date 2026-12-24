@@ -3,6 +3,7 @@ const byId = id => document.getElementById(id);
 const theme = byId('theme');
 const menu = byId('menu');
 const navigation = byId('navigation');
+const more = byId('more');
 const citation = byId('citation');
 const filters = byId('filters');
 const language = document.querySelector('.language-switch');
@@ -29,25 +30,43 @@ theme.onclick = () => {
 function toggleMenu(open) {
   navigation.classList.toggle('open', open);
   menu.setAttribute('aria-expanded', String(open));
+  if (!open) more.open = false;
 }
-menu.onclick = () => toggleMenu(!navigation.classList.contains('open'));
+menu.onclick = () => {
+  const open = !navigation.classList.contains('open');
+  toggleMenu(open);
+  if (open) navigation.querySelector('a').focus({preventScroll:true});
+};
 document.addEventListener('click', e => {
-  if (!menu.contains(e.target)) toggleMenu(false);
+  if (!menu.contains(e.target) && (!more.contains(e.target) || e.target.closest('a'))) toggleMenu(false);
+});
+document.addEventListener('focusin', e => {
+  if (!more.contains(e.target)) more.open = false;
+  if (!navigation.contains(e.target) && !menu.contains(e.target)) toggleMenu(false);
 });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && navigation.classList.contains('open')) {
+  if (e.key !== 'Escape') return;
+  if (more.open) {
+    more.open = false;
+    more.querySelector('summary').focus();
+  } else if (navigation.classList.contains('open')) {
     toggleMenu(false);
     menu.focus();
   }
 });
-const sections = [...navigation.querySelectorAll('a')]
-  .map(link => [link, byId(link.hash.slice(1))]).filter(item => item[1]);
+// Secondary links are grouped in the menu, but scroll tracking follows the page.
+const links = [...navigation.querySelectorAll('a')];
+const sections = [...document.querySelectorAll('main > section[id]')]
+  .map(section => [links.find(link => link.hash === '#' + section.id), section])
+  .filter(([link]) => link);
 if (sections.length) {
   const update = () => {
     const atBottom = window.innerHeight + window.scrollY >= root.scrollHeight - 3;
     let visible = sections[0][0];
     for (const [link, section] of sections) {
-      if (atBottom || section.getBoundingClientRect().top <= 124) visible = link;
+      const top = section.getBoundingClientRect().top;
+      if (atBottom || top <= 124) visible = link;
+      if (atBottom && location.hash === link.hash && top >= 65) break;
     }
     for (const [link] of sections) {
       if (link === visible) link.setAttribute('aria-current', 'location');
@@ -55,7 +74,35 @@ if (sections.length) {
     }
   };
   addEventListener('scroll', update, {passive:true});
+  addEventListener('resize', update);
+  addEventListener('hashchange', update);
   update();
+}
+
+const diagram = byId('diagram');
+if (diagram?.showModal) {
+  const caption = byId('diagram-caption');
+  const large = new Image();
+  large.alt = '';
+  for (const image of document.querySelectorAll('.topic-heading img')) {
+    const zoom = document.createElement('button');
+    zoom.type = 'button';
+    zoom.className = 'diagram-zoom';
+    zoom.setAttribute('aria-haspopup', 'dialog');
+    zoom.setAttribute('aria-label', image.dataset.zoom + ' — ' + image.alt);
+    image.replaceWith(zoom);
+    zoom.append(image);
+    zoom.onclick = () => {
+      large.src = image.src;
+      caption.before(large);
+      caption.textContent = image.alt;
+      diagram.showModal();
+    };
+  }
+  diagram.querySelector('button').onclick = () => diagram.close();
+  diagram.addEventListener('click', e => {
+    if (e.target === diagram) diagram.close();
+  });
 }
 
 if (citation.showModal) {

@@ -47,6 +47,12 @@
         {{ $current = cond (in (.Params.publication_types | default slice) "patent") "#patent" "#publications" }}
       {{ end }}
       {{ range site.Menus.main }}<a href="{{ site.Home.RelPermalink }}{{ .URL }}" {{ if eq .URL $current }}aria-current="page"{{ end }}>{{ T .Name }}</a>{{ end }}
+      <details id="more">
+        <summary>{{ T "navMore" }}</summary>
+        <div>
+          {{ range site.Menus.secondary }}<a href="{{ site.Home.RelPermalink }}{{ .URL }}" {{ if eq .URL $current }}aria-current="page"{{ end }}>{{ T .Name }}</a>{{ end }}
+        </div>
+      </details>
     </nav>
     {{ with $alternate }}
     <a class="language-switch" href="{{ .RelPermalink }}" hreflang="{{ .Site.LanguageCode }}" lang="{{ .Site.LanguageCode }}">{{ partial "icon" "globe" }}{{ if $zh }}English{{ else }}中文版{{ end }}</a>
