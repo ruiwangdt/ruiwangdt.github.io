@@ -19,9 +19,10 @@ doi: "10.1109/TCOMM.2024.3443735"
 url_paper: "https://ieeexplore.ieee.org/document/10636243"
 url_pdf: "pubs/Distributed_Downlink_Precoding.pdf"
 summary: >-
-  We jointly optimized downlink precoders and receive combiners using pilot signals exchanged between access points and users.
-  With manifold optimization, we enforced a separate power constraint at each access point without sharing channel
-  estimates over the fronthaul. In simulations, we tracked how the average sum rate changed over successive iterations.
+  We used downlink pilots to update the users’ receive combiners and uplink gradient feedback to update each access point’s precoder.
+  We used manifold optimization to enforce each access point’s transmit power constraint. The access points did not need to
+  share channel estimates over the fronthaul. In the simulations shown in Fig. 5, DQNPM achieved a higher average sum rate at convergence than
+  Distributed-OTA and LMMSE.
 abstract: >-
   This paper proposes a novel downlink precoding method for a cell-free massive multiple-input multiple-output (CF-mMIMO)
   network, requiring no channel state information sharing between the access points via fronthaul links. By

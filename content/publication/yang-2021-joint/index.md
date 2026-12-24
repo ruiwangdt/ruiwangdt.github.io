@@ -19,8 +19,8 @@ url_paper: "https://ieeexplore.ieee.org/document/9591345"
 url_pdf: "pubs/Joint_Estimation_of_Velocity.pdf"
 summary: >-
   We used alternating projections to break the multipath maximum likelihood problem into a series of single-path problems.
-  For each path, we used a pair of conjugate Zadoff–Chu sequences transmitted by the target to obtain separate initial
-  estimates of delay and Doppler shift. We then used Newton’s method to refine both estimates jointly with the angle of arrival.
+  For each path, we used a conjugate pair of Zadoff–Chu sequences transmitted by the target to obtain initial estimates
+  of delay, Doppler shift and angle of arrival. We then refined all three estimates jointly using Newton’s method.
   The delay and Doppler shift of the direct path give the target’s range and radial velocity, respectively.
 abstract: >-
   This paper studies the joint estimation of velocity, AOA, and range (JEVAR) of a target

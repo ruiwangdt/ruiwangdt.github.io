@@ -26,6 +26,7 @@ summary: >-
   We proposed the Wavelet Diffusion Neural Operator (WDNO) for simulating and controlling physical systems.
   To capture abrupt changes in space and time, we applied diffusion to the wavelet coefficients of entire trajectories.
   By training WDNO at multiple resolutions, we could predict how a system evolves on finer grids than those seen during training.
-  We evaluated WDNO on five simulation tasks, from one-dimensional advection to temperature forecasting with ERA5 data.
+  We evaluated WDNO on five simulation tasks, including one-dimensional advection and temperature forecasting.
   On four of the five tasks, we achieved the lowest mean squared error among the methods we compared.
+  In the ERA5 experiment, we used temperature fields from the previous 12 hours to forecast the next 20 hours.
 ---

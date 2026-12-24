@@ -26,8 +26,8 @@ url_paper: "https://proceedings.mlr.press/v267/hu25t.html"
 url_pdf: "https://raw.githubusercontent.com/mlresearch/v267/main/assets/hu25t/hu25t.pdf"
 url_code: "https://github.com/AI4Science-WestlakeU/safediffcon"
 summary: >-
-  In SafeDiffCon, we used a weighted conformal quantile to construct a prediction interval for the safety score.
-  We analyzed how often this interval covers the true score under distribution shift.
-  During post-training and inference, we used the uncertainty estimate to balance control objectives
-  with safety constraints. We evaluated the method on Burgers’ equation, incompressible flow and nuclear fusion control.
+  In SafeDiffCon, we constructed prediction intervals for the safety score using a weighted conformal quantile
+  of absolute prediction errors. We analyzed their coverage under distribution shift and used the quantile
+  as a safety margin during post-training and inference. We evaluated SafeDiffCon on control tasks involving
+  the 1D Burgers’ equation, 2D incompressible flow and simulated tokamak plasma dynamics.
 ---
