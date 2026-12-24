@@ -8,6 +8,9 @@
   <div class="identity">
     <h1>{{ .Title }} <span lang="{{ cond $zh "en" "zh-Hans" }}">{{ .Params.native_name }}</span></h1>
     <p class="role">{{ if $zh }}{{ .Params.institution }}{{ .Params.department }}{{ .Params.role }}{{ else }}{{ .Params.role }} <span>·</span> {{ .Params.institution }}{{ end }}</p>
+    {{ range where site.Data.education "show_in_intro" true }}
+    <p class="degree">{{ if $zh }}{{ .zh.institution }}{{ .zh.role }}{{ else }}{{ .role }} <span>·</span> {{ .institution }}{{ end }}</p>
+    {{ end }}
   </div>
   <div class="photo">
     {{ with .Resources.GetMatch "avatar*" }}
@@ -102,6 +105,14 @@
   <button type="button" class="toggle" aria-label="{{ T "closeFigure" }}">{{ partial "icon" "close" }}</button>
   <figure><figcaption id="diagram-caption"></figcaption></figure>
 </dialog>
+<section class="block split" id="education">
+  <h2>{{ T "Education" }}</h2>
+  {{ partial "timeline" site.Data.education }}
+</section>
+<section class="block split" id="experience">
+  <h2>{{ T "Experience" }}</h2>
+  {{ partial "timeline" site.Data.appointments }}
+</section>
 <section id="methods" class="block split">
   <h2>{{ T "methodsTitle" }}</h2>
   <dl class="methods">
@@ -113,14 +124,6 @@
 <section id="patent" class="block split">
   <h2>{{ T "Patents" }}</h2>
   <div class="notes">{{ partial "patents" . }}</div>
-</section>
-<section class="block split" id="experience">
-  <h2>{{ T "Experience" }}</h2>
-  {{ partial "timeline" site.Data.appointments }}
-</section>
-<section class="block split" id="education">
-  <h2>{{ T "Education" }}</h2>
-  {{ partial "timeline" site.Data.education }}
 </section>
 <section id="service" class="block split">
   <h2>{{ range split (T "serviceTitle") "\n" }}<span>{{ . }}</span>{{ end }}</h2>

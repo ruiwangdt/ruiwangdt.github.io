@@ -8,12 +8,12 @@ main:
   - name: Research
     url: '#research'
     weight: 30
+  - name: Education
+    url: '#education'
+    weight: 40
   - name: Experience
     url: '#experience'
-    weight: 40
-  - name: Contact
-    url: '#contact'
-    weight: 60
+    weight: 50
 secondary:
   - name: Methods
     url: '#methods'
@@ -21,9 +21,9 @@ secondary:
   - name: Patents
     url: '#patent'
     weight: 20
-  - name: Education
-    url: '#education'
-    weight: 30
   - name: Service
     url: '#service'
+    weight: 30
+  - name: Contact
+    url: '#contact'
     weight: 40
