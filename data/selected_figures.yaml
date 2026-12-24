@@ -1,0 +1,43 @@
+# Paper IDs match the homepage selection. Page numbers refer to the hosted PDFs.
+"1":
+  key: wdno
+  paper: pubs/Wavelet_Diffusion_Neural.pdf
+  page: 2
+  figure: 1
+  name: WDNO
+  en:
+    title: WDNO inference and super-resolution
+    alt: Two denoising stages reconstruct a trajectory on N × M and 2N × 2M grids. A dashed arrow carries the coarse wavelet coefficients to the second model.
+    caption: Both models use the equation parameters at their respective resolutions to denoise in the wavelet domain. The base model (BRM) generates coefficients for the entire trajectory. These coefficients also guide the super-resolution model (SRM), as the dashed arrow shows. The inverse wavelet transform (IDWT) reconstructs the trajectory on each grid. The finer grid has twice as many time steps and twice as many spatial points.
+  zh:
+    title: WDNO 的推理与超分辨率重建
+    alt: 两个去噪模型分别在 N × M 和 2N × 2M 网格上重建轨迹。虚线表示粗网格的小波系数传给第二个模型。
+    caption: 两个模型都以各自分辨率下的方程参数为条件，在小波域中去噪。基础分辨率模型（BRM）生成完整轨迹的小波系数。如虚线所示，这些系数也用于引导超分辨率模型（SRM）去噪。小波逆变换（IDWT）将系数还原为轨迹。细网格的时间步数和空间采样点数均为粗网格的两倍。
+"2":
+  key: uplink
+  paper: pubs/Distributed_Learning_for_Uplink.pdf
+  page: 2
+  figure: 2
+  name: DLCB
+  en:
+    title: Single-output combining in a cell-free uplink
+    alt: Two users transmit to all three access points over dashed wireless links. Each access point forwards one value to the CPU over a solid fronthaul link.
+    caption: In this example, each access point (AP) receives signals from both users (UEs). It combines the signals from its antennas into one complex value per sample. The central processor (CPU) uses all three values to estimate the two transmitted symbols.
+  zh:
+    title: 无蜂窝大规模 MIMO 上行链路的单输出合并
+    alt: 两个用户通过虚线所示的无线链路向三个接入点发送信号。每个接入点通过实线所示的前传链路向中央处理器转发一个值。
+    caption: 图中以两个用户（UE）和三个接入点（AP）为例。每个接入点都接收两个用户的信号，将多根天线的接收信号加权合并，每次采样只转发一个复数。中央处理器（CPU）利用这三个复数，联合估计两个用户发送的符号。
+"3":
+  key: relay
+  paper: pubs/Distributed_Learning_for_MIMO_Relay_Networks.pdf
+  page: 4
+  figure: 3
+  name: DLRB
+  en:
+    title: A two-hop MIMO link as a quasi-neural network
+    alt: A single stream passes from source to relay to destination. Noise enters after each channel. Only the source and relay apply amplitude clipping.
+    caption: In this single-relay example, solid lines represent adjustable beamforming weights and dashed lines represent the two wireless channels. The source (S) and relay (R) clip each antenna’s transmit amplitude (σ), forming the two hidden layers. The relay and destination receive noisy signals. The destination (D) applies a linear combiner to estimate the transmitted symbol.
+  zh:
+    title: 两跳 MIMO 中继链路的拟神经网络表示
+    alt: 单路信号从源端经一个中继到达目的端。每一跳接收时都叠加噪声，只有源端和中继端进行幅度限幅。
+    caption: 图中以单中继为例。实线表示可调的波束赋形权重，虚线表示两跳无线信道。源端（S）和中继端（R）分别对各天线的发射信号限幅（σ），对应网络的两个隐藏层。中继端和目的端的接收信号均叠加了噪声。目的端（D）通过线性合并估计发送符号。

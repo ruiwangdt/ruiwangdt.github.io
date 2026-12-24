@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="294" viewBox="0 0 600 294" fill="none">
+  <title>WDNO · BRM and one step of super-resolution</title>
+  <defs>
+    <linearGradient id="paper" x2="1" y2=".6">
+      <stop stop-color="#f0f7ff"/><stop offset="1" stop-color="#dceafa"/>
+    </linearGradient>
+    <linearGradient id="model" x2="1" y2=".7">
+      <stop stop-color="#285f9f"/><stop offset="1" stop-color="#20477e"/>
+    </linearGradient>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1.1" fill="#385790" opacity=".13"/>
+    </pattern>
+    <pattern id="noise" width="21" height="19" patternUnits="userSpaceOnUse">
+      <path fill="#d1e6fb" d="M0 0h21v19H0z"/>
+      <path fill="#4670ad" d="M0 2h4v3H0zM12 6h4v4h-4zM4 14h4v5H4zM18 12h3v2h-3z"/>
+      <path fill="#83aed4" d="M5 1h5v6H5zM0 9h7v3H0zM15 15h4v4h-4zM16 2h5v4h-5z"/>
+      <path fill="#fff" d="M9 9h3v5H9zM0 15h3v3H0zM12 0h3v4h-3zM17 9h3v3h-3z"/>
+    </pattern>
+    <g id="stack" stroke="#346096" stroke-width="2.5">
+      <rect x="-21" y="-36" width="58" height="58" rx="5" fill="#a9c5e9"/>
+      <rect x="-28" y="-29" width="58" height="58" rx="5" fill="#f5fbff"/>
+    </g>
+    <g id="coefficients">
+      <use xlink:href="#stack"/>
+      <rect x="-35" y="-22" width="58" height="58" rx="5" fill="#fff" stroke="#264d87" stroke-width="2.5"/>
+      <path fill="#305898" d="M-32-19h24V5h-24z"/>
+      <path fill="#68a3d9" d="M-4-19h24v10H-4zM-4-6h24V5H-4z"/>
+      <path fill="#4faeab" d="M-32 9h10v24h-10zM-19 9h11v24h-11z"/>
+      <path fill="#9fc9ef" d="M-4 9H6v10H-4zM10 23h10v10H10z"/>
+      <path fill="#e6af6f" d="M10 9h10v10H10zM-4 23H6v10H-4z"/>
+    </g>
+    <g id="arrow" fill="#2b568c"><path d="M0-2h29v-6L41 0 29 8V2H0z"/></g>
+    <g id="stage">
+      <use xlink:href="#stack" x="60"/>
+      <rect x="25" y="-22" width="58" height="58" rx="5" fill="url(#noise)" stroke="#346096" stroke-width="2.5"/>
+      <use xlink:href="#arrow" x="103"/>
+      <path d="M152-26 245-40V40L152 26Z" fill="url(#model)" stroke="#224875" stroke-width="2.5" stroke-linejoin="round"/>
+      <use xlink:href="#arrow" x="254"/>
+      <use xlink:href="#coefficients" x="337"/>
+      <text x="421" y="-6" fill="#224875" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="22">IDWT</text>
+      <path d="M385 8h60V2l13 8-13 8v-6h-60z" fill="#2b568c"/>
+      <rect x="466" y="-36" width="108" height="72" fill="#b1e1e5" stroke="#125e73" stroke-width="3"/>
+    </g>
+    <pattern id="grid" width="9" height="9" patternUnits="userSpaceOnUse">
+      <path d="M9 0H0V9" stroke="#19738b" stroke-width="2.6"/>
+    </pattern>
+  </defs>
+  <path d="M0 0h600v294H0z" fill="url(#paper)"/>
+  <path d="M0 0h600v294H0z" fill="url(#dots)"/>
+  <!-- Inference only. Each diffusion model starts with noise in the wavelet domain. -->
+  <use xlink:href="#stage" y="85"/>
+  <use xlink:href="#stage" y="209"/>
+  <path d="M484 49v72m18-72v72m18-72v72m18-72v72m18-72v72M466 67h108m-108 18h108m-108 18h108" stroke="#19738b" stroke-width="2.2"/>
+  <rect width="108" height="72" transform="translate(466 173)" fill="url(#grid)"/>
+  <!-- The coarse coefficients condition the SRM before the inverse transform. -->
+  <path d="M337 122v14q0 11-11 11H210q-11 0-11 11v8" stroke="#704ea6" stroke-width="4" stroke-dasharray="7 6" stroke-linecap="round"/>
+  <path d="M190 163h18l-9 12z" fill="#704ea6"/>
+  <path d="M159 26h30q10 0 10 10v8m-40 224h30q10 0 10-10v-8" stroke="#2b568c" stroke-width="3.5"/>
+  <path d="M191 41h16l-8 11zM191 253h16l-8-11z" fill="#2b568c"/>
+  <g text-anchor="middle" font-weight="bold">
+    <g font-family="Arial, sans-serif" font-size="26" fill="#fff">
+      <text x="199" y="94">BRM</text><text x="199" y="218">SRM</text>
+    </g>
+    <g font-family="Georgia, 'Times New Roman', serif" font-size="27" font-style="italic" fill="#1b426f">
+      <text x="126" y="34">W<tspan dy="6" font-size="19">a</tspan></text>
+      <text x="126" y="273">W<tspan dy="5" font-size="19">a</tspan><tspan dy="3" font-size="15">h</tspan></text>
+      <text x="337" y="34">W<tspan dy="6" font-size="21">l</tspan></text>
+      <text x="337" y="273">W<tspan dy="6" font-size="21">h</tspan></text>
+      <text x="520" y="34">N × M</text><text x="520" y="273">2N × 2M</text>
+    </g>
+  </g>
+</svg>

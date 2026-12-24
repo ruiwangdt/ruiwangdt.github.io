@@ -86,15 +86,20 @@ if (diagram?.showModal) {
   const references = diagram.querySelectorAll('[data-for]');
   const large = new Image();
   large.alt = '';
-  for (const image of document.querySelectorAll('.topic-heading img')) {
+  for (const image of document.querySelectorAll('img[data-diagram]')) {
+    const link = image.closest('a.illustration');
     const zoom = document.createElement('button');
     zoom.type = 'button';
     zoom.className = 'diagram-zoom';
+    if (link) zoom.classList.add('illustration');
     zoom.setAttribute('aria-haspopup', 'dialog');
     zoom.setAttribute('aria-label', image.dataset.zoom + ' — ' + image.dataset.title);
-    image.replaceWith(zoom);
+    (link || image).replaceWith(zoom);
     zoom.append(image);
     zoom.onclick = () => {
+      diagram.classList.toggle('selected-paper', Boolean(link));
+      large.width = image.getAttribute('width');
+      large.height = image.getAttribute('height');
       large.src = image.src;
       large.alt = image.alt;
       caption.before(large);

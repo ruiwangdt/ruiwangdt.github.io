@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="294" viewBox="0 0 600 294" fill="none">
+  <title>Cell-free uplink · single-output combining at each AP</title>
+  <defs>
+    <linearGradient id="paper" x2="1" y2=".7">
+      <stop stop-color="#eefbf7"/><stop offset="1" stop-color="#ccede8"/>
+    </linearGradient>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1.2" fill="#18766a" opacity=".15"/>
+    </pattern>
+    <marker id="radio" orient="auto" markerUnits="userSpaceOnUse" refX="11" refY="6" markerWidth="12" markerHeight="12">
+      <path d="M0 0 12 6 0 12 2 6Z" fill="#267c79"/>
+    </marker>
+    <marker id="wire" orient="auto" markerUnits="userSpaceOnUse" refX="12" refY="7" markerWidth="14" markerHeight="14">
+      <path d="M0 0 14 7 0 14Z" fill="#075953"/>
+    </marker>
+    <g id="array" stroke="#105d5e" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M0-14H14v-8l-7-12h14l-7 12M0 26H14v-8L7 6h14l-7 12" fill="#fff"/>
+      <path d="M14-8V-1" stroke-width="3" stroke-dasharray="1 5"/>
+    </g>
+    <g id="user">
+      <path d="M37 0h21" stroke="#075953" stroke-width="3.5" marker-end="url(#wire)"/>
+      <rect x="61" y="-37" width="64" height="74" rx="10" fill="#fff" stroke="#0d746c" stroke-width="3"/>
+      <path d="M61-5h64" stroke="#9fd8cf" stroke-width="2"/>
+      <use xlink:href="#array" x="125"/>
+    </g>
+    <g id="ap">
+      <use xlink:href="#array" transform="translate(279) scale(-1 1)"/>
+      <rect x="279" y="-37" width="64" height="74" rx="10" fill="#fff" stroke="#0d746c" stroke-width="3"/>
+      <path d="M279-5h64" stroke="#9fd8cf" stroke-width="2"/>
+      <circle cx="344" r="7" fill="#f1a154" stroke="#934810" stroke-width="2.4"/>
+    </g>
+  </defs>
+  <path d="M0 0h600v294H0z" fill="url(#paper)"/>
+  <path d="M0 0h600v294H0z" fill="url(#dots)"/>
+  <!-- Uplink data phase. All six radio links connect the two UEs to all three APs. -->
+  <g fill="none" stroke="#267c79" stroke-width="3.2" stroke-dasharray="7 6" marker-end="url(#radio)">
+    <path d="M157 65 246 43"/><path d="M157 80 246 136"/><path d="M157 97 246 231"/>
+    <path d="M157 197 246 63"/><path d="M157 214 246 158"/><path d="M157 229 246 251"/>
+  </g>
+  <!-- One complex scalar per sampling instant per AP. -->
+  <g stroke="#075953" stroke-width="4" marker-end="url(#wire)">
+    <path d="M344 53h47l52 62h8"/><path d="M344 147h107"/><path d="M344 241h47l52-62h8"/>
+    <path d="M531 122h24"/><path d="M531 172h24"/>
+  </g>
+  <use xlink:href="#user" y="80"/><use xlink:href="#user" y="214"/>
+  <use xlink:href="#ap" y="53"/><use xlink:href="#ap" y="147"/><use xlink:href="#ap" y="241"/>
+  <rect x="454" y="86" width="77" height="122" rx="12" fill="#076b65" stroke="#09504f" stroke-width="3"/>
+  <path d="M464 139h57" stroke="#61b7ac" stroke-width="2"/>
+  <g text-anchor="middle" font-weight="bold">
+    <g font-family="Arial, sans-serif" fill="#115b57" font-size="22">
+      <text x="93" y="67">UE 1</text><text x="93" y="201">UE 2</text>
+      <text x="311" y="40">AP 1</text><text x="311" y="134">AP 2</text><text x="311" y="228">AP 3</text>
+      <text x="492" y="122" fill="#fff" font-size="24">CPU</text>
+    </g>
+    <g font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="30" fill="#103e43">
+      <text x="22" y="87">s<tspan font-size="20" dy="6">1</tspan></text>
+      <text x="22" y="221">s<tspan font-size="20" dy="6">2</tspan></text>
+      <text x="93" y="103">u<tspan font-size="19" dy="5">1</tspan></text>
+      <text x="93" y="237">u<tspan font-size="19" dy="5">2</tspan></text>
+      <text x="311" y="76">v<tspan font-size="19" dy="5">1</tspan></text>
+      <text x="311" y="170">v<tspan font-size="19" dy="5">2</tspan></text>
+      <text x="311" y="264">v<tspan font-size="19" dy="5">3</tspan></text>
+      <g fill="#96410e">
+        <text x="375" y="38">r<tspan font-size="20" dy="6">1</tspan></text>
+        <text x="375" y="132">r<tspan font-size="20" dy="6">2</tspan></text>
+        <text x="375" y="226">r<tspan font-size="20" dy="6">3</tspan></text>
+      </g>
+      <text x="492" y="182" fill="#fff" font-size="34">W</text>
+      <text x="574" y="129">ŝ<tspan font-size="20" dy="6">1</tspan></text>
+      <text x="574" y="179">ŝ<tspan font-size="20" dy="6">2</tspan></text>
+    </g>
+  </g>
+</svg>

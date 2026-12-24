@@ -30,7 +30,7 @@
     {{ range site.Params.selected }}
     {{ range where $papers "Params.paper_id" . }}
     <article>
-      <a class="illustration" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ printf "design/figure-%d.svg" .Params.paper_id | relURL }}" width="600" height="294" alt=""></a>
+      {{ partial "selected-figure" . }}
       <div class="credit">
         <b>{{ .Params.abbr }} {{ .Date.Year }}</b>
         {{ partial "author-badge" (partial "author-role" .) }}
@@ -108,6 +108,13 @@
   </div>
   <figure><figcaption id="diagram-caption"></figcaption></figure>
   <div class="diagram-references">
+    {{ range site.Params.selected }}
+    {{ if not (in site.Params.original_illustrations .) }}
+    {{ with index site.Data.selected_figures (string .) }}
+    <a hidden data-for="{{ .key }}" href="{{ .paper | relURL }}#page={{ .page }}" target="_blank" rel="noopener">{{ .name }} · {{ if $zh }}图 {{ else }}Fig. {{ end }}{{ .figure }} {{ partial "icon" "out" }}</a>
+    {{ end }}
+    {{ end }}
+    {{ end }}
     <a hidden data-for="flow" href="{{ "pubs/Wavelet_Diffusion_Neural.pdf" | relURL }}#page=7" target="_blank" rel="noopener">WDNO · {{ if $zh }}图 2b{{ else }}Fig. 2b{{ end }} {{ partial "icon" "out" }}</a>
     <a hidden data-for="flow" href="{{ "pubs/From_Uncertain_to_Safe.pdf" | relURL }}#page=8" target="_blank" rel="noopener">SafeDiffCon · {{ if $zh }}图 3{{ else }}Fig. 3{{ end }} {{ partial "icon" "out" }}</a>
     <a hidden data-for="relays" href="{{ "pubs/Distributed_Learning_for_MIMO_Relay_Networks.pdf" | relURL }}#page=6" target="_blank" rel="noopener">DLRB · {{ if $zh }}图 5 与算法 1{{ else }}Fig. 5 &amp; Algorithm 1{{ end }} {{ partial "icon" "out" }}</a>
