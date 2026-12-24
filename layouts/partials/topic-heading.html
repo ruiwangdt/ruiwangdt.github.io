@@ -1,5 +1,5 @@
 <header class="topic-heading">
-  <h3>{{ T (printf "%sTitle" .) }}</h3>
+  <h3>{{ range split (T (printf "%sTitle" .)) "\n" }}<span>{{ . }}</span>{{ end }}</h3>
   <img src="{{ printf "design/research-%s.svg" . | relURL }}" width="480" height="220"
        loading="lazy" alt="{{ T (printf "%sAlt" .) }}" data-zoom="{{ T "viewFigure" }}">
 </header>

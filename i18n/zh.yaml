@@ -5,15 +5,21 @@ Publications:
 Research:
   other: "研究"
 auditoryTitle:
-  other: "神经元群体的计算建模"
+  other: |-
+    神经元群体的
+    计算建模
 auditoryAlt:
   other: "将声音片段随机重排后输入神经网络，模拟听觉皮层的响应。"
 flowTitle:
-  other: "物理系统的仿真与控制"
+  other: |-
+    物理系统的
+    仿真与控制
 flowAlt:
   other: "在流体仿真区域外围施力，引导烟雾绕过障碍物，进入顶部中央的目标出口。"
 relaysTitle:
-  other: "无线网络中的分布式波束赋形"
+  other: |-
+    无线网络中的
+    分布式波束赋形
 relaysAlt:
   other: "导频通过多个并行中继到达目的端，目的端再向各中继反馈误差信号。"
 pathsTitle:

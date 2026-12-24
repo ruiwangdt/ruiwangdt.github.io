@@ -208,7 +208,7 @@ html:lang(zh){--serif:Georgia,"Songti SC","STSong","Noto Serif CJK SC",serif}
 html:lang(zh) body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;line-height:1.8}
 html:lang(zh) :is(h1,h2,h3,.brand){letter-spacing:.01em;line-height:1.36;font-weight:600}
 html:lang(zh) .brand{letter-spacing:.06em}
-html:lang(zh) #service h2 span{display:inline-block}
+html:lang(zh) #service h2 span,html:lang(zh) .topic-heading h3 span{display:inline-block}
 html:lang(zh) .methods dd{word-break:keep-all}
 html:lang(zh) .intro h1 span{font:normal .47em/1.15 Georgia,serif;letter-spacing:-.02em;vertical-align:.09em;margin-left:.1em}
 html:lang(zh) .biography{line-height:1.9;letter-spacing:0}
