@@ -1,49 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 480 220" width="480" height="220" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="480" height="220" viewBox="0 0 480 220" fill="none">
   <defs>
     <linearGradient id="paper" x2=".9" y2=".8">
-      <stop stop-color="#fff6e9"/><stop offset="1" stop-color="#fbe0ce"/>
+      <stop stop-color="#fff7eb"/><stop offset="1" stop-color="#fce3cf"/>
     </linearGradient>
-    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
-      <circle cx="8" cy="8" r="1.1" fill="#b97641" opacity=".22"/>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+      <path d="M0 0V8" stroke="#a4552c" stroke-width="3.5"/>
     </pattern>
-    <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
-      <path d="M0 0V9" stroke="#ad683d" stroke-width="2" opacity=".7"/>
-    </pattern>
-    <g id="element">
-      <rect x="-6" y="-6" width="12" height="12" rx="3" fill="#fffaf1" stroke="#8d4128" stroke-width="3.1"/>
+    <g id="antenna" stroke="#833d22" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M0 0V-9L-8-22H8L0-9M-5 0h10" fill="#fffaf1"/>
     </g>
-    <path id="chevron" d="M-10-7 0 0l-10 7" stroke="currentColor" stroke-width="4"/>
+    <path id="arrow" d="M-10-6.5 0 0-10 6.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.7"/>
   </defs>
   <path fill="url(#paper)" d="M0 0h480v220H0z"/>
-  <path fill="url(#dots)" d="M0 0h480v220H0z"/>
-  <g stroke-linecap="round" stroke-linejoin="round">
-    <path fill="url(#hatch)" d="M234 12h153v16H234z"/>
-    <path d="M233 28H388" stroke="#a65d39" stroke-width="4"/>
-    <path d="M425 87H160M314 34v46" stroke="#98705e" stroke-dasharray="4 6" stroke-width="1.7"/>
-    <path d="M424 87H326A98 98 0 0 0 328 106Z" fill="#ed8750" opacity=".38"/>
-    <path d="M424 87H352A72 72 0 0 1 360.6 53Z" fill="#efba69" opacity=".48"/>
-    <path d="M326 87a98 98 0 0 0 2 19M352 87a72 72 0 0 1 8.6-34" stroke="#b5633a" stroke-width="2.4"/>
-    <path d="M78 154 314 28 424 87" stroke="#c27b25" stroke-width="3.7" stroke-dasharray="9 8"/>
-    <path d="M78 154 424 87" stroke="#ac4326" stroke-width="4.1"/>
-    <use xlink:href="#chevron" transform="translate(220 78.2) rotate(-28)" color="#ad6716"/>
-    <use xlink:href="#chevron" transform="translate(391 69.3) rotate(28)" color="#ad6716"/>
-    <use xlink:href="#chevron" transform="translate(234 123.8) rotate(-11)" color="#ac4326"/>
-    <use xlink:href="#chevron" transform="translate(386 94.4) rotate(-11)" color="#ac4326"/>
-    <circle cx="314" cy="28" r="6" fill="#c27b25" stroke="#fff6e7" stroke-width="2.5"/>
-    <path d="M424 38v98m10-49h10v102m-14 1h28" stroke="#95492e" stroke-width="4"/>
-    <use xlink:href="#element" x="424" y="39"/><use xlink:href="#element" x="424" y="63"/>
-    <use xlink:href="#element" x="424" y="87"/><use xlink:href="#element" x="424" y="111"/>
-    <use xlink:href="#element" x="424" y="135"/>
-    <path d="M0 200H480" stroke="#d69c77" stroke-width="2"/>
-    <path d="M8 181h17M15 172h19M4 190h15" stroke="#dc9466" stroke-width="3.1"/>
-    <path d="M30 190v-10l14-4 10-13h36l15 13 15 4 4 10z" fill="#e98a59" stroke="#90432b" stroke-width="3.2"/>
-    <path d="M52 176l6-9h13v9zm24-9h12l10 9H76z" fill="#fffbf2"/>
-    <g fill="#fff4dc" stroke="#873f29" stroke-width="5">
-      <circle cx="51" cy="191" r="7"/><circle cx="103" cy="191" r="7"/>
+  <!-- A moving source at (51,142), array centre (403,90). Parallel reflectors at y=28,194.
+       Mirror construction gives (279,28) and (168 1/3,194). Both marked angles refer to the upper ray. -->
+  <path d="M214 13h130v15H214zM104 194h130v15H104z" fill="url(#hatch)"/>
+  <path d="M214 28H344M104 194H234" stroke="#84472b" stroke-width="3.7"/>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M403 90H244" stroke="#715848" stroke-width="1.8" stroke-dasharray="6 6"/>
+    <path d="M51 142 279 28 403 90M51 142 168.3333 194 403 90" stroke="#bb6925" stroke-width="3.3" stroke-dasharray="8 6"/>
+    <path d="M51 142 403 90" stroke="#a53d1b" stroke-width="4.2"/>
+    <use xlink:href="#arrow" transform="translate(175 80) rotate(-26.565)" color="#a95918"/>
+    <use xlink:href="#arrow" transform="translate(377 77) rotate(26.565)" color="#a95918"/>
+    <use xlink:href="#arrow" transform="translate(128 176.125) rotate(23.905)" color="#a95918"/>
+    <use xlink:href="#arrow" transform="translate(375 102.409) rotate(-23.905)" color="#a95918"/>
+    <use xlink:href="#arrow" transform="translate(341 99.159) rotate(-8.404)" color="#a53d1b"/>
+    <g fill="#b45e21" stroke="#fff6e7" stroke-width="1.8">
+      <circle cx="279" cy="28" r="5.2"/><circle cx="168.3333" cy="194" r="5.2"/>
     </g>
-    <path d="M78 164v-10" stroke="#95492e" stroke-width="3"/>
-    <circle cx="78" cy="154" r="6" fill="#a03c21" stroke="#fff" stroke-width="2"/>
-    <path d="M60 154a18 18 0 0 1 28-15m-38 15a28 28 0 0 1 44-23m-54 23a38 38 0 0 1 60-31" stroke="#d46e38" stroke-width="3.3"/>
-    <path d="M140 181h50m-10-7 10 7-10 7" stroke="#9b4a2d" stroke-width="3.5"/>
+    <!-- v = (25,-90) in display coordinates. The two circular arcs terminate on their reference rays. -->
+    <path d="M51 142 76 52l-10 10m10-10 3.5 13" stroke="#165c65" stroke-width="4.2"/>
+    <path d="M63.312 97.679A46 46 0 0 1 92.144 121.428M356.49 66.745A52 52 0 0 0 351 90" stroke="#165c65" stroke-width="2.8"/>
+    <path d="M403 34V146" stroke="#84472b" stroke-width="2.2"/>
+    <path d="M51 142H35" stroke="#84472b" stroke-width="2.2"/>
+  </g>
+  <g fill="#fff6e7" stroke="#823c25" stroke-width="2.5">
+    <circle cx="403" cy="34" r="5.7"/><circle cx="403" cy="62" r="5.7"/><circle cx="403" cy="90" r="5.7"/>
+    <circle cx="403" cy="118" r="5.7"/><circle cx="403" cy="146" r="5.7"/>
+  </g>
+  <use xlink:href="#antenna" x="30" y="142"/>
+  <circle cx="51" cy="142" r="5.4" fill="#963811" stroke="#fffbef" stroke-width="1.6"/>
+  <g font-size="19" font-family="Arial, sans-serif" font-weight="bold" fill="#813718">
+    <text x="17" y="167">Tx</text><text x="420" y="97">Rx</text>
+    <text transform="translate(184 147) rotate(-8.404)">LOS</text>
+  </g>
+  <g font-family="Georgia, 'Times New Roman', serif" font-size="25" font-style="italic" fill="#104c52">
+    <text x="48" y="60" font-weight="bold">v</text>
+    <text x="89" y="95">φ<tspan dy="4" font-size="17">u</tspan></text>
+    <text x="311" y="79">θ<tspan dy="4" font-size="17">u</tspan></text>
   </g>
 </svg>

@@ -9,23 +9,39 @@ auditoryTitle:
     神经元群体的
     计算建模
 auditoryAlt:
-  other: "将声音片段随机重排后输入神经网络，模拟听觉皮层的响应。"
+  other: "A 图对比同一网络中长程连接减弱前后的状态。B 图将同一组重排后的声音片段输入两种模型。"
+auditoryFigure:
+  other: "两项神经元群体建模研究"
+auditoryCaption:
+  other: "A 图展示麻醉建模。仅降低长程连接的权重，图中以变细的连线表示。B 图展示听觉编码实验。声音切分后只改变片段顺序，再把同一组重排后的声音输入线性模型（L）和非线性模型（NL）。"
 flowTitle:
   other: |-
     物理系统的
     仿真与控制
 flowAlt:
-  other: "在流体仿真区域外围施力，引导烟雾绕过障碍物，进入顶部中央的目标出口。"
+  other: "两个烟雾控制示例的障碍物和目标出口位置相同，只有 SafeDiffCon 标出了危险区。"
+flowFigure:
+  other: "二维流体中的烟雾控制"
+flowCaption:
+  other: "浅蓝色外圈是施加控制力的区域。两幅图的黄色方块标出各自的烟雾起点，箭头示意烟雾绕过障碍物、到达顶部中央出口的路径。SafeDiffCon 中的红色斜线区允许烟雾进入，但进入的比例受安全约束。"
 relaysTitle:
   other: |-
     无线网络中的
     分布式波束赋形
 relaysAlt:
-  other: "导频通过多个并行中继到达目的端，目的端再向各中继反馈误差信号。"
+  other: "前向信号从信源经中继到达目的端，反向反馈经中继处理后返回信源。"
+relaysFigure:
+  other: "单中继 DLRB 的四步传输"
+relaysCaption:
+  other: "第 1、2 步，导频从信源 S 经中继 R 到达目的端 D。第 3 步，D 将经过波束赋形的误差信号发回 R。第 4 步，R 在本地处理反馈，再向 S 发送新的反向信号。u、V、w 分别表示三端的波束赋形权重。每一跳的正反向传输使用相同频率。"
 pathsTitle:
   other: "无线感知与定位"
 pathsAlt:
-  other: "移动发射端的信号分别沿直达路径和反射路径到达同一接收阵列。"
+  other: "移动发射端的信号沿一条直达路径和两条反射路径到达同一均匀线阵。"
+pathsFigure:
+  other: "JEVAR 多径传播几何"
+pathsCaption:
+  other: "实线为直达路径（LOS）。以上方反射路径为例，φᵤ 是发射端速度方向与信号出射方向的夹角，θᵤ 是接收端相对于阵列法线测得的到达角。图中用三条路径说明几何关系，正文的性能结果来自四径仿真。"
 viewFigure:
   other: "放大示意图"
 closeFigure:

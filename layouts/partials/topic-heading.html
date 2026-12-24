@@ -1,5 +1,7 @@
 <header class="topic-heading">
   <h3>{{ range split (T (printf "%sTitle" .)) "\n" }}<span>{{ . }}</span>{{ end }}</h3>
-  <img src="{{ printf "design/research-%s.svg" . | relURL }}" width="480" height="220"
+  {{ $asset := printf "design/research-%s.svg" . }}
+  <img src="{{ $asset | relURL }}?v={{ substr (md5 (readFile (printf "static/%s" $asset))) 0 10 }}" width="480" height="220"
+       data-diagram="{{ . }}" data-title="{{ T (printf "%sFigure" .) }}" data-caption="{{ T (printf "%sCaption" .) }}"
        loading="lazy" alt="{{ T (printf "%sAlt" .) }}" data-zoom="{{ T "viewFigure" }}">
 </header>

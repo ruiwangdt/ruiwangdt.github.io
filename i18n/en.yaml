@@ -7,19 +7,35 @@ Research:
 auditoryTitle:
   other: "Computational modeling of neural populations"
 auditoryAlt:
-  other: "Sound segments are shuffled and fed to a neural network to model auditory responses."
+  other: "A shows the same network with weaker long-range connections. B shows the same shuffled sound entering two models."
+auditoryFigure:
+  other: "Two neural modeling studies"
+auditoryCaption:
+  other: "A. In the anesthesia model, only the long-range connections weaken, shown by thinner lines between groups. B. The linear (L) and nonlinear (NL) auditory models receive the same shuffled sequence of sound segments."
 flowTitle:
   other: "Diffusion models for simulation and control"
 flowAlt:
-  other: "Forces at the edges of a simulated fluid steer smoke around an obstacle toward the central outlet."
+  other: "Two smoke control examples with the same walls and central outlet. Only SafeDiffCon marks a hazardous region."
+flowFigure:
+  other: "Smoke control in a 2D fluid"
+flowCaption:
+  other: "The pale blue border is the control region. Arrows sketch routes from different starting positions (yellow squares) to the top center outlet. SafeDiffCon limits the fraction of smoke entering the red hatched region."
 relaysTitle:
   other: "Distributed beamforming in wireless networks"
 relaysAlt:
-  other: "Pilots travel through parallel relays to the destination, which returns an error signal to each relay."
+  other: "The forward signal travels from source to relay to destination. Feedback returns through the relay to the source."
+relaysFigure:
+  other: "DLRB with one relay"
+relaysCaption:
+  other: "In steps 1–2, pilots travel from source S through relay R to destination D. In step 3, D returns a beamformed error signal to R. In step 4, R processes that feedback and transmits a new signal to S. The weights u, V and w belong to S, R and D, respectively. Each hop uses one frequency in both directions."
 pathsTitle:
   other: "Wireless sensing and localization"
 pathsAlt:
-  other: "A signal from a moving transmitter reaches the same receiving array along a direct path and a reflected path."
+  other: "One direct and two reflected paths connect a moving transmitter to a uniform linear array."
+pathsFigure:
+  other: "JEVAR propagation geometry"
+pathsCaption:
+  other: "The solid line is the line-of-sight path (LOS). For the upper reflected path, φᵤ is measured from the velocity vector v at the transmitter and θᵤ from the array normal at the receiver. This three-path sketch illustrates the geometry. The performance result uses four paths."
 viewFigure:
   other: "Enlarge diagram"
 closeFigure:

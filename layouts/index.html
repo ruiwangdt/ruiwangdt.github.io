@@ -101,9 +101,19 @@
     </div>
   </article>
 </section>
-<dialog id="diagram" aria-labelledby="diagram-caption">
-  <button type="button" class="toggle" aria-label="{{ T "closeFigure" }}">{{ partial "icon" "close" }}</button>
+<dialog id="diagram" aria-labelledby="diagram-title" aria-describedby="diagram-caption">
+  <div class="diagram-bar">
+    <h3 id="diagram-title"></h3>
+    <button type="button" class="toggle" aria-label="{{ T "closeFigure" }}">{{ partial "icon" "close" }}</button>
+  </div>
   <figure><figcaption id="diagram-caption"></figcaption></figure>
+  <div class="diagram-references">
+    <a hidden data-for="flow" href="{{ "pubs/Wavelet_Diffusion_Neural.pdf" | relURL }}#page=7" target="_blank" rel="noopener">WDNO · {{ if $zh }}图 2b{{ else }}Fig. 2b{{ end }} {{ partial "icon" "out" }}</a>
+    <a hidden data-for="flow" href="{{ "pubs/From_Uncertain_to_Safe.pdf" | relURL }}#page=8" target="_blank" rel="noopener">SafeDiffCon · {{ if $zh }}图 3{{ else }}Fig. 3{{ end }} {{ partial "icon" "out" }}</a>
+    <a hidden data-for="relays" href="{{ "pubs/Distributed_Learning_for_MIMO_Relay_Networks.pdf" | relURL }}#page=6" target="_blank" rel="noopener">DLRB · {{ if $zh }}图 5 与算法 1{{ else }}Fig. 5 &amp; Algorithm 1{{ end }} {{ partial "icon" "out" }}</a>
+    <a hidden data-for="paths" href="{{ "pubs/Joint_Estimation_of_Velocity.pdf" | relURL }}#page=2" target="_blank" rel="noopener">JEVAR · {{ if $zh }}图 1、图 2{{ else }}Figs. 1–2{{ end }} {{ partial "icon" "out" }}</a>
+    <a hidden data-for="paths" href="{{ "pubs/Joint_Estimation_of_Velocity.pdf" | relURL }}#page=11" target="_blank" rel="noopener">JEVAR · {{ if $zh }}图 12{{ else }}Fig. 12{{ end }} {{ partial "icon" "out" }}</a>
+  </div>
 </dialog>
 <section class="block split" id="education">
   <h2>{{ T "Education" }}</h2>

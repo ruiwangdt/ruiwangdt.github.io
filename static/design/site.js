@@ -82,6 +82,8 @@ if (sections.length) {
 const diagram = byId('diagram');
 if (diagram?.showModal) {
   const caption = byId('diagram-caption');
+  const title = byId('diagram-title');
+  const references = diagram.querySelectorAll('[data-for]');
   const large = new Image();
   large.alt = '';
   for (const image of document.querySelectorAll('.topic-heading img')) {
@@ -89,14 +91,18 @@ if (diagram?.showModal) {
     zoom.type = 'button';
     zoom.className = 'diagram-zoom';
     zoom.setAttribute('aria-haspopup', 'dialog');
-    zoom.setAttribute('aria-label', image.dataset.zoom + ' — ' + image.alt);
+    zoom.setAttribute('aria-label', image.dataset.zoom + ' — ' + image.dataset.title);
     image.replaceWith(zoom);
     zoom.append(image);
     zoom.onclick = () => {
       large.src = image.src;
+      large.alt = image.alt;
       caption.before(large);
-      caption.textContent = image.alt;
+      title.textContent = image.dataset.title;
+      caption.textContent = image.dataset.caption;
+      for (const link of references) link.hidden = link.dataset.for !== image.dataset.diagram;
       diagram.showModal();
+      diagram.scrollTop = 0;
     };
   }
   diagram.querySelector('button').onclick = () => diagram.close();
