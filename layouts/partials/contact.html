@@ -1,5 +1,4 @@
 <div class="actions">
-  <a href="{{ site.Params.cv | relURL }}" type="application/pdf" target="_blank" rel="noopener noreferrer" aria-label="{{ T "cvLabel" }}">{{ partial "icon" "paper" }} {{ T "cv" }}</a>
   <a href="mailto:{{ site.Params.email }}">{{ partial "icon" "email" }} {{ T "email" }}</a>
   <a href="{{ site.Params.scholar }}">{{ partial "icon" "scholar" }} {{ T "scholar" }}</a>
   {{ with (site.GetPage "/publication/hu-2024-wavelet").Params.url_code }}

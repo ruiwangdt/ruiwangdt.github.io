@@ -34,10 +34,6 @@ copyFallback:
   other: "已选中引用，请按 ⌘C 或 Ctrl+C 复制。"
 pageTitle:
   other: "王锐 Rui Wang | 机器学习、信号处理与优化"
-cvLabel:
-  other: "英文简历（在新标签页打开 PDF）"
-cv:
-  other: "英文简历"
 email:
   other: "邮箱"
 scholar:
